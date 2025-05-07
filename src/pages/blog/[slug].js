@@ -14,8 +14,16 @@ const staticFaq = [
 Als unverzichtbarer Vertriebskanal – neben Social-Media-Plattformen – trägt SEO entscheidend zum Umsatzwachstum bei. 
 Für Unternehmen, die nicht in bezahlte Anzeigen investieren möchten oder sich einen Vorsprung vor der Konkurrenz sichern wollen, ist professionelle Suchmaschinenoptimierung essenziell.`,
   },
-  { question: "Lokale SEO-Lösungen für regionale Unternehmen", answer: null },
-  { question: "SEO für Großunternehmen", answer: null },
+  {
+    question: "Wie lange dauert die Erstellung einer Website?",
+    answer:
+      "Regel 3–6 Wochen – je nach Anzahl der Seiten, Feedback-Zyklen und Sonderwünschen.",
+  },
+  {
+    question: "Was ist der Unterschied zwischen Webdesign und Webentwicklung?",
+    answer:
+      "Webdesign kümmert sich um Aussehen und Struktur, während Webentwicklung die technische Umsetzung (z. B. Programmierung) übernimmt.",
+  },
 ];
 
 export default function BlogDetail() {
@@ -74,6 +82,12 @@ export default function BlogDetail() {
 
       {/* TOP HEADER */}
       <section className="bg-white pt-16 px-4">
+        {/* <Link
+          href="/blog"
+          className="inline-flex items-center text-blue-600 hover:underline"
+        >
+          ← Zurück zum Blog
+        </Link> */}
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Title */}
           <h1 className="text-4xl md:text-5xl font-extrabold">{blog.title}</h1>
@@ -159,20 +173,13 @@ export default function BlogDetail() {
 
           {/* ARTICLE */}
           <article className="md:col-span-3 space-y-12">
-            {/* <Link
-              href="/blog"
-              className="inline-flex items-center text-blue-600 hover:underline"
-            >
-              ← Zurück zum Blog
-            </Link> */}
-
             <div className="prose prose-lg max-w-none">
               <div dangerouslySetInnerHTML={{ __html: blog.content }} />
             </div>
 
             {/* Sub-images grid */}
             {blog.images.slice(1).length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
                 {blog.images.slice(1).map((img, i) => (
                   <div
                     key={i}
@@ -230,13 +237,14 @@ export default function BlogDetail() {
                   ist nicht nur Aushängeschild, sondern aktiver Vertriebs- und
                   Kommunikationskanal. Wer hier spart, spart am falschen Ende.
                 </p>
+                <br></br>
                 <p>
-                  <Link
-                    href="/professionelles-webdesign-in-osterreich"
-                    className="text-blue-600 hover:underline"
-                  >
+                  <Link href="/" className="text-black ">
                     Erfahren Sie mehr über unsere Leistungen rund um
-                    professionelles Webdesign in Österreich
+                    <span className="font-bold underline">
+                      {" "}
+                      professionelles Webdesign in<br></br> Österreich
+                    </span>
                   </Link>
                 </p>
               </div>
