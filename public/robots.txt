@@ -1,0 +1,8 @@
+Sitemap: https://www.web-austria.at/sitemap.xml
+
+User-agent: *
+
+Disallow: /register/
+Disallow: /intern/
+Disallow: /projects/admin/
+Disallow: /cdn-cgi/

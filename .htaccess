@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block Stripe resources
+    RewriteRule ^(.*)stripe\.com(.*)$ - [F,L]
+
+    # Block Google Analytics if statistics consent is missing
+    RewriteCond %{HTTP_COOKIE} !cookieConsent=.*statistics
+    RewriteRule ^(.*)google-analytics\.com(.*)$ - [F,L]
+
+    # Block Facebook Connect if marketing consent is missing
+    RewriteCond %{HTTP_COOKIE} !cookieConsent=.*marketing
+    RewriteRule ^(.*)facebook\.com(.*)$ - [F,L]
+
+    # Block Google Tag Manager if marketing consent is missing
+    RewriteCond %{HTTP_COOKIE} !cookieConsent=.*marketing
+    RewriteRule ^(.*)googletagmanager\.com(.*)$ - [F,L]
+
+    # Block Segment Analytics if statistics consent is missing
+    RewriteCond %{HTTP_COOKIE} !cookieConsent=.*statistics
+    RewriteRule ^(.*)segment\.com(.*)$ - [F,L]
+
+    # Add more blocking rules if necessary
+    # Example: Block a hypothetical analytics service
+    # RewriteCond %{HTTP_COOKIE} !cookieConsent=.*statistics
+    # RewriteRule ^(.*)example-analytics\.com(.*)$ - [F,L]
+
+</IfModule>
