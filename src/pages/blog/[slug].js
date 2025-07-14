@@ -78,6 +78,21 @@ export default function BlogDetail() {
           rel="canonical"
           href={`https://www.web-austria.at/blog/${blog.slug}/`}
         />
+        <meta
+          property="og:title"
+          content="Web Agentur in Österreich - Webdesign Wien"
+        />
+        <meta
+          property="og:description"
+          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
+        />
+        <meta
+          property="og:image"
+          content="https://yourwebsite.com/assets/images/og-image.jpg"
+        />
+
+        <meta property="og:type" content="website" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       {/* TOP HEADER */}
@@ -91,7 +106,6 @@ export default function BlogDetail() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Title */}
           <h1 className="text-4xl md:text-5xl font-extrabold">{blog.title}</h1>
-          {/* Teaser (~40 words from content) */}
           <div
             className="text-lg text-gray-700"
             dangerouslySetInnerHTML={{ __html: teaserHtml }}
