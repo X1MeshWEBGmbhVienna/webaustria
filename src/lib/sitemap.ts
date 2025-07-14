@@ -56,14 +56,19 @@ const generateSitemap = async () => {
     },
     { url: "/seo-wien/", changefreq: "monthly", priority: 0.9 },
     // Projects
-    { url: "/projects/metag/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/jobs-mentor/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/cardseve/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/straightup/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/humme/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/romdo-rental/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/energie/", changefreq: "yearly", priority: 0.5 },
-    { url: "/projects/garten-pflaster/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/alushaj/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/ekena/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/elektro/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/lick/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/marku/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/mesh-web/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/notrufe/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/osteopathie/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/physio/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/pizzaboy/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/scholl/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/ventum/", changefreq: "yearly", priority: 0.5 },
+    { url: "/projects/vienna/", changefreq: "yearly", priority: 0.5 },
   ];
 
   // Fetch dynamic blog posts from backend

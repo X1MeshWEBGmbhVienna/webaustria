@@ -1,29 +1,34 @@
+// next.config.js
+
+const isDev = process.env.NODE_ENV === "development";
+const isStaging = process.env.NODE_ENV === "staging";
+
+// 🔧 Define backend host based on environment
+const backendHost = isDev
+  ? "http://localhost:5000"
+  : isStaging
+  ? "https://backend-staging.web-austria.at"
+  : "https://backend.web-austria.at";
+
 module.exports = {
   reactStrictMode: true,
   trailingSlash: true,
+
   images: {
     domains: [
       "www.web-austria.at",
       "localhost",
       "staging.web-austria.at",
       "backend.web-austria.at",
+      "backend-staging.web-austria.at",
     ],
   },
+
   async headers() {
     return [
       {
-        // Cache for static assets like JS, CSS, images, and fonts
-        source: "/_next/static/(.*)", // Only cache Next.js static assets
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable", // Cache for 1 year
-          },
-        ],
-      },
-      {
-        // Cache other assets (e.g., public folder files)
-        source: "/(.*)\\.(js|css|jpg|png|svg|ico|woff2?)",
+        // Cache Next.js static chunks
+        source: "/_next/static/(.*)",
         headers: [
           {
             key: "Cache-Control",
@@ -32,7 +37,17 @@ module.exports = {
         ],
       },
       {
-        // Set no-cache for dynamic pages
+        // Cache static assets (images, fonts, etc.)
+        source: "/(.*)\\.(js|css|jpg|jpeg|png|svg|ico|woff2?)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // Disable cache for dynamic content
         source: "/(.*)",
         headers: [
           {
@@ -50,13 +65,18 @@ module.exports = {
         source: "/sitemap.xml",
         destination: "/api/sitemap",
       },
+      {
+        // 🔁 Proxy all API calls to backend
+        source: "/api/:path*",
+        destination: `${backendHost}/api/:path*`,
+      },
     ];
   },
 
   async redirects() {
     return [
       {
-        // Redirect non-www to www
+        // Enforce www prefix
         source: "/:path*",
         has: [
           {

@@ -1,8 +1,16 @@
+# public/robots.txt
+
 Sitemap: https://www.web-austria.at/sitemap.xml
 
 User-agent: *
 
+# allow framework & static assets so CSS/JS/fonts/images aren’t blocked
+Allow: /_next/static/
+Allow: /_next/image/
+Allow: /static/
+Allow: /assets/
+
+# block only the truly private paths
 Disallow: /register/
 Disallow: /intern/
 Disallow: /projects/admin/
-Disallow: /cdn-cgi/

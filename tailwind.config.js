@@ -10,6 +10,7 @@ module.exports = {
       fontSize: {
         "4xl": ["40px", "60px"],
       },
+      plugins: [require("@tailwindcss/typography")],
       container: {
         center: true,
         padding: "1rem",

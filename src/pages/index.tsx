@@ -608,7 +608,7 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
         }
       `}</style>
 
-      <div className="relative h-[600px] overflow-hidden">
+      <div className="relative h-[500px] overflow-hidden">
         {/* Image Scroller */}
         <div className="absolute top-0 left-0  flex">
           <div className="whitespace-nowrap animate-image-slide">
@@ -617,34 +617,21 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               alt="Image 1"
               width={508}
               height={480}
-              className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
+              className="inline-block  object-cover"
             />
-
             <Image
               src={img2}
               alt="Image 2"
               width={508}
               height={480}
-              className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
+              className="inline-block  object-cover"
             />
             <Image
               src={img3}
               alt="Image 3"
               width={508}
               height={480}
-              className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
+              className="inline-block  object-cover"
             />
             <Image
               src={img4}
@@ -652,10 +639,6 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               width={508}
               height={480}
               className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
             />
 
             <Image
@@ -663,11 +646,7 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               alt="Image 1"
               width={508}
               height={480}
-              className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
+              className="inline-block  object-cover"
             />
             <Image
               src={img6}
@@ -675,32 +654,20 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               width={508}
               height={480}
               className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
             />
             <Image
               src={img7}
               alt="Image 3"
               width={508}
               height={480}
-              className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
+              className="inline-block  object-cover"
             />
             <Image
               src={img4}
               alt="Image 4"
               width={508}
               height={480}
-              className="inline-block object-cover"
-              loading="lazy"
-              decoding="async"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 508px"
-              quality={75}
+              className="inline-block  object-cover"
             />
           </div>
         </div>

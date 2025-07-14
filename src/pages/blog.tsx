@@ -2,17 +2,18 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
-import router from "next/router";
+import { useRouter } from "next/router";
 
-const generateSlug = (title: string) => {
-  return title
+const generateSlug = (title: string) =>
+  title
     .toLowerCase()
     .trim()
     .replace(/\s+/g, "-")
     .replace(/[^\w-]+/g, "");
-};
 
-const BlogSection = () => {
+// Page: src/pages/blog/index.tsx
+export default function BlogPage() {
+  const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [blogPosts, setBlogPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -21,57 +22,68 @@ const BlogSection = () => {
   const [showModal, setShowModal] = useState(false);
   const [postIdToDelete, setPostIdToDelete] = useState<number | null>(null);
 
+  // Static post always first
+  const staticPost = {
+    id: 0,
+    title: "Webdesign Österreich",
+    slug: "webdesign-österreich",
+    date: "2025-06-09T08:31:10.000Z",
+    category: "Entwicklung",
+    images: ["/assets/images/blog11.png"],
+    excerpt:
+      "Warum gutes Design für Unternehmen unverzichtbar ist? Webdesign ist längst nicht mehr nur eine Frage des guten Geschmacks – es ist ein entscheidender Erfolgsfaktor für Unternehmen in Österreich.",
+  };
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) setIsLoggedIn(true);
+
+    async function fetchBlogs() {
+      try {
+        const res = await fetch("https://backend.web-austria.at/api/blogs");
+        if (!res.ok) throw new Error("Failed to fetch blogs");
+        const data = await res.json();
+        const posts = Array.isArray(data) ? data : [];
+        posts.sort(
+          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+        );
+        // ensure images field
+        const enriched = posts.map((p) => ({
+          ...p,
+          images: p.images || (p.image ? [p.image] : []),
+        }));
+        setBlogPosts([staticPost, ...enriched]);
+      } catch (e: any) {
+        setError(e.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchBlogs();
+  }, []);
+
   const handleLogout = () => {
     sessionStorage.removeItem("token");
     localStorage.removeItem("token");
     router.push("/intern/");
   };
 
-  const handleCreateBlog = () => {
-    router.push("/create-blog/");
+  const handleCreateBlog = () => router.push("/create-blog/");
+
+  const openModal = (id: number) => {
+    setPostIdToDelete(id);
+    setShowModal(true);
   };
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      setIsLoggedIn(true);
-    }
-
-    const fetchBlogs = async () => {
-      try {
-        const response = await fetch(
-          "https://backend.web-austria.at/api/blogs"
-        );
-        if (!response.ok) {
-          throw new Error("Failed to fetch blogs");
-        }
-        const data = await response.json();
-
-        if (Array.isArray(data)) {
-          const sortedPosts = data.sort(
-            (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-          );
-          setBlogPosts(sortedPosts);
-        } else {
-          setBlogPosts([]);
-        }
-
-        setLoading(false);
-      } catch (error: any) {
-        setError(error.message);
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
-  }, []);
-
+  const closeModal = () => {
+    setShowModal(false);
+    setPostIdToDelete(null);
+  };
   const handleDelete = async () => {
     if (postIdToDelete === null) return;
-
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch(
+      const res = await fetch(
         `https://backend.web-austria.at/api/blogs/${postIdToDelete}`,
         {
           method: "DELETE",
@@ -81,202 +93,126 @@ const BlogSection = () => {
           },
         }
       );
-
-      if (!response.ok) {
-        throw new Error("Failed to delete blog post");
-      }
-
-      setBlogPosts((prevPosts) =>
-        prevPosts.filter((post) => post.id !== postIdToDelete)
-      );
-      setShowModal(false);
-      setPostIdToDelete(null);
-    } catch (error: any) {
-      setError(error.message);
+      if (!res.ok) throw new Error("Delete failed");
+      setBlogPosts((prev) => prev.filter((p) => p.id !== postIdToDelete));
+    } catch (e: any) {
+      console.error(e);
+    } finally {
+      closeModal();
     }
   };
 
-  const openModal = (id: number) => {
-    setPostIdToDelete(id);
-    setShowModal(true);
-  };
-
-  const closeModal = () => {
-    setShowModal(false);
-    setPostIdToDelete(null);
-  };
-
-  const filteredPosts =
+  const filtered =
     selectedCategory === "All"
       ? blogPosts
-      : blogPosts.filter((post) => post.category === selectedCategory);
+      : blogPosts.filter((p) => p.category === selectedCategory);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+  if (!filtered.length) return <p>No posts available</p>;
 
-  if (error) {
-    return <p>Error: {error}</p>;
-  }
-
-  if (!Array.isArray(filteredPosts) || filteredPosts.length === 0) {
-    return <p>No posts available</p>;
-  }
   return (
     <>
       <Head>
-        <title>
-          Blog zu Webentwicklung, Outsourcing, Design & Digitalisierung | Web
-          Austria
-        </title>
+        <title>Blog | Web Austria</title>
         <meta
           name="description"
-          content="Entdecken Sie in den Blogbeiträgen von Web Austria alles über Webentwicklung, Outsourcing, UI/UX Design, Grafikdesign, E-Commerce und Digitalisierung."
+          content="Aktuelle Blogbeiträge rund um Webentwicklung, Design & Digitalisierung."
         />
-        <link rel="canonical" href="https://www.web-austria.at/blog/" />
-
-        <link rel="profile" href="https://microformats.org/profile/h-card" />
-        {/* Schema.org Markup */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Web Agentur in Österreich",
-            url: "https://www.web-austria.at/",
-            logo: "https://www.web-austria.at/_next/image/?url=%2F_next%2Fstatic%2Fmedia%2FWeb-austria-logo.4f66a90c.webp&w=256&q=75",
-            contactPoint: [
-              {
-                "@type": "ContactPoint",
-                telephone: "+43 676 655 9798",
-                contactType: "Customer Service",
-                areaServed: "AT",
-                availableLanguage: "German",
-                email: "info@web-austria.at",
-              },
-            ],
-            sameAs: [
-              "https://www.facebook.com/x1meshweb",
-              "https://twitter.com/yourpage",
-              "https://www.instagram.com/x1meshweb/?igsh=bW43NGppMzlnYWFy",
-            ],
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Your Street Address Here",
-              addressLocality: "Wien",
-              addressRegion: "Wien",
-              postalCode: "Your Postal Code Here",
-              addressCountry: "AT",
-            },
-          })}
-        </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />
-        <meta property="og:url" content="https://www.web-austria.at/blog/" />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />
-        {/* Add other headers as needed */}
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
-      <section className="bg-white py-16 ">
-        <div className="w-full max-w-7xl mx-auto">
-          <h1 className="md:text-5xl text-2xl whitespace-nowrap px-8 md:px-0 md:text-start font-medium mb-10 md:ml-5">
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <h1 className="text-2xl md:text-5xl font-medium mb-10">
             Einblicke und Ressourcen
           </h1>
 
-          {/* Category Tabs */}
-          <div className="md:flex grid grid-cols-1 mb-10 md:ml-5 px-8 md:px-0 overflow-x-auto md:overflow-visible">
-            <div className="flex space-x-2 whitespace-nowrap cursor-pointer">
-              {[
-                "All",
-                "Entwicklung",
-                "Grafikdesign",
-                "UI / UX Design",
-                "Allgemein",
-              ].map((category) => (
-                <h3
-                  key={category}
-                  className={`px-4 py-2 transition ${
-                    selectedCategory === category
-                      ? "border-b-2 border-blue-500 text-blue-800"
-                      : "text-black hover:text-blue-800"
-                  }`}
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  {category}
-                </h3>
-              ))}
-            </div>
+          {/* Tabs */}
+          <div className="flex space-x-4 overflow-auto mb-8">
+            {[
+              "All",
+              "Entwicklung",
+              "Grafikdesign",
+              "UI / UX Design",
+              "Allgemein",
+            ].map((cat) => (
+              <button
+                key={cat}
+                className={`px-4 py-2 whitespace-nowrap ${
+                  selectedCategory === cat
+                    ? "text-blue-600"
+                    : "text-gray-700 hover:text-blue-500"
+                }`}
+                onClick={() => setSelectedCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
 
-          {/* Blog Posts */}
-          <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-8">
-            {filteredPosts.slice(0, 14).map((post) => (
-              <div
-                key={post.id}
-                className="bg-white p-6 transition-shadow duration-300 ease-in-out space-y-4"
-              >
-                <Link href={`/blog/${generateSlug(post.title)}`} passHref>
-                  <Image
-                    src={
-                      post.image
-                        ? `https://backend.web-austria.at${post.image}`
-                        : "/default-placeholder.png"
-                    }
-                    alt={post.title}
-                    width={600}
-                    height={400}
-                    className="mb-5"
-                  />
-                </Link>
-                <div className="text-sm text-gray-500 mb-2 space-x-2">
-                  <button className="border border-gray-500 rounded-full px-4 py-2">
+          {/* Posts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {filtered.map((post) => (
+              <div key={post.id} className="space-y-4">
+                {/* Static post uses local image only */}
+                {post.id === 0 ? (
+                  <Link href="/blog/webdesign-osterreich" className="block">
+                    <Image
+                      src="/assets/images/blog11.png"
+                      alt="Webdesign Österreich"
+                      width={600}
+                      height={400}
+                      className="w-full h-[280px] object-cover rounded-md"
+                    />
+                  </Link>
+                ) : (
+                  // Backend posts: show all their images
+                  post.images.map((img: string, idx: number) => (
+                    <Link
+                      key={idx}
+                      href={`/blog/${generateSlug(post.title)}`}
+                      className="block"
+                    >
+                      <Image
+                        src={
+                          img.startsWith("http")
+                            ? img
+                            : `https://backend.web-austria.at${img}`
+                        }
+                        alt={post.title}
+                        width={600}
+                        height={400}
+                        className="w-full h-auto object-cover rounded-md"
+                      />
+                    </Link>
+                  ))
+                )}
+
+                <div className="flex items-center space-x-4 text-sm">
+                  <span className="px-4 py-2 border border-gray-300 rounded-full text-gray-700">
                     {new Date(post.date).toLocaleDateString("de-DE", {
                       year: "numeric",
                       month: "long",
                       day: "numeric",
                     })}
-                  </button>
-                  <button className="border border-blue-500 rounded-full px-4 py-2">
+                  </span>
+                  <span className="px-4 py-2 border border-blue-500 rounded-full text-blue-500">
                     {post.category}
-                  </button>
+                  </span>
                 </div>
-                <h2 className="md:text-2xl text-xl mb-3">{post.title}</h2>
 
-                {isLoggedIn && (
+                <h2 className="text-2xl font-medium">{post.title}</h2>
+
+                {isLoggedIn && post.id !== 0 && (
                   <div className="flex space-x-2">
-                    <Link href={`/blog/edit/${post.slug}`} passHref>
-                      <button className="bg-black text-white px-4 py-2 rounded">
+                    <Link href={`/blog/edit/${post.slug}`}>
+                      <button className="px-4 py-2 bg-black text-white rounded-md">
                         Bearbeiten
                       </button>
                     </Link>
                     <button
-                      className="bg-red-700 text-white px-4 py-2 rounded"
                       onClick={() => openModal(post.id)}
+                      className="px-4 py-2 bg-red-600 text-white rounded-md"
                     >
                       Löschen
                     </button>
@@ -285,42 +221,44 @@ const BlogSection = () => {
               </div>
             ))}
           </div>
+
+          {isLoggedIn && (
+            <div className="mt-12 space-y-4">
+              <button
+                onClick={handleCreateBlog}
+                className="w-full py-2 bg-black text-white rounded-md"
+              >
+                Blog erstellen
+              </button>
+              <button
+                onClick={handleLogout}
+                className="w-full py-2 bg-red-600 text-white rounded-md"
+              >
+                Abmelden
+              </button>
+            </div>
+          )}
         </div>
-        {isLoggedIn && (
-          <>
-            <button
-              onClick={handleCreateBlog}
-              className="mt-4 w-full bg-black text-white p-2 rounded-md hover:bg-black transition"
-            >
-              Blog erstellen
-            </button>
-            <button
-              onClick={handleLogout}
-              className="mt-4 w-full bg-red-600 text-white p-2 rounded-md hover:bg-red-700 transition"
-            >
-              Abmelden
-            </button>
-          </>
-        )}
       </section>
 
+      {/* Delete Modal */}
       {showModal && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg">
-            <h3 className="text-xl font-bold mb-4">Löschung bestätigen</h3>
-            <p className="mb-4">
-              Sind Sie sicher, dass Sie diesen Blogbeitrag löschen möchten?
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+          <div className="bg-white p-6 rounded-md max-w-sm w-full">
+            <h3 className="text-lg font-bold mb-4">Löschung bestätigen</h3>
+            <p className="mb-6">
+              Sind Sie sicher, dass Sie diesen Beitrag löschen möchten?
             </p>
             <div className="flex justify-end space-x-4">
               <button
-                className="bg-black text-white px-4 py-2 rounded"
                 onClick={closeModal}
+                className="px-4 py-2 bg-gray-200 rounded-md"
               >
                 Abbrechen
               </button>
               <button
-                className="bg-red-700 text-white px-4 py-2 rounded"
                 onClick={handleDelete}
+                className="px-4 py-2 bg-red-600 text-white rounded-md"
               >
                 Löschen
               </button>
@@ -330,6 +268,4 @@ const BlogSection = () => {
       )}
     </>
   );
-};
-
-export default BlogSection;
+}

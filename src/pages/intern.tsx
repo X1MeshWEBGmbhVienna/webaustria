@@ -14,13 +14,9 @@ export default function Login() {
 
     try {
       const res = await axios.post(
-        "https://backend.web-austria.at/api/login",
+        `${process.env.NEXT_PUBLIC_API_BASE}/api/login`,
         { email, password },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
+        { headers: { "Content-Type": "application/json" } }
       );
 
       localStorage.setItem("token", res.data.token);

@@ -150,6 +150,14 @@ const Footer: React.FC<FooterProps> = ({ reopenCookieBanner }) => {
                   Homepage Erstellen
                 </Link>
               </li>
+              {/* <li>
+                <Link
+                  className="text-base lg:text-lg"
+                  href="/wordpress-agentur-wien/"
+                >
+                  Wordpress Agentur
+                </Link>
+              </li> */}
             </ul>
           </div>
 
