@@ -26,7 +26,7 @@ export default function BlogPage() {
   const staticPost = {
     id: 0,
     title: "Webdesign Österreich",
-    slug: "webdesign-österreich",
+    slug: "webdesign-oesterreich",
     date: "2025-06-09T08:31:10.000Z",
     category: "Entwicklung",
     images: ["/assets/images/blog11.png"],
@@ -156,7 +156,7 @@ export default function BlogPage() {
               <div key={post.id} className="space-y-4">
                 {/* Static post uses local image only */}
                 {post.id === 0 ? (
-                  <Link href="/blog/webdesign-osterreich" className="block">
+                  <Link href="/blog/webdesign-oesterreich" className="block">
                     <Image
                       src="/assets/images/blog11.png"
                       alt="Webdesign Österreich"

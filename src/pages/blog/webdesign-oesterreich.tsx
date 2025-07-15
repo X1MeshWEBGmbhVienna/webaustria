@@ -168,7 +168,7 @@ export default function WebdesignOesterreich() {
       </Head>
 
       {/* Hero Section */}
-      <section className="bg-white pt-16 px-4">
+      <section className="bg-white pt-20 px-3 md:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-start">
           <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
             {blog.title}
@@ -306,6 +306,7 @@ export default function WebdesignOesterreich() {
               <p className="font-poppins text-[18px] text-black border-l-4 border-cta-border pl-4">
                 Erfahre mehr über unsere Leistungen rund um
                 <a href="/" className="underline font-medium">
+                  {" "}
                   professionelles Webdesign in Österreich
                 </a>
               </p>
