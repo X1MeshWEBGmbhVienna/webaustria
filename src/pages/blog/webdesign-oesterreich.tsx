@@ -181,11 +181,7 @@ export default function WebdesignOesterreich() {
         <div className="max-w-7xl mx-auto mt-4 flex flex-wrap gap-8 text-sm text-gray-600">
           <div>
             <span className="font-semibold">Datum: </span>
-            {new Date(blog.date).toLocaleDateString("de-DE", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            <span className="text-sm">14 Juli 2025</span>
           </div>
           <div>
             <span className="font-semibold">Lesezeit: </span>
@@ -220,7 +216,7 @@ export default function WebdesignOesterreich() {
             <ul className="space-y-6 text-gray-700">
               <li className="flex justify-between">
                 <span className="font-semibold  text-sm">Datum</span>
-                <span className="text-sm">14 July 2025</span>
+                <span className="text-sm">14 Juli 2025</span>
               </li>
               <li className="flex justify-between">
                 <span className="font-semibold  text-sm">Lesezeit</span>

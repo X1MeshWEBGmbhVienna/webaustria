@@ -190,11 +190,13 @@ export default function BlogPage() {
 
                 <div className="flex items-center space-x-4 text-sm">
                   <span className="px-4 py-2 border border-gray-300 rounded-full text-gray-700">
-                    {new Date(post.date).toLocaleDateString("de-DE", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                    {post.id === 0
+                      ? "14. Juli 2025"
+                      : new Date(post.date).toLocaleDateString("de-DE", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        })}
                   </span>
                   <span className="px-4 py-2 border border-blue-500 rounded-full text-blue-500">
                     {post.category}
