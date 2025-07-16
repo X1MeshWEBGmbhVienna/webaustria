@@ -103,6 +103,16 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
     { title: "Immobilien", image: "/assets/images/immobilien.png" },
   ];
 
+  const staticPost = {
+    id: 0,
+    title: "Webdesign Österreich",
+    slug: "webdesign-oesterreich",
+    date: "2025-07-14",
+    category: "Entwicklung",
+    image: "/assets/images/blog11.png", // Local asset path!
+    excerpt: "Warum gutes Design für Unternehmen unverzichtbar ist...",
+  };
+
   const serviceDetails = {
     Webentwicklung: {
       image: webImage,
@@ -1568,25 +1578,37 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8">
                 {latestPosts.map((post) => (
                   <Link
-                    key={post.id}
-                    href={`/blog/${generateSlug(post.title)}`}
+                    key={post.id === 0 ? "static" : post.id}
+                    href={
+                      post.id === 0
+                        ? "/blog/webdesign-oesterreich"
+                        : `/blog/${generateSlug(post.title)}`
+                    }
                     passHref
                   >
-                    <div className="bg-white  md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
+                    <div className="bg-white md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
                       <Image
-                        src={`https://backend.web-austria.at${post.image}`}
+                        src={
+                          post.id === 0
+                            ? "/assets/images/blog11.png"
+                            : post.image.startsWith("http")
+                            ? post.image
+                            : `https://backend.web-austria.at${post.image}`
+                        }
                         alt={post.title}
-                        className="mb-5"
+                        className="mb-5 h-[300px]"
                         width={600}
                         height={500}
                       />
                       <div className="text-sm text-gray-500 mb-2 space-y-2 md:space-y-0 space-x-2">
                         <button className="border border-gray-500 rounded-full px-5 py-3 md:px-4 md:py-2">
-                          {new Date(post.date).toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                          })}
+                          {post.id === 0
+                            ? "14. Juli 2025"
+                            : new Date(post.date).toLocaleDateString("de-DE", {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                              })}
                         </button>
                         <button className="border border-blue-500 rounded-full px-5 py-3 md:px-4 md:py-2">
                           {post.category || "Allgemein"}
@@ -1631,6 +1653,17 @@ interface BlogPost {
 }
 
 export const getServerSideProps: GetServerSideProps = async () => {
+  // Your static post definition
+  const staticPost = {
+    id: 0,
+    title: "Webdesign Österreich",
+    slug: "webdesign-oesterreich",
+    date: "2025-07-14",
+    category: "Entwicklung",
+    image: "/assets/images/blog11.png",
+    excerpt: "Warum gutes Design für Unternehmen unverzichtbar ist...",
+  };
+
   try {
     const response = await fetch(`https://backend.web-austria.at/api/blogs`);
     if (!response.ok) {
@@ -1638,9 +1671,14 @@ export const getServerSideProps: GetServerSideProps = async () => {
     }
     const latestPostsData: BlogPost[] = await response.json();
 
-    const latestPosts = latestPostsData
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 2);
+    // Sort backend posts and pick only the newest one
+    const latestBackendPost = latestPostsData.sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    )[0];
+
+    const latestPosts = latestBackendPost
+      ? [staticPost, latestBackendPost]
+      : [staticPost];
 
     return {
       props: {
@@ -1651,7 +1689,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
     console.error("Error fetching blogs:", error);
     return {
       props: {
-        latestPosts: [], // Fallback: No blogs available
+        latestPosts: [staticPost], // Show only static if backend fails
       },
     };
   }
