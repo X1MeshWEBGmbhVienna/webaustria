@@ -1,8 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
 import { useRouter } from "next/router";
+
+// TypeScript interface for blog post
+interface BlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  date: string;
+  category: string;
+  images: string[];
+  excerpt?: string;
+}
 
 const generateSlug = (title: string) =>
   title
@@ -11,57 +22,31 @@ const generateSlug = (title: string) =>
     .replace(/\s+/g, "-")
     .replace(/[^\w-]+/g, "");
 
-// Page: src/pages/blog/index.tsx
-export default function BlogPage() {
+// Always present static post
+const staticPost: BlogPost = {
+  id: 0,
+  title: "Webdesign Österreich",
+  slug: "webdesign-oesterreich",
+  date: "2025-06-09T08:31:10.000Z",
+  category: "Entwicklung",
+  images: ["/assets/images/blog11.png"],
+  excerpt:
+    "Warum gutes Design für Unternehmen unverzichtbar ist? Webdesign ist längst nicht mehr nur eine Frage des guten Geschmacks – es ist ein entscheidender Erfolgsfaktor für Unternehmen in Österreich.",
+};
+
+interface BlogPageProps {
+  blogPosts?: BlogPost[];
+  isLoggedIn?: boolean;
+}
+
+const BlogPage: React.FC<BlogPageProps> = ({
+  blogPosts = [],
+  isLoggedIn = false,
+}) => {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [blogPosts, setBlogPosts] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [postIdToDelete, setPostIdToDelete] = useState<number | null>(null);
-
-  // Static post always first
-  const staticPost = {
-    id: 0,
-    title: "Webdesign Österreich",
-    slug: "webdesign-oesterreich",
-    date: "2025-06-09T08:31:10.000Z",
-    category: "Entwicklung",
-    images: ["/assets/images/blog11.png"],
-    excerpt:
-      "Warum gutes Design für Unternehmen unverzichtbar ist? Webdesign ist längst nicht mehr nur eine Frage des guten Geschmacks – es ist ein entscheidender Erfolgsfaktor für Unternehmen in Österreich.",
-  };
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) setIsLoggedIn(true);
-
-    async function fetchBlogs() {
-      try {
-        const res = await fetch("https://backend.web-austria.at/api/blogs");
-        if (!res.ok) throw new Error("Failed to fetch blogs");
-        const data = await res.json();
-        const posts = Array.isArray(data) ? data : [];
-        posts.sort(
-          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-        );
-        // ensure images field
-        const enriched = posts.map((p) => ({
-          ...p,
-          images: p.images || (p.image ? [p.image] : []),
-        }));
-        setBlogPosts([staticPost, ...enriched]);
-      } catch (e: any) {
-        setError(e.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchBlogs();
-  }, []);
 
   const handleLogout = () => {
     sessionStorage.removeItem("token");
@@ -94,22 +79,41 @@ export default function BlogPage() {
         }
       );
       if (!res.ok) throw new Error("Delete failed");
-      setBlogPosts((prev) => prev.filter((p) => p.id !== postIdToDelete));
-    } catch (e: any) {
+      router.replace(router.asPath);
+    } catch (e) {
       console.error(e);
     } finally {
       closeModal();
     }
   };
 
-  const filtered =
+  // Defensive: always an array
+  const filtered: BlogPost[] =
     selectedCategory === "All"
       ? blogPosts
       : blogPosts.filter((p) => p.category === selectedCategory);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
-  if (!filtered.length) return <p>No posts available</p>;
+  // Show loading/error/empty (not needed if SSR always returns array)
+  if (!filtered || filtered.length === 0)
+    return (
+      <>
+        <Head>
+          <title>Blog | Web Austria</title>
+          <meta
+            name="description"
+            content="Aktuelle Blogbeiträge rund um Webentwicklung, Design & Digitalisierung."
+          />
+        </Head>
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-4">
+            <h1 className="text-2xl md:text-5xl font-medium mb-10">
+              Einblicke und Ressourcen
+            </h1>
+            <p>Keine Beiträge verfügbar</p>
+          </div>
+        </section>
+      </>
+    );
 
   return (
     <>
@@ -152,9 +156,8 @@ export default function BlogPage() {
 
           {/* Posts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {filtered.map((post) => (
+            {filtered?.map((post) => (
               <div key={post.id} className="space-y-4">
-                {/* Static post uses local image only */}
                 {post.id === 0 ? (
                   <Link href="/blog/webdesign-oesterreich" className="block">
                     <Image
@@ -166,11 +169,10 @@ export default function BlogPage() {
                     />
                   </Link>
                 ) : (
-                  // Backend posts: show all their images
                   post.images.map((img: string, idx: number) => (
                     <Link
                       key={idx}
-                      href={`/blog/${generateSlug(post.title)}`}
+                      href={`/blog/${post.slug || generateSlug(post.title)}`}
                       className="block"
                     >
                       <Image
@@ -270,4 +272,40 @@ export default function BlogPage() {
       )}
     </>
   );
+};
+
+export default BlogPage;
+
+// --- Server-Side Data Fetching (SEO + Defensive)
+export async function getServerSideProps() {
+  let blogPosts: BlogPost[] = [];
+  // Always include staticPost
+  try {
+    const res = await fetch("https://backend.web-austria.at/api/blogs");
+    if (res.ok) {
+      const data = await res.json();
+      const posts = Array.isArray(data) ? data : [];
+      posts.sort(
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
+      const enriched = posts.map((p) => ({
+        ...p,
+        images: p.images || (p.image ? [p.image] : []),
+        slug: p.slug || generateSlug(p.title),
+      }));
+      blogPosts = [staticPost, ...enriched];
+    } else {
+      blogPosts = [staticPost];
+    }
+  } catch {
+    blogPosts = [staticPost];
+  }
+
+  // For SSR login: isLoggedIn false unless you implement cookies/session
+  return {
+    props: {
+      blogPosts: blogPosts || [],
+      isLoggedIn: false,
+    },
+  };
 }

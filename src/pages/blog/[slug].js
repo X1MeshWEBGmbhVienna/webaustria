@@ -1,12 +1,10 @@
-// src/pages/blog/[slug].js
-
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
 import Link from "next/link";
 import { Share2, Facebook, Twitter, Linkedin } from "lucide-react";
 
+// Static FAQ section (unchanged)
 const staticFaq = [
   {
     question: "Professionelle SEO-Optimierung für E-Shops",
@@ -26,85 +24,77 @@ Für Unternehmen, die nicht in bezahlte Anzeigen investieren möchten oder sich 
   },
 ];
 
-export default function BlogDetail() {
-  const router = useRouter();
-  const { slug } = router.query;
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [openIndex, setOpenIndex] = useState(0);
+// Helper: generate a fallback meta description from content
+function getMetaDescription(blog) {
+  if (blog?.description && blog.description.trim() !== "") {
+    return blog.description.trim();
+  }
+  if (blog?.content) {
+    const text = blog.content.replace(/<[^>]+>/g, " ");
+    const words = text.split(/\s+/).filter(Boolean).slice(0, 30);
+    return words.join(" ") + "…";
+  }
+  return "Blogbeitrag bei Web Austria – Aktuelle Einblicke zu Webdesign, Entwicklung & Digitalisierung.";
+}
 
+// Helper for teaser (first 40 words of content)
+function getTeaser(content) {
+  if (!content) return "";
+  const text = content.replace(/<[^>]+>/g, " ");
+  const words = text.split(/\s+/).filter(Boolean).slice(0, 40);
+  return `<p>${words.join(" ")}…</p>`;
+}
+
+export default function BlogDetail({ blog }) {
+  const [openIndex, setOpenIndex] = useState(0);
   const BASE_URL = "https://backend.web-austria.at";
   const readingTime = "3 Min";
+  const teaserHtml = getTeaser(blog?.content);
 
-  // build teaser from first 40 words of blog.content (strip HTML tags)
-  const teaserHtml = blog
-    ? (() => {
-        const text = blog.content.replace(/<[^>]+>/g, " ");
-        const words = text.split(/\s+/).filter(Boolean).slice(0, 40);
-        return `<p>${words.join(" ")}…</p>`;
-      })()
-    : "";
+  // Always generate a unique meta description
+  const metaDescription = getMetaDescription(blog);
 
-  useEffect(() => {
-    if (!slug) return;
-    fetch(`${BASE_URL}/api/${slug}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Blog not found");
-        return res.json();
-      })
-      .then((data) => {
-        setBlog(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError(true);
-        setLoading(false);
-      });
-  }, [slug]);
-
-  if (loading) return <div className="text-center py-20">Loading…</div>;
-  if (error) {
-    router.push("/404");
-    return null;
+  if (!blog) {
+    return (
+      <div className="text-center py-20">
+        <h1 className="text-3xl font-bold">404 – Blog nicht gefunden</h1>
+        <Link
+          href="/blog"
+          className="mt-4 inline-block text-blue-600 underline"
+        >
+          Zurück zum Blog
+        </Link>
+      </div>
+    );
   }
 
   return (
     <>
       <Head>
         <title>{blog.title} | Web Austria</title>
-        <meta name="description" content={blog.description || ""} />
+        <meta name="description" content={metaDescription} />
         <link
           rel="canonical"
           href={`https://www.web-austria.at/blog/${blog.slug}/`}
         />
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
+        <meta property="og:title" content={blog.title} />
+        <meta property="og:description" content={metaDescription} />
         <meta
           property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
+          content={
+            blog.images?.[0]
+              ? `${BASE_URL}${blog.images[0]}`
+              : "https://yourwebsite.com/assets/images/og-image.jpg"
+          }
         />
-
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content="article" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       {/* TOP HEADER */}
       <section className="bg-white pt-16 px-4">
-        {/* <Link
-          href="/blog"
-          className="inline-flex items-center text-blue-600 hover:underline"
-        >
-          ← Zurück zum Blog
-        </Link> */}
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          {/* Title */}
+          {/* Title - always a single h1 per blog post */}
           <h1 className="text-4xl md:text-5xl font-extrabold">{blog.title}</h1>
           <div
             className="text-lg text-gray-700"
@@ -127,7 +117,7 @@ export default function BlogDetail() {
           </div>
         </div>
 
-        {/* Hero image at fixed dimensions */}
+        {/* Hero image */}
         {blog.images?.[0] && (
           <div className="mt-10 max-w-7xl mx-auto relative overflow-hidden rounded-lg shadow-md">
             <Image
@@ -192,7 +182,7 @@ export default function BlogDetail() {
             </div>
 
             {/* Sub-images grid */}
-            {blog.images.slice(1).length > 0 && (
+            {blog.images && blog.images.slice(1).length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-1 gap-6">
                 {blog.images.slice(1).map((img, i) => (
                   <div
@@ -251,13 +241,14 @@ export default function BlogDetail() {
                   ist nicht nur Aushängeschild, sondern aktiver Vertriebs- und
                   Kommunikationskanal. Wer hier spart, spart am falschen Ende.
                 </p>
-                <br></br>
+                <br />
                 <p>
                   <Link href="/" className="text-black ">
                     Erfahren Sie mehr über unsere Leistungen rund um
                     <span className="font-bold underline">
                       {" "}
-                      professionelles Webdesign in<br></br> Österreich
+                      professionelles Webdesign in
+                      <br /> Österreich
                     </span>
                   </Link>
                 </p>
@@ -285,4 +276,26 @@ export default function BlogDetail() {
       </section>
     </>
   );
+}
+
+// SSR: Fetch blog post data
+export async function getServerSideProps(context) {
+  const { slug } = context.params;
+  const BASE_URL = "https://backend.web-austria.at";
+  let blog = null;
+
+  try {
+    const res = await fetch(`${BASE_URL}/api/${slug}`);
+    if (!res.ok) throw new Error("Blog not found");
+    blog = await res.json();
+  } catch {
+    // Show 404 if blog not found
+    return { props: { blog: null } };
+  }
+
+  return {
+    props: {
+      blog,
+    },
+  };
 }
