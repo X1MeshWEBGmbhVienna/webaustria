@@ -11,7 +11,7 @@ import Section4Img from "../../../public/assets/images/ve-ger3.png";
 import Section6Img from "../../../public/assets/images/ve-ger4.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Ventum Consulting",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

@@ -12,7 +12,7 @@ import Section6Img from "../../../public/assets/images/not-5.png";
 import Section7Img from "../../../public/assets/images/not-6.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Notruf Niederösterreich",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

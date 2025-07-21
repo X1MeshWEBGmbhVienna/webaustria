@@ -11,7 +11,7 @@ import Section4Img from "../../../public/assets/images/os-4.png";
 import Section6Img from "../../../public/assets/images/os-5.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Osteopathie Wien",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

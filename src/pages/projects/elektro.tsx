@@ -11,7 +11,7 @@ import Section4Img from "../../../public/assets/images/e-4.png";
 import Section6Img from "../../../public/assets/images/e-5.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Elektro Kohlbacher",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

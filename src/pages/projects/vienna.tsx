@@ -14,7 +14,7 @@ import Section8Img from "../../../public/assets/images/vien-12.png";
 import Section9Img from "../../../public/assets/images/vien-13.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Vienna Local Guide",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

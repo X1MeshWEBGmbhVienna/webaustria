@@ -11,7 +11,7 @@ import Section4Img from "../../../public/assets/images/p-ger.png";
 import Section6Img from "../../../public/assets/images/pys-5.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Physio in Motion",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

@@ -16,7 +16,7 @@ import Section10Img from "../../../public/assets/images/home-9.png";
 import Section11Img from "../../../public/assets/images/home-8.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "MARKU Steuerberatung",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

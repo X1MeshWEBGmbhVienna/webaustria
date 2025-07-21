@@ -15,7 +15,7 @@ import Section9Img from "../../../public/assets/images/mesh-13.png";
 import Section10Img from "../../../public/assets/images/mesh-14.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Mesh Web",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },

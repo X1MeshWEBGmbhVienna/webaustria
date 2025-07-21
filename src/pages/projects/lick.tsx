@@ -13,7 +13,7 @@ import Section7Img from "../../../public/assets/images/lick-17.png";
 import Section9Img from "../../../public/assets/images/lick-13.png";
 
 const mockProject = {
-  title: "Metag – Webauftritt für Bauunternehmen",
+  title: "Elisabeth Lick",
   heroImage: HeroImg,
   sections: [
     { id: "challenge", title: "Die Herausforderung", image: Section1Img },
