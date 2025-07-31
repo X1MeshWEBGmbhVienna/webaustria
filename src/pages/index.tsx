@@ -1589,17 +1589,18 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
                     <div className="bg-white md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
                       <Image
                         src={
-                          post.id === 0
-                            ? "/assets/images/blog11.png"
+                          post.id === 0 || post.id === -1
+                            ? post.image // për imazhet lokale të static posts
                             : post.image.startsWith("http")
                             ? post.image
                             : `https://backend.web-austria.at${post.image}`
                         }
                         alt={post.title}
-                        className="mb-5 h-[300px]"
+                        className="mb-5 h-[300px] object-cover w-full rounded-md"
                         width={600}
                         height={500}
                       />
+
                       <div className="text-sm text-gray-500 mb-2 space-y-2 md:space-y-0 space-x-2">
                         <button className="border border-gray-500 rounded-full px-5 py-3 md:px-4 md:py-2">
                           {post.id === 0
@@ -1663,6 +1664,16 @@ export const getServerSideProps: GetServerSideProps = async () => {
     image: "/assets/images/blog11.png",
     excerpt: "Warum gutes Design für Unternehmen unverzichtbar ist...",
   };
+  const staticPost2 = {
+    id: -1,
+    title: "Was ist Webdesign?",
+    slug: "was-ist-webdesign",
+    date: "2025-07-25",
+    category: "Allgemein",
+    image: "/assets/images/blogwas.png",
+    excerpt:
+      "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
+  };
 
   try {
     const response = await fetch(`https://backend.web-austria.at/api/blogs`);
@@ -1677,7 +1688,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
     )[0];
 
     const latestPosts = latestBackendPost
-      ? [staticPost, latestBackendPost]
+      ? [staticPost2, staticPost]
       : [staticPost];
 
     return {
