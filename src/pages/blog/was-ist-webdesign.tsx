@@ -28,8 +28,8 @@ interface BlogData {
 }
 
 const blog: BlogData = {
-  title: "WAS IST WEB DESIGN",
-  excerpt: `<p ><strong>Einführung in die Grundlagen des Webdesigns</strong>
+  title: "WAS IST WEB\nDESIGN",
+  excerpt: `<p ><strong>Einführung in die Grundlagen des Webdesigns</strong><br>
   <span style="font-weight: 300; font-size: 20px;">
  Webdesign ist mehr als nur die visuelle Gestaltung einer Website. Es ist eine Kunst und Wissenschaft, die verschiedene Disziplinen vereint, um eine ansprechende und funktionale Online-Präsenz zu schaffen.</span></p>`,
   date: "2025-06-09T08:31:10.000Z",
@@ -192,7 +192,9 @@ export default function WebdesignOesterreich() {
       <section className="bg-white pt-20 px-3 md:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-start">
           <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
-            {blog.title}
+            WAS IST WEB
+            <br />
+            DESIGN
           </h1>
           <div
             className="prose prose-lg max-w-none text-xl text-gray-700"
