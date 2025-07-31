@@ -22,16 +22,27 @@ const generateSlug = (title: string) =>
     .replace(/\s+/g, "-")
     .replace(/[^\w-]+/g, "");
 
-// Always present static post
+// Static posts
 const staticPost: BlogPost = {
   id: 0,
   title: "Webdesign Österreich",
   slug: "webdesign-oesterreich",
-  date: "2025-06-09T08:31:10.000Z",
+  date: "2025-07-14T08:31:10.000Z",
   category: "Entwicklung",
   images: ["/assets/images/blog11.png"],
   excerpt:
     "Warum gutes Design für Unternehmen unverzichtbar ist? Webdesign ist längst nicht mehr nur eine Frage des guten Geschmacks – es ist ein entscheidender Erfolgsfaktor für Unternehmen in Österreich.",
+};
+
+const staticPost2: BlogPost = {
+  id: -1,
+  title: "Was ist Webdesign?",
+  slug: "was-ist-webdesign",
+  date: "2025-07-25T10:00:00.000Z",
+  category: "Allgemein",
+  images: ["/assets/images/blogwas.png"],
+  excerpt:
+    "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
 };
 
 interface BlogPageProps {
@@ -87,13 +98,11 @@ const BlogPage: React.FC<BlogPageProps> = ({
     }
   };
 
-  // Defensive: always an array
   const filtered: BlogPost[] =
     selectedCategory === "All"
       ? blogPosts
       : blogPosts.filter((p) => p.category === selectedCategory);
 
-  // Show loading/error/empty (not needed if SSR always returns array)
   if (!filtered || filtered.length === 0)
     return (
       <>
@@ -158,7 +167,7 @@ const BlogPage: React.FC<BlogPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {filtered?.map((post) => (
               <div key={post.id} className="space-y-4">
-                {post.id === 0 ? (
+                {post.id === 0 && (
                   <Link href="/blog/webdesign-oesterreich" className="block">
                     <Image
                       src="/assets/images/blog11.png"
@@ -168,7 +177,22 @@ const BlogPage: React.FC<BlogPageProps> = ({
                       className="w-full h-[280px] object-cover rounded-md"
                     />
                   </Link>
-                ) : (
+                )}
+
+                {post.id === -1 && (
+                  <Link href="/blog/was-ist-webdesign" className="block">
+                    <Image
+                      src="/assets/images/blogwas.png"
+                      alt="Was ist Webdesign"
+                      width={600}
+                      height={400}
+                      className="w-full h-[280px] object-cover rounded-md"
+                    />
+                  </Link>
+                )}
+
+                {post.id !== 0 &&
+                  post.id !== -1 &&
                   post.images.map((img: string, idx: number) => (
                     <Link
                       key={idx}
@@ -187,18 +211,15 @@ const BlogPage: React.FC<BlogPageProps> = ({
                         className="w-full h-auto object-cover rounded-md"
                       />
                     </Link>
-                  ))
-                )}
+                  ))}
 
                 <div className="flex items-center space-x-4 text-sm">
                   <span className="px-4 py-2 border border-gray-300 rounded-full text-gray-700">
-                    {post.id === 0
-                      ? "14. Juli 2025"
-                      : new Date(post.date).toLocaleDateString("de-DE", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
+                    {new Date(post.date).toLocaleDateString("de-DE", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
                   </span>
                   <span className="px-4 py-2 border border-blue-500 rounded-full text-blue-500">
                     {post.category}
@@ -207,7 +228,7 @@ const BlogPage: React.FC<BlogPageProps> = ({
 
                 <h2 className="text-2xl font-medium">{post.title}</h2>
 
-                {isLoggedIn && post.id !== 0 && (
+                {isLoggedIn && post.id > 0 && (
                   <div className="flex space-x-2">
                     <Link href={`/blog/edit/${post.slug}`}>
                       <button className="px-4 py-2 bg-black text-white rounded-md">
@@ -279,7 +300,6 @@ export default BlogPage;
 // --- Server-Side Data Fetching (SEO + Defensive)
 export async function getServerSideProps() {
   let blogPosts: BlogPost[] = [];
-  // Always include staticPost
   try {
     const res = await fetch("https://backend.web-austria.at/api/blogs");
     if (res.ok) {
@@ -293,15 +313,14 @@ export async function getServerSideProps() {
         images: p.images || (p.image ? [p.image] : []),
         slug: p.slug || generateSlug(p.title),
       }));
-      blogPosts = [staticPost, ...enriched];
+      blogPosts = [staticPost2, staticPost, ...enriched];
     } else {
-      blogPosts = [staticPost];
+      blogPosts = [staticPost2, staticPost];
     }
   } catch {
-    blogPosts = [staticPost];
+    blogPosts = [staticPost2, staticPost];
   }
 
-  // For SSR login: isLoggedIn false unless you implement cookies/session
   return {
     props: {
       blogPosts: blogPosts || [],
