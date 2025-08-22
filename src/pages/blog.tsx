@@ -45,6 +45,17 @@ const staticPost2: BlogPost = {
     "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
 };
 
+const staticPost3: BlogPost = {
+  id: -2,
+  title: "Webdesign Salzburg",
+  slug: "webdesign-salzburg-agentur",
+  date: "2025-08-18T00:00:00.000Z",
+  category: "Allgemein",
+  images: ["/assets/images/blog-22.png"],
+  excerpt:
+    "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
+};
+
 interface BlogPageProps {
   blogPosts?: BlogPost[];
   isLoggedIn?: boolean;
@@ -124,6 +135,10 @@ const BlogPage: React.FC<BlogPageProps> = ({
       </>
     );
 
+  // helper për src nga backend – si e kishe më parë
+  const toBackendSrc = (img: string) =>
+    img.startsWith("http") ? img : `https://backend.web-austria.at${img}`;
+
   return (
     <>
       <Head>
@@ -166,7 +181,8 @@ const BlogPage: React.FC<BlogPageProps> = ({
           {/* Posts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {filtered?.map((post) => (
-              <div key={post.id} className="space-y-4">
+              <div key={`${post.id}-${post.slug}`} className="space-y-4">
+                {/* Static post 1 */}
                 {post.id === 0 && (
                   <Link href="/blog/webdesign-oesterreich" className="block">
                     <Image
@@ -179,11 +195,12 @@ const BlogPage: React.FC<BlogPageProps> = ({
                   </Link>
                 )}
 
+                {/* Static post 2 */}
                 {post.id === -1 && (
                   <Link href="/blog/was-ist-webdesign" className="block">
                     <Image
                       src="/assets/images/blogwas.png"
-                      alt="Was ist Webdesign"
+                      alt="Was ist Webdesign?"
                       width={600}
                       height={400}
                       className="w-full h-[280px] object-cover rounded-md"
@@ -191,20 +208,32 @@ const BlogPage: React.FC<BlogPageProps> = ({
                   </Link>
                 )}
 
-                {post.id !== 0 &&
-                  post.id !== -1 &&
-                  post.images.map((img: string, idx: number) => (
+                {/* Static post 3 */}
+                {post.id === -2 && (
+                  <Link
+                    href="/blog/webdesign-salzburg-agentur"
+                    className="block"
+                  >
+                    <Image
+                      src="/assets/images/blog-22.png"
+                      alt="Webdesign Salzburg"
+                      width={600}
+                      height={400}
+                      className="w-full h-[280px] object-cover rounded-md"
+                    />
+                  </Link>
+                )}
+
+                {/* Dynamic posts from API only */}
+                {post.id > 0 &&
+                  post.images?.map((img: string, idx: number) => (
                     <Link
                       key={idx}
                       href={`/blog/${post.slug || generateSlug(post.title)}`}
                       className="block"
                     >
                       <Image
-                        src={
-                          img.startsWith("http")
-                            ? img
-                            : `https://backend.web-austria.at${img}`
-                        }
+                        src={toBackendSrc(img)}
                         alt={post.title}
                         width={600}
                         height={400}
@@ -308,17 +337,17 @@ export async function getServerSideProps() {
       posts.sort(
         (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
       );
-      const enriched = posts.map((p) => ({
+      const enriched: BlogPost[] = posts.map((p: any) => ({
         ...p,
         images: p.images || (p.image ? [p.image] : []),
         slug: p.slug || generateSlug(p.title),
       }));
-      blogPosts = [staticPost2, staticPost, ...enriched];
+      blogPosts = [staticPost3, staticPost2, staticPost, ...enriched];
     } else {
-      blogPosts = [staticPost2, staticPost];
+      blogPosts = [staticPost3, staticPost2, staticPost];
     }
   } catch {
-    blogPosts = [staticPost2, staticPost];
+    blogPosts = [staticPost3, staticPost2, staticPost];
   }
 
   return {

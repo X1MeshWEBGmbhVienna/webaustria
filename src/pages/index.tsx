@@ -1569,60 +1569,76 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
                 </Link>
               </div>
             </div>
+
             <p className="md:text-3xl text-xl font-normal lg:mb-10 whitespace-nowrap">
               Verwandte Einblicke & Ressourcen
             </p>
+
             {latestPosts.length === 0 ? (
               <p className="text-gray-500">Keine Beiträge verfügbar.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8">
-                {latestPosts.map((post) => (
-                  <Link
-                    key={post.id === 0 ? "static" : post.id}
-                    href={
-                      post.id === 0
-                        ? "/blog/webdesign-oesterreich"
-                        : `/blog/${generateSlug(post.title)}`
-                    }
-                    passHref
-                  >
-                    <div className="bg-white md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
-                      <Image
-                        src={
-                          post.id === 0 || post.id === -1
-                            ? post.image // për imazhet lokale të static posts
-                            : post.image.startsWith("http")
-                            ? post.image
-                            : `https://backend.web-austria.at${post.image}`
-                        }
-                        alt={post.title}
-                        className="mb-5 h-[300px] object-cover w-full rounded-md"
-                        width={600}
-                        height={500}
-                      />
+                {latestPosts.map((post: any) => {
+                  // normalize one image field for rendering
+                  const imageSrc: string =
+                    post.image || (post.images && post.images[0]) || "";
 
-                      <div className="text-sm text-gray-500 mb-2 space-y-2 md:space-y-0 space-x-2">
-                        <button className="border border-gray-500 rounded-full px-5 py-3 md:px-4 md:py-2">
-                          {post.id === 0
-                            ? "14. Juli 2025"
-                            : new Date(post.date).toLocaleDateString("de-DE", {
-                                year: "numeric",
-                                month: "long",
-                                day: "numeric",
-                              })}
-                        </button>
-                        <button className="border border-blue-500 rounded-full px-5 py-3 md:px-4 md:py-2">
-                          {post.category || "Allgemein"}
-                        </button>
+                  // robust href: prefer explicit slug; fallback to generated slug
+                  const href = post.slug
+                    ? `/blog/${post.slug}`
+                    : post.id === 0
+                    ? "/blog/webdesign-salzburg-agentur"
+                    : `/blog/${generateSlug(post.title)}`;
+
+                  // build final src (backend vs local)
+                  const src =
+                    imageSrc.startsWith("http") || imageSrc.startsWith("/")
+                      ? imageSrc
+                      : `https://backend.web-austria.at${imageSrc}`;
+
+                  return (
+                    <Link
+                      key={`${post.id}-${post.slug || post.title}`}
+                      href={href}
+                      passHref
+                    >
+                      <div className="bg-white md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
+                        <Image
+                          src={src}
+                          alt={post.title}
+                          className="mb-5 h-[300px] object-cover w-full rounded-md"
+                          width={600}
+                          height={500}
+                        />
+
+                        <div className="text-sm text-gray-500 mb-2 space-y-2 md:space-y-0 space-x-2">
+                          <button className="border border-gray-500 rounded-full px-5 py-3 md:px-4 md:py-2">
+                            {post.id === 0
+                              ? "18. August 2025"
+                              : new Date(post.date).toLocaleDateString(
+                                  "de-DE",
+                                  {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
+                                  }
+                                )}
+                          </button>
+                          <button className="border border-blue-500 rounded-full px-5 py-3 md:px-4 md:py-2">
+                            {post.category || "Allgemein"}
+                          </button>
+                        </div>
+
+                        <p className="md:text-2xl text-lg font-normal mb-3">
+                          {post.title}
+                        </p>
                       </div>
-                      <p className="md:text-2xl text-lg font-normal mb-3">
-                        {post.title}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
             )}
+
             {/* 'See All' Button for Mobile */}
             <div className="flex justify-center md:hidden mt-4">
               <Link href="/blog" passHref>
@@ -1654,15 +1670,15 @@ interface BlogPost {
 }
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  // Your static post definition
   const staticPost = {
     id: 0,
-    title: "Webdesign Österreich",
-    slug: "webdesign-oesterreich",
-    date: "2025-07-14",
-    category: "Entwicklung",
-    image: "/assets/images/blog11.png",
-    excerpt: "Warum gutes Design für Unternehmen unverzichtbar ist...",
+    title: "Webdesign Salzburg",
+    slug: "webdesign-salzburg-agentur",
+    date: "2025-08-18T00:00:00.000Z",
+    category: "Allgemein",
+    images: ["/assets/images/blog-22.png"],
+    excerpt:
+      "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
   };
   const staticPost2 = {
     id: -1,
@@ -1688,7 +1704,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
     )[0];
 
     const latestPosts = latestBackendPost
-      ? [staticPost2, staticPost]
+      ? [staticPost, staticPost2]
       : [staticPost];
 
     return {
@@ -1700,7 +1716,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
     console.error("Error fetching blogs:", error);
     return {
       props: {
-        latestPosts: [staticPost], // Show only static if backend fails
+        latestPosts: [staticPost],
       },
     };
   }
