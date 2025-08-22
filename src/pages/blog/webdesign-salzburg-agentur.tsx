@@ -28,7 +28,7 @@ interface BlogData {
 }
 
 const blog: BlogData = {
-  title: "WEBDESIGN SALZBurg",
+  title: "WEBDESIGN SALZBURG",
   excerpt: `<p ><strong>Warum Webdesign in Salzburg ein echter Game-Changer ist</strong>
   <span style="font-weight: 300; font-size: 20px;">
 Salzburg ist nicht nur Mozartstadt und Touristenmagnet, sondern auch ein florierender Wirtschaftsstandort mit zahlreichen kleinen und mittelständischen Unternehmen. In einer Welt, in der über 90 % der Kundensuchen online beginnen, ist ein professioneller Webauftritt kein Extra, sondern eine Grundvoraussetzung.</span></p>`,
