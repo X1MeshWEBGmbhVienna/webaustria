@@ -19,6 +19,7 @@ import webImage from "../../public/assets/images/homeservice.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import { useEffect, useState } from "react";
+import { getYouTubeId, getYouTubeThumb } from "../../utils/youtube";
 import Jay from "../../public/assets/images/jay.png";
 import Claudia from "../../public/assets/images/claudia.png";
 import Micheal from "../../public/assets/images/micheal.png";
@@ -92,6 +93,9 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
       window.removeEventListener("load", initializeCalendlyWidget);
     };
   }, []);
+
+  const videoUrl = "https://youtu.be/8cmEpzDO2QY";
+  const videoId = getYouTubeId(videoUrl);
 
   const industries = [
     { title: "Gastronomie", image: "/assets/images/gastronomie.png" },
@@ -500,20 +504,24 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               />
             </div>
           </main>
-          {/* Vimeo Video Embed */}
-          <div className="container lg:pt-28 pt-0">
-            <div className="" onClick={() => setIsVideoLoaded(true)}>
-              <Image
-                src={home1}
-                alt="Click Video"
-                width={1240}
-                height={652}
-                className="rounded-sm object-cover"
-                priority
-                loading="eager"
-              />
+
+          {/*Youtube video*/}
+          <div className="container lg:pt-28 pt-0 lg:px-0">
+            <div
+              className="relative w-full overflow-hidden rounded-sm"
+              style={{ paddingTop: "56.25%" }}
+            >
+              <iframe
+                className="absolute top-0 left-0 w-full h-full"
+                src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
+                title="5 Fragen, die Sie jeder Webdesign-Agentur in Wien stellen sollten"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
             </div>
           </div>
+
           {/* Introductory Text */}
           <section className="md:py-52 pt-12 md:flex container justify-between">
             <div className="lg:w-6/12">

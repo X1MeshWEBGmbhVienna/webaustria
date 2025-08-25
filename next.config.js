@@ -15,12 +15,14 @@ module.exports = {
   trailingSlash: true,
 
   images: {
-    domains: [
-      "www.web-austria.at",
-      "localhost",
-      "staging.web-austria.at",
-      "backend.web-austria.at",
-      "backend-staging.web-austria.at",
+    remotePatterns: [
+      { protocol: "https", hostname: "www.web-austria.at" },
+      { protocol: "http", hostname: "localhost" },
+      { protocol: "https", hostname: "staging.web-austria.at" },
+      { protocol: "https", hostname: "backend.web-austria.at" },
+      { protocol: "https", hostname: "backend-staging.web-austria.at" },
+      { protocol: "https", hostname: "img.youtube.com" },
+      { protocol: "https", hostname: "i.ytimg.com" },
     ],
   },
 

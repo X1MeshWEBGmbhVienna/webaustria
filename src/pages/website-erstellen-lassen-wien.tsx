@@ -13,6 +13,7 @@ import img6 from "../../public/assets/images/image6.jpg";
 import img7 from "../../public/assets/images/image7.jpg";
 import mainImage from "../../public/assets/images/mainservice.png";
 import { useEffect, useState } from "react";
+
 import arnela from "../../public/assets/images/meriton2.png";
 import Jay from "../../public/assets/images/jay.png";
 import Claudia from "../../public/assets/images/claudia.png";
@@ -37,7 +38,10 @@ import CalendlyPopup from "../components/CalendlyPopup";
 import click from "../../public/assets/images/check-circle.png";
 import { FaArrowRight } from "react-icons/fa";
 import { useRouter } from "next/router";
+import { getYouTubeId, getYouTubeThumb } from "../../utils/youtube";
 
+const videoUrl = "https://youtu.be/8cmEpzDO2QY";
+const videoId = getYouTubeId(videoUrl);
 const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
   const industries = [
     { title: "WordPress", image: "/assets/images/wordpress.png" },
@@ -54,6 +58,7 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
     { title: "Fillament", image: "/assets/images/fi.png" },
     { title: "Adobe", image: "/assets/images/adobe.png" },
   ];
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   const steps = [
     {
@@ -477,6 +482,23 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
                 <Image src={Cert4} alt="Review 1" />
               </div>
             </div>
+          </div>
+        </div>
+
+        {/*Youtube video*/}
+        <div className="container lg:pt-28 pt-0 lg:px-0">
+          <div
+            className="relative w-full overflow-hidden rounded-sm"
+            style={{ paddingTop: "56.25%" }}
+          >
+            <iframe
+              className="absolute top-0 left-0 w-full h-full"
+              src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
+              title="5 Fragen, die Sie jeder Webdesign-Agentur in Wien stellen sollten"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
           </div>
         </div>
 
