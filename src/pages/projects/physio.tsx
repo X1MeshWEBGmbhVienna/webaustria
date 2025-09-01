@@ -41,7 +41,7 @@ export default function ProjectPage() {
             {/* left side */}
             <div className="text-center md:text-left space-y-4">
               <p className="text-sm text-[#19232D] tracking-wider">
-                UI/UX Design
+                UI/UX Design, Webentwicklung
               </p>
               <h1 className="text-2xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                 Physio in Motion
@@ -53,12 +53,13 @@ export default function ProjectPage() {
                 Dynamik und Wohlbefinden,<br></br> unterstützt durch eine fein
                 abgestimmte Nutzerführung und eine gezielte mobile Optimierung.
               </p>
-              <span
-                aria-disabled="true"
-                className="inline-block text-[#0C2CE8] opacity-80 cursor-not-allowed"
+              <a
+                target="_blank"
+                href="https://physioinmotion.at/"
+                className="inline-block text-[#0C2CE8] hover:underline underline"
               >
-                Noch in der Programmierung
-              </span>
+                Zur Webseite
+              </a>
             </div>
           </div>
         </section>

@@ -41,7 +41,7 @@ export default function ProjectPage() {
             {/* left side */}
             <div className="text-center md:text-left space-y-4">
               <p className="text-sm text-[#19232D] tracking-wider">
-                UI/UX Design
+                UI/UX Design, Webentwicklung
               </p>
               <h1 className="text-2xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                 Osteopathie Wien
@@ -54,12 +54,13 @@ export default function ProjectPage() {
                 einer nahtlosen Terminbuchung –<br></br> optimiert für
                 Patient:innen jeder Altersgruppe.
               </p>
-              <span
-                aria-disabled="true"
-                className="inline-block text-[#0C2CE8] opacity-80 cursor-not-allowed"
+              <a
+                target="_blank"
+                href="https://osteopathie.wien/"
+                className="inline-block text-[#0C2CE8] hover:underline underline"
               >
-                Noch in der Programmierung
-              </span>
+                Zur Webseite
+              </a>
             </div>
           </div>
         </section>
