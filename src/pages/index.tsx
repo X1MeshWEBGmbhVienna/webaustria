@@ -30,7 +30,6 @@ import Wolf1 from "../../public/assets/images/wolf1.svg";
 import { GetServerSideProps } from "next";
 import Stars from "../../public/assets/images/stars.svg";
 import Jay1 from "../../public/assets/images/jay1.svg";
-import KundenstimmenSlider from "../components/KundenstimmenSlider";
 import "react-datepicker/dist/react-datepicker.css";
 import click from "../../public/assets/images/check-circle.png";
 import logo from "../../public/assets/images/home-new11.png";
@@ -205,7 +204,52 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
     },
   };
 
-  // Sandbox "Unser Prozess" wird direkt auf der Startseite verwendet.
+  const steps = [
+    {
+      title: (
+        <>
+          <span className="text-sm pr-2 underline">01</span> Ideenfindung &
+          Prüfung
+        </>
+      ),
+      description:
+        "Gemeinsam schmieden wir Pläne, um Ihre Idee in ein funktionales digitales Produkt zu verwandeln. Wir analysieren Ihre geschäftlichen Anforderungen und gleichen sie mit den tatsächlichen Nutzerbedürfnissen ab. Darauf aufbauend entwickeln wir eine Umsetzungsstrategie.",
+      image: "/assets/images/illustration1.png",
+    },
+    {
+      title: (
+        <>
+          <span className="text-sm pr-2 underline">02</span> Produktgestaltung
+        </>
+      ),
+      description:
+        "In der Produktgestaltung hauchen wir Ihren Visionen Leben ein. Mit unserer kreativen und technischen Expertise entsteht ein attraktives digitales Produkt. Unsere funktionale und ästhetische Ausrichtung hat das Potenzial, potenzielle Nutzer in treue Kunden zu verwandeln.",
+      image: "/assets/images/illustration-2.webp",
+    },
+    {
+      title: (
+        <>
+          <span className="text-sm pr-2 underline">03</span> Entwicklung des
+          Webauftritts
+        </>
+      ),
+      description:
+        "Hier setzen wir das visualisierte Produktkonzept in die Realität um. Wir wählen die passende Technologie sorgfältig aus und legen Wert darauf, dass sie zukunftsfähig ist und Raum für künftige Verbesserungen Ihres Produkts bietet.",
+      image: "/assets/images/illustration-4.webp",
+    },
+    {
+      title: (
+        <>
+          <span className="text-sm pr-2 underline">04</span> Optimierung
+        </>
+      ),
+      description:
+        "Die Arbeit an Ihrem digitalen Produkt endet nicht mit der Veröffentlichung. Wir beobachten, wie reale Nutzer mit Ihrem Produkt interagieren und identifizieren Möglichkeiten zur Optimierung. Anschließend arbeiten wir kontinuierlich an Updates, um Sicherheit zu gewährleisten und die Erwartungen der Nutzer zu erfüllen.",
+      image: "/assets/images/illustration-3.webp",
+    },
+  ];
+
+  const [activeStep, setActiveStep] = useState(0);
   const [showFinalForm, setShowFinalForm] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -367,8 +411,50 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               <div className="flex mt-4 justify-between items-center">
                 <Image src={click} className="w-6 h-6" alt="Web Austria Logo" />
                 <p className="text-[#2E2E2E] ">
-                  Zertifizierter KMU Digital Consultant – Ihr Partner für die
-                  digitale Transformation
+                   Inhalte für #unseredienstleistungenblack1
+
+Main-Tab 1 — Label
+
+Website erstellen lassen in Wien
+
+Intro unter Titel (2 Absätze, kurz):
+Unsere Webdesign-Agentur in Wien entwickelt Websites mit klarem Fokus auf Sichtbarkeit und Leads. Wir analysieren Ziele, Zielgruppen und Wettbewerb und leiten daraus eine Sitemap ab, die Suchintentionen trifft.
+Die Umsetzung ist technisch sauber, schnell und SEO-stark. So entsteht eine Website, die zu Ihrer Marke passt, professionell wirkt und nachweislich Anfragen generiert.
+
+Sub-Tabs (je 1–2 Sätze):
+	•	Planung & Strategie: Briefing, Zieldefinition und Wettbewerbsanalyse führen zu einer Informationsarchitektur, die Nutzer:innen schnell zum Kontakt führt.
+	•	Technische Umsetzung: Modularer, suchmaschinenfreundlicher Code mit Fokus auf Core Web Vitals – stabil, schnell und CMS-fähig.
+	•	SEO-Basis & Tracking: Onpage-SEO ab Tag 1 (Titles/Meta, interne Links, Schema) plus Event-Tracking für Leads, Anrufe und Formulare.
+
+⸻
+
+Main-Tab 2 — Label
+
+Webdesigner in Wien
+
+Intro unter Titel (2 Absätze, kurz):
+Unsere Webdesigner verbinden starke UX/UI mit klaren Botschaften und CTAs – für spürbar bessere Interaktionsraten.
+Responsive und barrierearme Gestaltung sorgt dafür, dass Ihre Inhalte auf allen Geräten überzeugen und professionell wirken.
+
+Sub-Tabs (je 1–2 Sätze):
+	•	UX/UI & Conversion: Klare Hierarchien, präzise Microcopy und visuelle Führung nehmen Hürden und leiten zum nächsten Schritt.
+	•	Responsive & Barrierefreiheit: Mobile-First, solide Accessibility-Basics und performante Komponenten reduzieren Absprünge und erhöhen die Verweildauer.
+	•	Markenauftritt & Visuals: Konsistentes Branding und visuelles Storytelling machen Ihre Marke wiedererkennbar – besonders für Zielgruppen in Wien.
+
+⸻
+
+Main-Tab 3 — Label
+
+Agentur für Webdesign
+
+Intro unter Titel (2 Absätze, kurz):
+Full-Service aus einer Hand: Strategie, Content, Design, Entwicklung und Onpage-SEO – mit Fixpreis, Meilensteinen und wöchentlichen Updates.
+Nach dem Launch begleiten wir Sie mit Wartung, Security und datengetriebener Weiterentwicklung, damit die Website dauerhaft performt.
+
+Sub-Tabs (je 1–2 Sätze):
+	•	Full-Service & Projektsteuerung: Ein Team, ein Fahrplan, ein Ansprechpartner – transparent gesteuert bis zum Go-Live.
+	•	Wartung & Weiterentwicklung: Updates, Backups und Monitoring plus Iterationen auf Basis von Analytics und Tests – statt Einmal-Projekt.
+	•	Content & Local-SEO (Wien): Suchintention-Texte, lokale Signale und interne Verlinkung erhöhen die Sichtbarkeit in Wien und bringen qualifizierte Anfragen.
                 </p>
               </div>
               <div className="flex mt-4 items-start ">
@@ -856,60 +942,340 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
           />
         </div>
 
-        <KundenstimmenSlider variant="dark" />
+        <section className="mt-96">
+          <div className="max-w-7xl mx-auto  md:py-28 md:mb-20 pt-80  md:px-0">
+            <p className="uppercase text-sm md:px-0 px-4">Testimonials</p>
+            <p className="text-2xl md:text-4xl md:mb-8 md:px-0 px-4  font-normal">
+              Was unsere <span className="text-blue-800">Kunden</span> sagen
+            </p>
+            <div className="md:grid md:grid-cols-2 gap-6">
+              {/* Testimonial Card */}
+              <div className="md:border-b p-4 max-w-4xl">
+                <div className="space-y-4 pb-4">
+                  <Image
+                    src={Mark1}
+                    alt="Michael Tinhof"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                  <Image
+                    src={Stars}
+                    alt="Stars"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                </div>
+                <p className="text-sm md:text-base text-gray-800">
+                  "Das Logo, Branding und Webdesign spiegeln genau das wider,
+                  was wir mit unserer Kanzlei vermitteln möchten – Klarheit,
+                  Vertrauen und Persönlichkeit. Ein großes Danke an das Team von
+                  Web Austria für die kreative und unermüdliche Begleitung auf
+                  diesem Weg. Wir freuen uns auf alles, was noch kommt –
+                  gemeinsam wachsen!"
+                </p>
+                <div className="flex items-center mt-4">
+                  <Image
+                    src={Mark}
+                    alt="Michael Tinhof"
+                    width={55}
+                    height={55}
+                    className="rounded-sm"
+                  />
+                  <div className="md:ml-6 ml-2 md:flex">
+                    <p className="text-base text-left md:text-start font-medium mr-2">
+                      Mark Marku
+                    </p>
+                    <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                      / Geschäftsführung
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="md:border-b p-4 max-w-4xl">
+                <div className="space-y-4 pb-4">
+                  <Image
+                    src={Ekena1}
+                    alt="Michael Tinhof"
+                    width={100}
+                    height={100}
+                    className="rounded-sm filter grayscale"
+                  />
+                  <Image
+                    src={Stars}
+                    alt="Stars"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                </div>
+                <p className="text-sm md:text-base text-gray-800">
+                  „Wir sind super zufrieden mit dem Ergebnis. Web Austria hat
+                  für uns einen modernen Onlineshop erstellt, der perfekt zu
+                  unserer Marke passt. Die Zusammenarbeit war unkompliziert und
+                  professionell – alles lief reibungslos. Besonders stark war
+                  die SEO-Strategie: Unsere Sichtbarkeit bei Google ist seit dem
+                  Relaunch deutlich gestiegen. Danke für die tolle Arbeit!“
+                </p>
+                <div className="flex items-center mt-4">
+                  <Image
+                    src={Ekena}
+                    alt="Michael Tinhof"
+                    width={55}
+                    height={55}
+                    className="rounded-sm"
+                  />
+                  <div className="md:ml-6 ml-2 md:flex">
+                    <p className="text-base text-left md:text-start font-medium mr-2">
+                      Fisnik Gjikokaj
+                    </p>
+                    <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                      / Geschäftsführung
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="md:border-b p-4 max-w-4xl">
+                <div className="space-y-4 pb-4">
+                  <Image
+                    src={Jay1}
+                    alt="Jay Gushin"
+                    width={130}
+                    height={130}
+                    className="rounded-sm"
+                  />
+                  <Image
+                    src={Stars}
+                    alt="Stars"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                </div>
+                <p className="text-sm md:text-base text-gray-800">
+                  "Unsere Investition in eine Website durch Web-Austria hat sich
+                  mehr als ausgezahlt. Zwar liegen die Kosten etwas über dem
+                  Durchschnitt, aber der WOW-Effekt unserer neuen Online-Präsenz
+                  ist unübertroffen. Unsere Website sticht nun deutlich aus der
+                  Masse heraus, ein echter Gewinn für unser Unternehmen."
+                </p>
+                <div className="flex items-center mt-4">
+                  <Image
+                    src={Jay}
+                    alt="Jay Gushin"
+                    width={55}
+                    height={55}
+                    className="rounded-sm"
+                  />
+                  <div className="md:ml-6 ml-2 md:flex">
+                    <p className="text-base text-left md:text-start font-medium mr-2">
+                      Jay Gushin
+                    </p>
+                    <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                      / CEO, StraightUp Consulting
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-        <section id="unserprozess1" className="bg-[#F5F7FB]">
-          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
-            <div className="text-center max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">Unser Prozess</h2>
-              <p className="mt-3 text-gray-600">Entwickeln oder verbessern Sie Ihr digitales Produkt.</p>
+              {/* Additional Testimonial Cards */}
+              <div className="md:border-b p-4 max-w-4xl">
+                <div className="space-y-4 pb-4">
+                  <Image
+                    src={Claudia1}
+                    alt="Claudia Dallinger"
+                    width={150}
+                    height={150}
+                    className="rounded-sm"
+                  />
+                  <Image
+                    src={Stars}
+                    alt="Stars"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                </div>
+                <p className="text-sm md:text-base text-gray-800">
+                  "Bis zu unserer Zusammenarbeit mit Web-Austria spiegelte
+                  unsere Website nicht wider, was unser Unternehmen einzigartig
+                  macht. Erst durch ihre Expertise erkannten wir, wie wichtig
+                  eine repräsentative Online-Präsenz ist. Jetzt ist unsere
+                  Website sowohl optisch als auch inhaltlich auf einem
+                  Top-Niveau und repräsentiert perfekt unsere Werte und unser
+                  Angebot."
+                </p>
+                <div className="flex items-center mt-4">
+                  <Image
+                    src={Claudia}
+                    alt="Claudia Dallinger"
+                    width={55}
+                    height={55}
+                    className="rounded-sm"
+                  />
+                  <div className="md:ml-6 ml-2 md:flex">
+                    <p className="text-base text-left md:text-start font-medium mr-2">
+                      Claudia Dallinger
+                    </p>
+                    <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                      / CEO, CardSeven GmbH
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="md:border-b p-4 max-w-4xl">
+                <div className="space-y-4 pb-4">
+                  <Image
+                    src={Michael1}
+                    alt="Michael Tinhof"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                  <Image
+                    src={Stars}
+                    alt="Stars"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                </div>
+                <p className="text-sm md:text-base text-gray-800">
+                  "Als neugegründetes Unternehmen waren wir uns unsicher, welche
+                  Schritte für eine erfolgreiche Markenpräsenz notwendig sind.
+                  Die Beratung und Umsetzung durch Meriton von Web-Austria war
+                  erstklassig. Von unserem Logo bis zur Website wurde alles
+                  perfekt realisiert, sodass wir uns optimal am Markt
+                  positionieren können."
+                </p>
+                <div className="flex items-center mt-4">
+                  <Image
+                    src={Micheal}
+                    alt="Michael Tinhof"
+                    width={55}
+                    height={55}
+                    className="rounded-sm"
+                  />
+                  <div className="md:ml-6 ml-2 md:flex">
+                    <p className="text-base text-left md:text-start font-medium mr-2">
+                      Michael Tinhof
+                    </p>
+                    <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                      / CEO, Energie Konzept GmbH
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="md:border-b p-4 max-w-4xl">
+                <div className="space-y-4 pb-4">
+                  <Image
+                    src={Wolf1}
+                    alt="Wolfgang Geist"
+                    width={130}
+                    height={130}
+                    className="rounded-sm"
+                  />
+                  <Image
+                    src={Stars}
+                    alt="Stars"
+                    width={100}
+                    height={100}
+                    className="rounded-sm"
+                  />
+                </div>
+                <p className="text-sm md:text-base text-gray-800">
+                  "Trotz meiner langjährigen Erfahrung in der Branche fehlte es
+                  mir an einem erkennbaren Namen, einem Logo und einer
+                  Online-Präsenz. Dank Web-Austria habe ich jetzt nicht nur ein
+                  einprägsames Branding, sondern auch eine beeindruckende
+                  Website. Ich bin zufriedener denn je und fühle mich perfekt
+                  aufgestellt für die Zukunft."
+                </p>
+                <div className="flex items-center mt-4">
+                  <Image
+                    src={Wolf}
+                    alt="Wolfgang Geist"
+                    width={55}
+                    height={55}
+                    className="rounded-sm"
+                  />
+                  <div className="md:ml-6 ml-2 md:flex">
+                    <p className="text-base text-left md:text-start font-medium mr-2">
+                      Wolfgang Geist
+                    </p>
+                    <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                      / Inhaber, Vienna Local Guide
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white md:py-28 py-10">
+          <div className="max-w-7xl mx-auto md:px-0 px-4">
+            <p className="text-sm mb-2 font-normal uppercase">Unser Prozess</p>
+            <p className="md:text-4xl text-2xl md:mb-12 mb-6 leading-tight md:leading-snug">
+              <span className="text-blue-800">Entwickeln</span> oder verbessern
+              <br />
+              Sie Ihr digitales Produkt.
+            </p>
+          </div>
+
+          {/* Main Content */}
+          <div className="max-w-7xl mx-auto  px-4 flex flex-col md:flex-row">
+            {/* Right side - Image */}
+            <div className="md:w-1/2 flex justify-center items-center">
+              <div className="w-full md:h-80 relative">
+                <Image
+                  key={steps[activeStep].image}
+                  src={steps[activeStep].image}
+                  alt="test"
+                  layout="fill"
+                  objectFit="cover"
+                  className="rounded-lg hidden md:block"
+                />
+              </div>
             </div>
 
-            {/* Steps aus der Sandbox */}
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
-              {[
-                {
-                  n: 1,
-                  title: "Entdeckung",
-                  desc: "Wir verstehen Ziele, Zielgruppe und Anforderungen durch präzise Analyse.",
-                  color: "bg-blue-700",
-                },
-                {
-                  n: 2,
-                  title: "Planung",
-                  desc: "Wir erstellen Roadmap, Wireframes und klare technische Spezifikationen.",
-                  color: "bg-sky-500",
-                },
-                {
-                  n: 3,
-                  title: "Entwicklung",
-                  desc: "Wir setzen Ihr Produkt mit modernen Technologien zuverlässig um.",
-                  color: "bg-green-500",
-                },
-                {
-                  n: 4,
-                  title: "Launch & Support",
-                  desc: "Testing, Deployment und laufende Betreuung für nachhaltigen Erfolg.",
-                  color: "bg-purple-500",
-                },
-              ].map((s, idx) => (
-                <div key={idx} className="text-center">
-                  {/* Connector-Linie auf großen Screens */}
-                  <div className="hidden lg:block h-0.5 bg-gray-200 relative mx-6 mb-8">
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                      <div className={`h-12 w-12 rounded-full ${s.color} text-white flex items-center justify-center text-lg font-semibold shadow`}>
-                        {s.n}
-                      </div>
+            {/* Left side - Steps */}
+            <div className="md:w-1/2 mb-8 md:mb-0">
+              <div className="space-y-6">
+                {steps.map((step, index) => {
+                  const backgroundClass =
+                    index % 2 === 0
+                      ? "bg-[#7C3DFF] text-white px-6 py-8"
+                      : "bg-[#0C2CE8] text-white px-6 py-8";
+
+                  return (
+                    <div
+                      key={index}
+                      onClick={() => setActiveStep(index)}
+                      className={`cursor-pointer p-4  transition-all duration-300 ${
+                        activeStep === index
+                          ? backgroundClass
+                          : "border-transparent"
+                      }`}
+                    >
+                      <h3 className="md:text-lg text-lg font-semibold md:font-medium mb-2">
+                        {step.title}
+                      </h3>
+                      <p
+                        className={`text-white ${
+                          activeStep === index ? "" : "hidden"
+                        }`}
+                      >
+                        {step.description}
+                      </p>
+                      <p className="sr-only">{step.description}</p>
                     </div>
-                  </div>
-                  {/* Nummer für kleine/medium Screens */}
-                  <div className="lg:hidden flex justify-center mb-4">
-                    <div className={`h-10 w-10 rounded-full ${s.color} text-white flex items-center justify-center text-base font-semibold shadow`}>{s.n}</div>
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900">{s.title}</h3>
-                  <p className="mt-2 text-gray-600 text-sm leading-relaxed">{s.desc}</p>
-                </div>
-              ))}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>

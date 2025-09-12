@@ -37,7 +37,6 @@ import CalendlyPopup from "../components/CalendlyPopup";
 import click from "../../public/assets/images/check-circle.png";
 import { FaArrowRight } from "react-icons/fa";
 import { useRouter } from "next/router";
-import KundenstimmenSlider from "../components/KundenstimmenSlider";
 
 const WebdesignGraz = ({ latestPosts }: { latestPosts: any[] }) => {
   const industries = [
@@ -862,7 +861,283 @@ const WebdesignGraz = ({ latestPosts }: { latestPosts: any[] }) => {
             </div>
           </section>
 
-          <KundenstimmenSlider variant="light" />
+          <section className="bg-gray-50">
+            <div className="max-w-7xl  mx-auto py-10   md:py-10 md:pb-20">
+              <p className="uppercase text-sm md:px-0 px-4 md:pt-10">
+                Testimonials
+              </p>
+              <p className="text-2xl md:text-4xl md:mb-8 md:px-0 px-4  font-normal">
+                Was unsere <span className="text-blue-800">Kunden</span> sagen
+              </p>
+              <div className="lg:grid md:grid-cols-2 gap-6">
+                {/* Testimonial Card */}
+                <div className="md:border-b p-4 max-w-4xl">
+                  <div className="space-y-4 pb-4">
+                    <Image
+                      src={Mark1}
+                      alt="Michael Tinhof"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                    <Image
+                      src={Stars}
+                      alt="Stars"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                  </div>
+                  <p className="text-sm md:text-base text-gray-800">
+                    "Das Logo, Branding und Webdesign spiegeln genau das wider,
+                    was wir mit unserer Kanzlei vermitteln möchten – Klarheit,
+                    Vertrauen und Persönlichkeit. Ein großes Danke an das Team
+                    von Web Austria für die kreative und unermüdliche Begleitung
+                    auf diesem Weg. Wir freuen uns auf alles, was noch kommt –
+                    gemeinsam wachsen!"
+                  </p>
+                  <div className="flex items-center mt-4">
+                    <Image
+                      src={Mark}
+                      alt="Michael Tinhof"
+                      width={55}
+                      height={55}
+                      className="rounded-sm"
+                    />
+                    <div className="md:ml-6 ml-2 md:flex">
+                      <p className="text-base text-left md:text-start font-medium mr-2">
+                        Mark Marku
+                      </p>
+                      <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                        / Geschäftsführung
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="md:border-b p-4 max-w-4xl">
+                  <div className="space-y-4 pb-4">
+                    <Image
+                      src={Ekena1}
+                      alt="Michael Tinhof"
+                      width={100}
+                      height={100}
+                      className="rounded-sm filter grayscale"
+                    />
+                    <Image
+                      src={Stars}
+                      alt="Stars"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                  </div>
+                  <p className="text-sm md:text-base text-gray-800">
+                    „Wir sind super zufrieden mit dem Ergebnis. Web Austria hat
+                    für uns einen modernen Onlineshop erstellt, der perfekt zu
+                    unserer Marke passt. Die Zusammenarbeit war unkompliziert
+                    und professionell – alles lief reibungslos. Besonders stark
+                    war die SEO-Strategie: Unsere Sichtbarkeit bei Google ist
+                    seit dem Relaunch deutlich gestiegen. Danke für die tolle
+                    Arbeit!“
+                  </p>
+                  <div className="flex items-center mt-4">
+                    <Image
+                      src={Ekena}
+                      alt="Michael Tinhof"
+                      width={55}
+                      height={55}
+                      className="rounded-sm"
+                    />
+                    <div className="md:ml-6 ml-2 md:flex">
+                      <p className="text-base text-left md:text-start font-medium mr-2">
+                        Fisnik Gjikokaj
+                      </p>
+                      <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                        / Geschäftsführung
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="md:border-b p-4 max-w-4xl">
+                  <div className="space-y-4 pb-4">
+                    <Image
+                      src={Jay1}
+                      alt="Jay Gushin"
+                      width={130}
+                      height={130}
+                      className="rounded-sm"
+                    />
+                    <Image
+                      src={Stars}
+                      alt="Stars"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                  </div>
+                  <p className="text-sm md:text-base text-gray-800">
+                    "Unsere Investition in eine Website durch Web-Austria hat
+                    sich mehr als ausgezahlt. Zwar liegen die Kosten etwas über
+                    dem Durchschnitt, aber der WOW-Effekt unserer neuen
+                    Online-Präsenz ist unübertroffen. Unsere Website sticht nun
+                    deutlich aus der Masse heraus, ein echter Gewinn für unser
+                    Unternehmen."
+                  </p>
+                  <div className="flex items-center mt-4">
+                    <Image
+                      src={Jay}
+                      alt="Jay Gushin"
+                      width={55}
+                      height={55}
+                      className="rounded-sm"
+                    />
+                    <div className="md:ml-6 ml-2 md:flex">
+                      <p className="text-base text-left md:text-start font-medium mr-2">
+                        Jay Gushin
+                      </p>
+                      <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                        / CEO, StraightUp Consulting
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Additional Testimonial Cards */}
+                <div className="md:border-b p-4 max-w-4xl">
+                  <div className="space-y-4 pb-4">
+                    <Image
+                      src={Claudia1}
+                      alt="Claudia Dallinger"
+                      width={150}
+                      height={150}
+                      className="rounded-sm"
+                    />
+                    <Image
+                      src={Stars}
+                      alt="Stars"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                  </div>
+                  <p className="text-sm md:text-base text-gray-800">
+                    "Bis zu unserer Zusammenarbeit mit Web-Austria spiegelte
+                    unsere Website nicht wider, was unser Unternehmen
+                    einzigartig macht. Erst durch ihre Expertise erkannten wir,
+                    wie wichtig eine repräsentative Online-Präsenz ist. Jetzt
+                    ist unsere Website sowohl optisch als auch inhaltlich auf
+                    einem Top-Niveau und repräsentiert perfekt unsere Werte und
+                    unser Angebot."
+                  </p>
+                  <div className="flex items-center mt-4">
+                    <Image
+                      src={Claudia}
+                      alt="Claudia Dallinger"
+                      width={55}
+                      height={55}
+                      className="rounded-sm"
+                    />
+                    <div className="md:ml-6 ml-2 md:flex">
+                      <p className="text-base text-left md:text-start font-medium mr-2">
+                        Claudia Dallinger
+                      </p>
+                      <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                        / CEO, CardSeven GmbH
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="md:border-b p-4 max-w-4xl">
+                  <div className="space-y-4 pb-4">
+                    <Image
+                      src={Michael1}
+                      alt="Michael Tinhof"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                    <Image
+                      src={Stars}
+                      alt="Stars"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                  </div>
+                  <p className="text-sm md:text-base text-gray-800">
+                    "Als neugegründetes Unternehmen waren wir uns unsicher,
+                    welche Schritte für eine erfolgreiche Markenpräsenz
+                    notwendig sind. Die Beratung und Umsetzung durch Meriton von
+                    Web-Austria war erstklassig. Von unserem Logo bis zur
+                    Website wurde alles perfekt realisiert, sodass wir uns
+                    optimal am Markt positionieren können."
+                  </p>
+                  <div className="flex items-center mt-4">
+                    <Image
+                      src={Micheal}
+                      alt="Michael Tinhof"
+                      width={55}
+                      height={55}
+                      className="rounded-sm"
+                    />
+                    <div className="md:ml-6 ml-2 md:flex">
+                      <p className="text-base text-left md:text-start font-medium mr-2">
+                        Michael Tinhof
+                      </p>
+                      <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                        / CEO, Energie Konzept GmbH
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="md:border-b p-4 max-w-4xl">
+                  <div className="space-y-4 pb-4">
+                    <Image
+                      src={Wolf1}
+                      alt="Wolfgang Geist"
+                      width={130}
+                      height={130}
+                      className="rounded-sm"
+                    />
+                    <Image
+                      src={Stars}
+                      alt="Stars"
+                      width={100}
+                      height={100}
+                      className="rounded-sm"
+                    />
+                  </div>
+                  <p className="text-sm md:text-base text-gray-800">
+                    "Trotz meiner langjährigen Erfahrung in der Branche fehlte
+                    es mir an einem erkennbaren Namen, einem Logo und einer
+                    Online-Präsenz. Dank Web-Austria habe ich jetzt nicht nur
+                    ein einprägsames Branding, sondern auch eine beeindruckende
+                    Website. Ich bin zufriedener denn je und fühle mich perfekt
+                    aufgestellt für die Zukunft."
+                  </p>
+                  <div className="flex items-center mt-4">
+                    <Image
+                      src={Wolf}
+                      alt="Wolfgang Geist"
+                      width={55}
+                      height={55}
+                      className="rounded-sm"
+                    />
+                    <div className="md:ml-6 ml-2 md:flex">
+                      <p className="text-base text-left md:text-start font-medium mr-2">
+                        Wolfgang Geist
+                      </p>
+                      <p className="text-gray-600 text-sm md:ml-2 whitespace-nowrap">
+                        / Inhaber, Vienna Local Guide
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
           <div className="bg-black flex items-center justify-center">
             <div className="max-w-7xl mx-auto md:px-0 px-4 md:py-28 py-10">
               <div className="relative md:grid md:grid-cols-2 overflow-hidden bg-black gap-8">

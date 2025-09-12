@@ -3,9 +3,7 @@ import Image from "next/image";
 
 // Assets
 import Stars from "../../public/assets/images/stars.svg";
-import Jay from "../../public/assets/images/jay.png";
 import Claudia from "../../public/assets/images/claudia.png";
-import Micheal from "../../public/assets/images/micheal.png";
 import Wolf from "../../public/assets/images/wolf.png";
 import Ekena from "../../public/assets/images/ekena-fis.jpg";
 import Mark from "../../public/assets/images/marku1.png";
@@ -98,42 +96,28 @@ const useSlider = (ref: React.RefObject<HTMLDivElement>) => {
 const testimonials = [
   {
     quote:
-      "Das Logo, Branding und Webdesign spiegeln genau das wider, was wir mit unserer Kanzlei vermitteln möchten – Klarheit, Vertrauen und Persönlichkeit. Ein großes Danke an das Team von Web Austria für die kreative und unermüdliche Begleitung auf diesem Weg. Wir freuen uns auf alles, was noch kommt – gemeinsam wachsen!",
+      "Das Logo, Branding und Webdesign spiegeln genau das wider, was wir mit unserer Kanzlei vermitteln möchten – Klarheit, Vertrauen und Persönlichkeit. Ein großes Danke an das Team von Web Austria für die kreative und unermüdliche Begleitung.",
     name: "Mark Marku",
     role: "Geschäftsführung",
     avatar: Mark,
   },
   {
     quote:
-      "Wir sind super zufrieden mit dem Ergebnis. Web Austria hat für uns einen modernen Onlineshop erstellt, der perfekt zu unserer Marke passt. Die Zusammenarbeit war unkompliziert und professionell – alles lief reibungslos. Besonders stark war die SEO-Strategie: Unsere Sichtbarkeit bei Google ist seit dem Relaunch deutlich gestiegen. Danke für die tolle Arbeit!",
+      "Unser neuer Onlineshop passt perfekt zu unserer Marke. Besonders die SEO-Strategie hat unsere Sichtbarkeit bei Google deutlich gesteigert. Die Zusammenarbeit war unkompliziert und professionell.",
     name: "Fisnik Gjikokaj",
     role: "Geschäftsführung",
     avatar: Ekena,
   },
   {
     quote:
-      "Unsere Investition in eine Website durch Web-Austria hat sich mehr als ausgezahlt. Zwar liegen die Kosten etwas über dem Durchschnitt, aber der WOW-Effekt unserer neuen Online-Präsenz ist unübertroffen. Unsere Website sticht nun deutlich aus der Masse heraus, ein echter Gewinn für unser Unternehmen.",
-    name: "Jay Gushin",
-    role: "CEO, StraightUp Consulting",
-    avatar: Jay,
-  },
-  {
-    quote:
-      "Bis zu unserer Zusammenarbeit mit Web-Austria spiegelte unsere Website nicht wider, was unser Unternehmen einzigartig macht. Erst durch ihre Expertise erkannten wir, wie wichtig eine repräsentative Online-Präsenz ist. Jetzt ist unsere Website sowohl optisch als auch inhaltlich auf einem Top-Niveau und repräsentiert perfekt unsere Werte und unser Angebot.",
+      "Unsere Website ist jetzt sowohl optisch als auch inhaltlich auf Top-Niveau. Sie repräsentiert perfekt unsere Werte und unser Angebot – ein echter Gewinn für unser Unternehmen.",
     name: "Claudia Dallinger",
     role: "CEO, CardSeven GmbH",
     avatar: Claudia,
   },
   {
     quote:
-      "Als neugegründetes Unternehmen waren wir uns unsicher, welche Schritte für eine erfolgreiche Markenpräsenz notwendig sind. Die Beratung und Umsetzung durch Meriton von Web-Austria war erstklassig. Von unserem Logo bis zur Website wurde alles perfekt realisiert, sodass wir uns optimal am Markt positionieren können.",
-    name: "Michael Tinhof",
-    role: "CEO, Energie Konzept GmbH",
-    avatar: Micheal,
-  },
-  {
-    quote:
-      "Trotz meiner langjährigen Erfahrung in der Branche fehlte es mir an einem erkennbaren Namen, einem Logo und einer Online-Präsenz. Dank Web-Austria habe ich jetzt nicht nur ein einprägsames Branding, sondern auch eine beeindruckende Website. Ich bin zufriedener denn je und fühle mich perfekt aufgestellt für die Zukunft.",
+      "Dank Web Austria habe ich jetzt ein starkes Branding und eine beeindruckende Website. Ich bin perfekt aufgestellt für die Zukunft.",
     name: "Wolfgang Geist",
     role: "Inhaber, Vienna Local Guide",
     avatar: Wolf,
@@ -162,7 +146,7 @@ export default function KundenstimmenSlider({ variant = "light" }: { variant?: V
             Was unsere Kunden sagen
           </h2>
           <p className={`mt-3 max-w-3xl mx-auto ${paraClass}`}>
-            Echte Stimmen aus Projekten mit Web Austria – kompakt im Slider.
+            Echte Stimmen aus Projekten mit Web Austria – direkt von Geschäftsführer:innen und Unternehmer:innen, die mit uns gewachsen sind.
           </p>
         </div>
 
@@ -225,7 +209,7 @@ export default function KundenstimmenSlider({ variant = "light" }: { variant?: V
 
           {/* Scroll progress bar (without labels) */}
           <div className="mt-3 mx-auto max-w-4xl">
-            <div className={`relative h-1.5 ${isDark ? "bg-white/10" : "bg-gray-200"} rounded-full overflow-hidden`}>
+            <div className={`relative h-1.5 ${isDark ? "bg-white/10" : "bg-transparent"} rounded-full overflow-hidden`}>
               <div
                 className={`absolute top-0 bottom-0 ${isDark ? "bg-white/70" : "bg-blue-600"} rounded-full transition-all`}
                 style={{

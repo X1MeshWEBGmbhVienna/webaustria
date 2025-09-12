@@ -72,7 +72,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="w-full">
+    <header className="w-full relative z-50">
       <div className=" max-w-7xl md:px-0 px-4  mx-auto flex items-center justify-between py-4 ">
         {/* Logo */}
         <div className="text-2xl font-bold">

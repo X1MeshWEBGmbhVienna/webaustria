@@ -3,8 +3,30 @@ import { FiPhone, FiVideo } from "react-icons/fi";
 
 type Props = { id?: string };
 
+/** Singleton: Calendly-Script nur einmal laden */
+let calendlyReady: Promise<void> | null = null;
+function loadCalendlyScript(): Promise<void> {
+  if (calendlyReady) return calendlyReady;
+  calendlyReady = new Promise<void>((resolve) => {
+    const src = "https://assets.calendly.com/assets/external/widget.js";
+    const existing = document.querySelector(`script[src="${src}"]`) as HTMLScriptElement | null;
+    if (existing) {
+      if ((window as any).Calendly) return resolve();
+      existing.addEventListener("load", () => resolve(), { once: true });
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve();
+    document.body.appendChild(s);
+  });
+  return calendlyReady;
+}
+
 const CalendlyBooking2: React.FC<Props> = ({ id }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const currentUrlRef = useRef<string | null>(null);
   const [active, setActive] = useState<"video" | "telefonat">("telefonat");
   const [loading, setLoading] = useState(true);
 
@@ -19,55 +41,69 @@ const CalendlyBooking2: React.FC<Props> = ({ id }) => {
   );
 
   useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
-
-    const ensureCalendly = () =>
-      new Promise<void>((resolve) => {
-        const src = "https://assets.calendly.com/assets/external/widget.js";
-        const existing = document.querySelector(`script[src="${src}"]`) as
-          | HTMLScriptElement
-          | null;
-        if (existing) {
-          if ((window as any).Calendly) return resolve();
-          existing.addEventListener("load", () => resolve(), { once: true });
-          return;
-        }
-        const s = document.createElement("script");
-        s.src = src;
-        s.async = true;
-        s.onload = () => resolve();
-        document.body.appendChild(s);
-      });
+    let cancelled = false;
 
     const init = async () => {
-      await ensureCalendly();
-      if (!isMounted) return;
-      const parent = containerRef.current;
-      if (parent && (window as any).Calendly) {
-        parent.innerHTML = "";
-        (window as any).Calendly.initInlineWidget({
-          url: active === "telefonat" ? urls.telefonat : urls.video,
-          parentElement: parent,
-          prefill: {},
-          utm: {},
-        });
+      const url = active === "telefonat" ? urls.telefonat : urls.video;
 
-        const observer = new MutationObserver(() => {
-          if (!parent) return;
-          const hasIframe = parent.querySelector("iframe");
-          if (hasIframe) {
-            setLoading(false);
-            observer.disconnect();
+      // Verhindert unnötige Re-Initialisierung
+      if (currentUrlRef.current === url) return;
+
+      setLoading(true);
+      await loadCalendlyScript();
+      if (cancelled) return;
+
+      const parent = containerRef.current;
+      const Calendly = (window as any).Calendly;
+      if (!parent || !Calendly) return;
+
+      // Neu rendern
+      parent.innerHTML = "";
+      currentUrlRef.current = url;
+
+      Calendly.initInlineWidget({
+        url,
+        parentElement: parent,
+        prefill: {},
+        utm: {},
+      });
+
+      // Ladeende zuverlässig erkennen: iFrame suchen und onload binden
+      const poll = window.setInterval(() => {
+        if (!parent) return;
+        const iframe = parent.querySelector("iframe") as HTMLIFrameElement | null;
+        if (iframe) {
+          const done = () => !cancelled && setLoading(false);
+          // Falls bereits komplett geladen
+          try {
+            const ready = (iframe as any).contentWindow?.document?.readyState;
+            if (ready === "complete") {
+              window.clearInterval(poll);
+              done();
+              return;
+            }
+          } catch {
+            // Cross-origin read; verlassen uns auf onload
           }
-        });
-        observer.observe(parent, { childList: true, subtree: true });
-      }
+          iframe.addEventListener(
+            "load",
+            () => {
+              window.clearInterval(poll);
+              done();
+            },
+            { once: true }
+          );
+        }
+      }, 50);
+
+      (init as any).cleanup = () => window.clearInterval(poll);
     };
 
     init();
+
     return () => {
-      isMounted = false;
+      cancelled = true;
+      if ((init as any).cleanup) (init as any).cleanup();
     };
   }, [active, urls]);
 
