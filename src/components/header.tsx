@@ -11,6 +11,7 @@ const Header = () => {
   const [dropdownTimeout, setDropdownTimeout] = useState<NodeJS.Timeout | null>(
     null
   );
+  const [scrolled, setScrolled] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -30,12 +31,31 @@ const Header = () => {
     }
   };
 
+  const handleDropdownKeyDown = (e: React.KeyboardEvent<HTMLSpanElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setIsDropdownOpen((v) => !v);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setIsDropdownOpen(true);
+    } else if (e.key === "Escape") {
+      setIsDropdownOpen(false);
+    }
+  };
+
   const handleLinkClick = () => {
     setIsOpen(false);
     setIsDropdownOpen(false);
   };
 
   useEffect(() => {
+    // Sticky header visual state
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    if (typeof window !== "undefined") {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
     // Hotjar Script
     const hotjarScript = document.createElement("script");
     hotjarScript.async = true;
@@ -69,13 +89,25 @@ const Header = () => {
     //   gtag('config', 'AW-807863887');
     // `;
     // document.head.appendChild(gtagInit);
+    return () => {
+      if (typeof window !== "undefined") {
+        window.removeEventListener("scroll", onScroll as any);
+      }
+    };
   }, []);
 
   return (
-    <header className="w-full relative z-50">
-      <div className=" max-w-7xl md:px-0 px-4  mx-auto flex items-center justify-between py-4 ">
-        {/* Logo */}
-        <div className="text-2xl font-bold">
+    <header
+      className={`sticky top-0 z-50 transition-colors ${
+        scrolled || isOpen
+          ? "bg-white/90 backdrop-blur border-b border-gray-200"
+          : "bg-white/70 backdrop-blur"
+      }`}
+      role="banner"
+    >
+      <div className="max-w-7xl md:px-0 px-4 mx-auto flex items-center justify-between py-3">
+        {/* Logo (hidden on mobile) */}
+        <div className="text-2xl font-bold relative z-50 hidden lg:block">
           <Link href="/">
             <Image
               src={logo}
@@ -91,8 +123,10 @@ const Header = () => {
         <div className="block lg:hidden">
           <button
             onClick={toggleMenu}
-            className="text-gray-600 hover:text-gray-900 focus:outline-none z-10"
+            className="text-gray-700 hover:text-blue-700 focus:outline-none z-50 relative"
             aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="primary-navigation"
           >
             {isOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
           </button>
@@ -100,42 +134,35 @@ const Header = () => {
 
         {/* Navigation */}
         <nav
-          className={`lg:flex ${
+          id="primary-navigation"
+          aria-label="Hauptnavigation"
+          className={`lg:flex lg:items-center ${
             isOpen
-              ? "fixed top-0 left-0 w-full h-screen bg-white z-50 flex-col items-center justify-center space-y-4 lg:static lg:flex-row lg:space-x-8 lg:bg-transparent lg:h-auto overflow-y-scroll max-h-screen"
+              ? "fixed top-0 left-0 w-full h-screen bg-white z-40 flex-col items-center justify-center space-y-4 lg:static lg:flex-row lg:space-x-8 lg:bg-transparent lg:h-auto overflow-y-auto max-h-screen"
               : "hidden"
           }`}
+          role="navigation"
         >
           {isOpen && (
             <div className="absolute top-4 right-4 lg:hidden">
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-gray-600"
+                className="text-gray-700 hover:text-blue-700"
+                aria-label="Menü schließen"
               >
                 <HiX size={24} />
               </button>
             </div>
           )}
-          {isOpen && (
-            <div className="lg:hidden mb-4 ml-4">
-              <Link href="/" onClick={handleLinkClick}>
-                <Image
-                  src={logo}
-                  alt="Web Austria Logo"
-                  width={100}
-                  height={30}
-                />
-              </Link>
-            </div>
-          )}
+          {/* No logo in mobile menu */}
           <ul
             className={`flex flex-col ${
               isOpen ? "items-center" : "lg:flex-row"
-            } lg:space-x-8 lg:space-y-0 space-y-4 md:pt-0 pt-24`}
+            } lg:space-x-8 lg:space-y-0 space-y-4 md:pt-0 pt-24 items-center`}
           >
             <li>
               <Link href="/" onClick={() => setIsOpen(false)} prefetch={true}>
-                <span className="transition duration-300 hover:text-gray-900 text-xl md:text-base">
+                <span className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 text-[16px]">
                   Home
                 </span>
               </Link>
@@ -146,7 +173,7 @@ const Header = () => {
                 onClick={() => setIsOpen(false)}
                 prefetch={true}
               >
-                <span className="transition duration-300 hover:text-gray-900  text-xl md:text-base whitespace-nowrap">
+                <span className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 text-[16px] whitespace-nowrap">
                   Über uns
                 </span>
               </Link>
@@ -158,18 +185,25 @@ const Header = () => {
               onMouseEnter={() => handleDropdownToggle(true)}
               onMouseLeave={() => handleDropdownToggle(false)}
             >
-              <span className="transition duration-300 hover:text-gray-900 cursor-pointer flex items-center text-base">
-                Dienstleistungen <FaChevronDown className="ml-2 h-4 w-4" />
+              <span
+                className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 cursor-pointer text-[16px]"
+                tabIndex={0}
+                role="button"
+                aria-haspopup="true"
+                aria-expanded={isDropdownOpen}
+                onKeyDown={handleDropdownKeyDown}
+              >
+                Dienstleistungen <FaChevronDown className="ml-2 h-4 w-4" aria-hidden="true" />
               </span>
 
               {isDropdownOpen && (
-                <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 lg:w-[950px] w-[300px] rounded-xl bg-white shadow-lg p-6 border border-gray-200 z-10">
-                  <div className="absolute top-0 left-1/2 w-4 h-4 bg-white border-l border-t border-gray-200 rotate-45 transform -translate-y-2"></div>
+                <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-3 lg:w-[980px] w-[320px] rounded-2xl bg-white shadow-[0_20px_40px_rgba(2,6,23,0.08)] p-6 border border-gray-200 z-10">
+                  <div className="absolute top-0 left-1/2 w-4 h-4 bg-white border-l border-t border-gray-200 rotate-45 transform -translate-y-2" />
 
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-base">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-[15px]">
                     {/* Webentwicklung Section */}
                     <div>
-                      <h4 className="text-gray-500 mb-4">Webentwicklung</h4>
+                      <h4 className="text-gray-500 mb-2 text-[12px] tracking-wide uppercase">Webentwicklung</h4>
                       <ul>
                         <li className="mb-2">
                           <Link
@@ -177,7 +211,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               Webdesign
                             </span>
                           </Link>
@@ -188,7 +222,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               App Entwicklung
                             </span>
                           </Link>
@@ -199,7 +233,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               Online Shop Erstellung
                             </span>
                           </Link>
@@ -208,7 +242,7 @@ const Header = () => {
                     </div>
                     {/* Design & Branding Section */}
                     <div>
-                      <h4 className="text-gray-500 mb-4">Design & Branding</h4>
+                      <h4 className="text-gray-500 mb-2 text-[12px] tracking-wide uppercase">Design & Branding</h4>
                       <ul>
                         <li className="mb-2">
                           <Link
@@ -216,7 +250,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               Grafikdesign
                             </span>
                           </Link>
@@ -227,7 +261,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               UI/UX Design
                             </span>
                           </Link>
@@ -236,7 +270,7 @@ const Header = () => {
                     </div>
                     {/* Digital Marketing Section */}
                     <div>
-                      <h4 className="text-gray-500 mb-4">Digital Marketing</h4>
+                      <h4 className="text-gray-500 mb-2 text-[12px] tracking-wide uppercase">Digital Marketing</h4>
                       <ul>
                         <li className="mb-2">
                           <Link
@@ -244,7 +278,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               Social Media Marketing
                             </span>
                           </Link>
@@ -255,7 +289,7 @@ const Header = () => {
                             onClick={handleLinkClick}
                             prefetch={true}
                           >
-                            <span className="block py-2 hover:bg-gray-100">
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
                               SEO
                             </span>
                           </Link>
@@ -265,12 +299,12 @@ const Header = () => {
                   </div>
                   <div className="border-t border-gray-100 my-4 lg:block hidden"></div>
                   {/* Link to Service Page */}
-                  <div className="mt-4 text-center bg-gray-100 lg:block hidden">
+                  <div className="mt-4 text-center lg:block hidden">
                     <Link
                       href="/webdesign-und-entwicklungsdienste/"
                       prefetch={true}
                     >
-                      <span className="block py-2 text-[#4E5B68] hover:underline">
+                      <span className="inline-flex items-center justify-center h-10 px-4 rounded-xl text-white bg-gradient-to-r from-blue-600 to-indigo-500 shadow hover:opacity-95 transition font-medium">
                         Zur Service-Seite
                       </span>
                     </Link>
@@ -283,7 +317,7 @@ const Header = () => {
             <li className="relative group lg:hidden ">
               <span
                 onClick={() => handleDropdownToggle(!isDropdownOpen)}
-                className="transition text-xl duration-300 hover:text-gray-900 cursor-pointer pl-10 flex items-center md:text-base"
+                className="transition-colors duration-200 text-gray-800 hover:text-blue-700 cursor-pointer pl-10 flex items-center text-[18px]"
               >
                 Dienstleistungen <FaChevronDown className="ml-2 h-4 w-4" />
               </span>
@@ -300,7 +334,7 @@ const Header = () => {
                       prefetch={true}
                     >
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false); // Close the dropdown
                           setIsOpen(false); // Close the burger menu
@@ -313,7 +347,7 @@ const Header = () => {
                   <li>
                     <Link href="/app-entwicklung-wien/" prefetch={true}>
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false); // Close the dropdown
                           setIsOpen(false); // Close the burger menu
@@ -326,7 +360,7 @@ const Header = () => {
                   <li>
                     <Link href="/onlineshop-agentur-in-wien/" prefetch={true}>
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false); // Close the dropdown
                           setIsOpen(false); // Close the burger menu
@@ -339,7 +373,7 @@ const Header = () => {
                   <li>
                     <Link href="/grafik-design/" prefetch={true}>
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false); // Close the dropdown
                           setIsOpen(false); // Close the burger menu
@@ -352,7 +386,7 @@ const Header = () => {
                   <li>
                     <Link href="/ux-agentur-wien/" prefetch={true}>
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false); // Close the dropdown
                           setIsOpen(false); // Close the burger menu
@@ -365,7 +399,7 @@ const Header = () => {
                   <li>
                     <Link href="/social-media-agentur-wien/" prefetch={true}>
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false); // Close the dropdown
                           setIsOpen(false); // Close the burger menu
@@ -378,7 +412,7 @@ const Header = () => {
                   <li>
                     <Link href="/seo-wien/" prefetch={true}>
                       <span
-                        className="block py-2 hover:bg-gray-100"
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
                         onClick={() => {
                           handleDropdownToggle(false);
                           setIsOpen(false);
@@ -398,7 +432,7 @@ const Header = () => {
                 onClick={() => setIsOpen(false)}
                 prefetch={true}
               >
-                <span className="transition duration-300 hover:text-gray-900 text-xl md:text-base">
+                <span className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 text-[16px]">
                   Referenzen
                 </span>
               </Link>
@@ -409,7 +443,7 @@ const Header = () => {
                 onClick={() => setIsOpen(false)}
                 prefetch={true}
               >
-                <span className="transition duration-300 hover:text-gray-900 text-xl md:text-base">
+                <span className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 text-[16px]">
                   Blog
                 </span>
               </Link>
@@ -420,7 +454,7 @@ const Header = () => {
                 onClick={() => setIsOpen(false)}
                 prefetch={true}
               >
-                <span className="transition duration-300 hover:text-gray-900 text-xl md:text-base">
+                <span className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 text-[16px]">
                   Karriere
                 </span>
               </Link>
@@ -431,7 +465,7 @@ const Header = () => {
                 onClick={() => setIsOpen(false)}
                 prefetch={true}
               >
-                <span className="text-black text-xl md:text-base md:text-white md:bg-black md:px-10 md:py-3 md:rounded-sm transition duration-300">
+                <span className="inline-flex items-center justify-center h-10 px-5 text-[16px] text-white font-medium bg-gradient-to-r from-blue-600 to-indigo-500 rounded-xl shadow-[0_8px_24px_rgba(37,99,235,0.35)] hover:opacity-95 transition">
                   Kontakt
                 </span>
               </Link>
