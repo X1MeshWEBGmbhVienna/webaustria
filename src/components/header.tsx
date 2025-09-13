@@ -119,8 +119,8 @@ const Header = () => {
           </Link>
         </div>
 
-        {/* Burger Menu Button */}
-        <div className="block lg:hidden">
+        {/* Burger Menu Button (right on mobile) */}
+        <div className="block lg:hidden ml-auto">
           <button
             onClick={toggleMenu}
             className="text-gray-700 hover:text-blue-700 focus:outline-none z-50 relative"
@@ -143,17 +143,7 @@ const Header = () => {
           }`}
           role="navigation"
         >
-          {isOpen && (
-            <div className="absolute top-4 right-4 lg:hidden">
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-gray-700 hover:text-blue-700"
-                aria-label="Menü schließen"
-              >
-                <HiX size={24} />
-              </button>
-            </div>
-          )}
+          {/* Close icon inside drawer removed to avoid duplicate with header toggle */}
           {/* No logo in mobile menu */}
           <ul
             className={`flex flex-col ${

@@ -1,11 +1,10 @@
 import { NextPage } from "next";
-import Image from "next/image";
 import { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import ContactImage from "../../public/assets/images/contact2.png";
-import ContactMobile from "../../public/assets/images/mobile-contact.png";
+import Section from "../components/Section";
+import { FiPhone, FiMail, FiMapPin, FiCheckCircle } from "react-icons/fi";
 
 const Contact: NextPage = () => {
   const router = useRouter();
@@ -17,7 +16,6 @@ const Contact: NextPage = () => {
     message: "",
     privacy: false,
   });
-  const [showAlert, setShowAlert] = useState(false);
 
   const handleServiceClick = (service: string) => {
     setSelectedServices((prevSelected) =>
@@ -42,14 +40,7 @@ const Contact: NextPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validation check
-    if (
-      !formData.name ||
-      !formData.phone ||
-      !formData.email ||
-      !formData.message ||
-      !formData.privacy
-    ) {
+    if (!formData.name || !formData.phone || !formData.email || !formData.message || !formData.privacy) {
       alert("Bitte füllen Sie alle Pflichtfelder aus.");
       return;
     }
@@ -69,16 +60,11 @@ const Contact: NextPage = () => {
     };
 
     try {
-      const response = await fetch(
-        "https://api.emailjs.com/api/v1.0/email/send",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
       if (response.status === 200) {
         router.push("/thank-you");
       } else {
@@ -111,246 +97,201 @@ const Contact: NextPage = () => {
           name="description"
           content="Nehmen Sie Kontakt mit uns auf. Wir sind für Sie da und beantworten gerne Ihre Fragen zu unseren Dienstleistungen und Angeboten."
         />
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
+        <meta property="og:title" content="Kontakt – Web Austria" />
         <meta
           property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
+          content="Schnell und unkompliziert Kontakt aufnehmen – per Telefon, E‑Mail oder Formular."
         />
         <meta property="og:url" content="https://www.web-austria.at/kontakt/" />
         <meta property="og:type" content="website" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
-      <div className="container mx-auto">
-        <div className="container mx-auto md:py-28 py-10 px-2 lg:px-20">
-          <h1 className="md:text-5xl text-4xl mb-16">Kontaktiere uns</h1>
 
-          <div className="relative lg:flex lg:gap-16">
-            {/* Desktop Version */}
-            <div className="lg:w-full relative hidden lg:block">
-              <Image
-                src={ContactImage}
-                alt="Contact"
-                className="rounded-sm w-full object-cover"
-              />
-              <div className="absolute left-10 bottom-14">
-                <p className="md:text-2xl text-2xl font-medium text-white rounded-md">
-                  Web Austria
-                </p>
-                <p className="md:text-lg text-lg text-[#EDEDED] rounded-md">
-                  Zimmermanngasse 8, 1090 Wien
-                </p>
-                <p className="md:text-lg text-lg text-[#EDEDED] rounded-md">
-                  <a href="tel:+436766559798">+43 676 655 9798</a>
-                </p>
-                <p className="md:text-lg text-lg text-[#EDEDED] rounded-md">
-                  <a href="mailto:hallo@web-austria.at">hallo@web-austria.at</a>
-                </p>
+      {/* HERO */}
+      <Section id="kontakt-hero" bg="bg-gradient-to-b from-white to-blue-50" padding="py-12 md:py-16">
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full mb-4">
+            Direkt & persönlich
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.2] md:leading-[1.2]">
+            Sprechen wir über Ihr Projekt
+          </h1>
+          <p className="mt-3 md:mt-4 text-gray-600 md:text-lg">
+            Wir melden uns innerhalb von 24 Stunden. Unverbindlich, klar und auf Augenhöhe.
+          </p>
+        </div>
+
+        {/* Quick contact cards */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
+          <a href="tel:+436766559798" className="group bg-white rounded-2xl border border-gray-200 hover:border-blue-200 shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-6 py-6">
+            <div className="flex items-center gap-3">
+              <span className="h-10 w-10 rounded-xl bg-blue-600/10 text-blue-700 flex items-center justify-center">
+                <FiPhone />
+              </span>
+              <div>
+                <p className="font-semibold">Telefon</p>
+                <p className="text-gray-600 text-sm group-hover:text-gray-700">+43 676 655 9798</p>
               </div>
-              <div className="bg-white absolute right-3 top-1/2 w-[550px] 2xl:w-[485px] transform -translate-y-1/2 xl:block hidden">
-                <form
-                  className="space-y-3 text-lg font-light p-6 rounded-md shadow-md"
-                  onSubmit={handleSubmit}
-                >
-                  <h2 className="text-3xl font-medium text-gray-700 mb-6">
-                    Fülle das <span className="text-blue-500">Formular</span>{" "}
-                    aus
-                  </h2>
-                  <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+            </div>
+          </a>
+          <a href="mailto:hallo@web-austria.at" className="group bg-white rounded-2xl border border-gray-200 hover:border-blue-200 shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-6 py-6">
+            <div className="flex items-center gap-3">
+              <span className="h-10 w-10 rounded-xl bg-blue-600/10 text-blue-700 flex items-center justify-center">
+                <FiMail />
+              </span>
+              <div>
+                <p className="font-semibold">E‑Mail</p>
+                <p className="text-gray-600 text-sm group-hover:text-gray-700">hallo@web-austria.at</p>
+              </div>
+            </div>
+          </a>
+          <div className="bg-white rounded-2xl border border-gray-200 shadow-[0_12px_30px_rgba(0,0,0,0.06)] px-6 py-6">
+            <div className="flex items-center gap-3">
+              <span className="h-10 w-10 rounded-xl bg-blue-600/10 text-blue-700 flex items-center justify-center">
+                <FiMapPin />
+              </span>
+              <div>
+                <p className="font-semibold">Adresse</p>
+                <p className="text-gray-600 text-sm">Zimmermanngasse 8, 1090 Wien</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* MAIN FORM SECTION – dark/glass look matching index2 */}
+      <section className="relative overflow-hidden bg-[#070C17]">
+        {/* Ambient gradients */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
+          <div className="absolute bottom-[-120px] right-[-60px] h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-40 w-40 rounded-full bg-blue-400/10 blur-2xl" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left content */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 text-white">
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
+                  Kurz, klar, unverbindlich.
+                </h2>
+                <p className="mt-3 text-blue-100/90">
+                  Erzählen Sie uns in 2–3 Sätzen, worum es geht. Wir melden uns fix mit den nächsten Schritten.
+                </p>
+                <div className="mt-6 grid gap-3">
+                  {[
+                    "Antwort innerhalb von 24 Stunden",
+                    "Vertraulich & DSGVO‑konform",
+                    "Fixpreis-Angebot nach Erstgespräch",
+                  ].map((t, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <span className="mt-1 text-emerald-300"><FiCheckCircle /></span>
+                      <p className="text-blue-100/85 text-sm">{t}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right form */}
+            <div className="lg:col-span-7">
+              <div className="h-full rounded-2xl bg-white shadow-xl ring-1 ring-black/5 overflow-hidden">
+                <form onSubmit={handleSubmit} className="p-6 md:p-8">
+                  <h3 className="text-2xl font-semibold text-gray-900">Kontaktformular</h3>
+                  <p className="text-gray-600 text-sm mt-1">Wählen Sie Leistungen aus und beschreiben Sie kurz Ihr Anliegen.</p>
+
+                  {/* Services chips */}
+                  <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {services.map((service) => (
                       <button
                         key={service}
-                        className={`border border-gray-200 text-gray-400 text-sm font-medium py-2 rounded-full transition duration-300 ${
-                          selectedServices.includes(service)
-                            ? "bg-gray-500 text-white"
-                            : "hover:bg-gray-100"
-                        }`}
-                        onClick={() => handleServiceClick(service)}
                         type="button"
+                        onClick={() => handleServiceClick(service)}
+                        className={`px-3 py-2 rounded-full text-sm border transition ${
+                          selectedServices.includes(service)
+                            ? "bg-blue-600 text-white border-blue-600 shadow-[0_8px_24px_rgba(37,99,235,0.35)]"
+                            : "bg-white hover:bg-gray-50 text-gray-700 border-gray-200"
+                        }`}
+                        aria-pressed={selectedServices.includes(service)}
                       >
                         {service}
                       </button>
                     ))}
                   </div>
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Vollständiger Name *"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className="w-full px-2 py-2 border-b border-gray-300 text-base rounded-none focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    name="phone"
-                    placeholder="Telefonnummer *"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    className="w-full px-2 py-2 border-b border-gray-300 text-base rounded-none focus:outline-none"
-                  />
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="E-Mail Adresse *"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full px-2 py-2 border-b border-gray-300 text-base rounded-none focus:outline-none"
-                  />
-                  <textarea
-                    name="message"
-                    placeholder="Erzähle uns von deinem Projekt *"
-                    rows={3}
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    className="w-full px-2 py-2 border-b border-gray-300 text-base rounded-none focus:outline-none"
-                  ></textarea>
-                  <div className="flex items-center space-x-2">
+
+                  {/* Inputs */}
+                  <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Vollständiger Name *"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                    />
+                    <input
+                      type="text"
+                      name="phone"
+                      placeholder="Telefonnummer *"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                    />
+                  </div>
+                  <div className="mt-4">
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="E‑Mail Adresse *"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                    />
+                  </div>
+                  <div className="mt-4">
+                    <textarea
+                      name="message"
+                      placeholder="Erzählen Sie uns kurz von Ihrem Projekt *"
+                      rows={5}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                    ></textarea>
+                  </div>
+
+                  <div className="mt-4 flex items-start gap-3">
                     <input
                       type="checkbox"
                       name="privacy"
                       checked={formData.privacy}
                       onChange={handleInputChange}
                       id="privacy"
-                      className="h-4 w-4 border-gray-300 rounded-full text-black focus:ring-black"
+                      className="mt-1 h-4 w-4 border-gray-300 rounded text-blue-600 focus:ring-blue-600"
                     />
-                    <label htmlFor="privacy" className="text-gray-500 text-sm">
-                      Ich habe die{" "}
-                      <Link href="/datenschutzerklarung">
-                        <span className="font-medium text-black">
-                          Datenschutzerklärung
-                        </span>
-                      </Link>{" "}
-                      gelesen und akzeptiere diese hiermit.
+                    <label htmlFor="privacy" className="text-gray-600 text-sm">
+                      Ich habe die <Link href="/datenschutzerklarung" className="underline decoration-2 underline-offset-4 text-blue-700 hover:text-blue-900">Datenschutzerklärung</Link> gelesen und akzeptiere diese hiermit.
                     </label>
                   </div>
-                  <div className="flex justify-start pt-2">
+
+                  <div className="mt-6 flex items-center gap-3">
                     <button
                       type="submit"
-                      className="py-2 px-6 w-28 bg-black text-white font-medium rounded-sm text-sm hover:bg-gray-900 transition duration-300"
+                      className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
                     >
                       Senden
                     </button>
+                    <p className="text-xs text-gray-500">Dauer: 1–2 Minuten</p>
                   </div>
                 </form>
               </div>
             </div>
-
-            {/* Mobile Version */}
-            <div className="lg:hidden relative">
-              <Image
-                src={ContactMobile}
-                alt="Mobile Contact"
-                className="rounded-sm w-full h-[1180px] object-cover"
-              />
-              <div className="absolute top-4 px-4 pt-56">
-                <p className="md:text-2xl text-3xl font-semibold pb-2 text-white rounded-md">
-                  Web Austria
-                </p>
-                <p className="md:text-lg text-xl text-[#EDEDED] rounded-md">
-                  Zimmermanngasse 8, 1090 Wien
-                </p>
-                <p className="md:text-lg text-xl text-[#EDEDED] rounded-md">
-                  <a href="tel:+436766559798">+43 676 655 9798</a>
-                </p>
-                <p className="md:text-lg text-xl text-[#EDEDED] rounded-md">
-                  <a href="mailto:hallo@web-austria.at">hallo@web-austria.at</a>
-                </p>
-              </div>
-              <form
-                className="absolute bottom-2 m-4 p-6 bg-white rounded-md shadow-md z-10"
-                onSubmit={handleSubmit}
-              >
-                <p className="md:text-3xl text-2xl font-medium text-gray-700 mb-6">
-                  Fülle das <span className="text-blue-500">Formular</span> aus
-                </p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                  {services.map((service) => (
-                    <button
-                      key={service}
-                      className={`border border-gray-400 text-center text-gray-800 text-sm font-medium py-2 px-2 w-36 rounded-full transition duration-300 ${
-                        selectedServices.includes(service)
-                          ? "bg-gray-500 text-white"
-                          : "hover:bg-gray-100"
-                      }`}
-                      onClick={() => handleServiceClick(service)}
-                      type="button"
-                    >
-                      {service}
-                    </button>
-                  ))}
-                </div>
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Vollständiger Name *"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-4 border-b border-gray-300 rounded-none focus:outline-none"
-                />
-                <input
-                  type="text"
-                  name="phone"
-                  placeholder="Telefonnummer *"
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-4 border-b border-gray-300 rounded-none focus:outline-none"
-                />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="E-Mail Adresse *"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-4 border-b border-gray-300 rounded-none focus:outline-none"
-                />
-                <textarea
-                  name="message"
-                  placeholder="Erzähle uns von deinem Projekt *"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 border-b border-gray-300 rounded-none focus:outline-none"
-                ></textarea>
-                <div className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    name="privacy"
-                    checked={formData.privacy}
-                    onChange={handleInputChange}
-                    id="privacy"
-                    className="h-6 w-6 border-gray-300 rounded-xl text-black focus:ring-black"
-                  />
-                  <label htmlFor="privacy" className="text-gray-500 text-sm">
-                    Ich habe die{" "}
-                    <Link href="/datenschutzerklarung">
-                      <span className="font-medium text-black">
-                        Datenschutzerklärung
-                      </span>
-                    </Link>{" "}
-                    gelesen und akzeptiere diese hiermit.
-                  </label>
-                </div>
-                <div className="flex justify-start pt-4">
-                  <button
-                    type="submit"
-                    className="py-4 px-6 w-full bg-black text-white font-medium rounded-sm text-sm hover:bg-gray-900 transition duration-300"
-                  >
-                    Senden
-                  </button>
-                </div>
-              </form>
-            </div>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };
 
 export default Contact;
+

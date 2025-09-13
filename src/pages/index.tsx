@@ -411,50 +411,8 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
               <div className="flex mt-4 justify-between items-center">
                 <Image src={click} className="w-6 h-6" alt="Web Austria Logo" />
                 <p className="text-[#2E2E2E] ">
-                   Inhalte für #unseredienstleistungenblack1
-
-Main-Tab 1 — Label
-
-Website erstellen lassen in Wien
-
-Intro unter Titel (2 Absätze, kurz):
-Unsere Webdesign-Agentur in Wien entwickelt Websites mit klarem Fokus auf Sichtbarkeit und Leads. Wir analysieren Ziele, Zielgruppen und Wettbewerb und leiten daraus eine Sitemap ab, die Suchintentionen trifft.
-Die Umsetzung ist technisch sauber, schnell und SEO-stark. So entsteht eine Website, die zu Ihrer Marke passt, professionell wirkt und nachweislich Anfragen generiert.
-
-Sub-Tabs (je 1–2 Sätze):
-	•	Planung & Strategie: Briefing, Zieldefinition und Wettbewerbsanalyse führen zu einer Informationsarchitektur, die Nutzer:innen schnell zum Kontakt führt.
-	•	Technische Umsetzung: Modularer, suchmaschinenfreundlicher Code mit Fokus auf Core Web Vitals – stabil, schnell und CMS-fähig.
-	•	SEO-Basis & Tracking: Onpage-SEO ab Tag 1 (Titles/Meta, interne Links, Schema) plus Event-Tracking für Leads, Anrufe und Formulare.
-
-⸻
-
-Main-Tab 2 — Label
-
-Webdesigner in Wien
-
-Intro unter Titel (2 Absätze, kurz):
-Unsere Webdesigner verbinden starke UX/UI mit klaren Botschaften und CTAs – für spürbar bessere Interaktionsraten.
-Responsive und barrierearme Gestaltung sorgt dafür, dass Ihre Inhalte auf allen Geräten überzeugen und professionell wirken.
-
-Sub-Tabs (je 1–2 Sätze):
-	•	UX/UI & Conversion: Klare Hierarchien, präzise Microcopy und visuelle Führung nehmen Hürden und leiten zum nächsten Schritt.
-	•	Responsive & Barrierefreiheit: Mobile-First, solide Accessibility-Basics und performante Komponenten reduzieren Absprünge und erhöhen die Verweildauer.
-	•	Markenauftritt & Visuals: Konsistentes Branding und visuelles Storytelling machen Ihre Marke wiedererkennbar – besonders für Zielgruppen in Wien.
-
-⸻
-
-Main-Tab 3 — Label
-
-Agentur für Webdesign
-
-Intro unter Titel (2 Absätze, kurz):
-Full-Service aus einer Hand: Strategie, Content, Design, Entwicklung und Onpage-SEO – mit Fixpreis, Meilensteinen und wöchentlichen Updates.
-Nach dem Launch begleiten wir Sie mit Wartung, Security und datengetriebener Weiterentwicklung, damit die Website dauerhaft performt.
-
-Sub-Tabs (je 1–2 Sätze):
-	•	Full-Service & Projektsteuerung: Ein Team, ein Fahrplan, ein Ansprechpartner – transparent gesteuert bis zum Go-Live.
-	•	Wartung & Weiterentwicklung: Updates, Backups und Monitoring plus Iterationen auf Basis von Analytics und Tests – statt Einmal-Projekt.
-	•	Content & Local-SEO (Wien): Suchintention-Texte, lokale Signale und interne Verlinkung erhöhen die Sichtbarkeit in Wien und bringen qualifizierte Anfragen.
+                  Zertifizierter KMU Digital Consultant – Ihr Partner für die
+                  digitale Transformation
                 </p>
               </div>
               <div className="flex mt-4 items-start ">

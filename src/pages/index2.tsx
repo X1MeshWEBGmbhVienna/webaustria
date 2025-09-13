@@ -6,8 +6,9 @@ import CostCalculator from "../components/CostCalculator";
 import KundenstimmenSlider from "../components/KundenstimmenSlider";
 import CalendlyBooking from "../components/CalendlyBooking";
 import BlogSlider from "../components/BlogSlider";
+import { getYouTubeId } from "../../utils/youtube";
 // Removed Image and Chart imports as a section was deleted
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type LatestPost = {
   id: string | number;
@@ -26,15 +27,25 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
   const serviceTabs: {
     key: ServiceKey;
     label: string;
-    paragraphs: string[];
+    paragraphs: ReactNode[];
     features: Feature[];
   }[] = [
     {
       key: "webseite",
       label: "Website erstellen lassen in Wien",
       paragraphs: [
-        "Unsere Webdesign-Agentur in Wien entwickelt Websites mit klarem Fokus auf Sichtbarkeit und Leads. Wir analysieren Ziele, Zielgruppen und Wettbewerb und leiten daraus eine Sitemap ab, die Suchintentionen trifft.",
-        "Die Umsetzung ist technisch sauber, schnell und SEO-stark. So entsteht eine Website, die zu Ihrer Marke passt, professionell wirkt und nachweislich Anfragen generiert.",
+        (
+          <>
+            Unsere Webdesign-Agentur in Wien entwickelt Websites mit klarem Fokus auf Sichtbarkeit und Leads. Wir analysieren Ziele, Zielgruppen und Wettbewerb und leiten daraus eine Sitemap ab, die Suchintentionen trifft. {" "}
+            <Link href="/" className="underline decoration-dotted text-indigo-200 hover:text-white">Webagentur Wien</Link>
+          </>
+        ),
+        (
+          <>
+            Die Umsetzung ist technisch sauber, schnell und SEO-stark. So entsteht eine Website, die zu Ihrer Marke passt, professionell wirkt und nachweislich Anfragen generiert. {" "}
+            <Link href="/website-erstellen-lassen-wien" className="underline decoration-dotted text-indigo-200 hover:text-white">Website erstellen lassen</Link>
+          </>
+        ),
       ],
       features: [
         {
@@ -58,8 +69,18 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
       key: "webdesigner",
       label: "Webdesigner in Wien",
       paragraphs: [
-        "Unsere Webdesigner verbinden starke UX/UI mit klaren Botschaften und CTAs – für spürbar bessere Interaktionsraten.",
-        "Responsive und barrierearme Gestaltung sorgt dafür, dass Ihre Inhalte auf allen Geräten überzeugen und professionell wirken.",
+        (
+          <>
+            Unsere Webdesigner verbinden starke UX/UI mit klaren Botschaften und CTAs – für spürbar bessere Interaktionsraten. {" "}
+            <Link href="/webdesign-und-entwicklungsdienste" className="underline decoration-dotted text-indigo-200 hover:text-white">Webdesigner Wien</Link>
+          </>
+        ),
+        (
+          <>
+            Responsive und barrierearme Gestaltung sorgt dafür, dass Ihre Inhalte auf allen Geräten überzeugen und professionell wirken. {" "}
+            <Link href="/" className="underline decoration-dotted text-indigo-200 hover:text-white">Webagentur Wien</Link>
+          </>
+        ),
       ],
       features: [
         {
@@ -83,8 +104,18 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
       key: "agentur",
       label: "Agentur für Webdesign",
       paragraphs: [
-        "Full-Service aus einer Hand: Strategie, Content, Design, Entwicklung und Onpage-SEO – mit Fixpreis, Meilensteinen und wöchentlichen Updates.",
-        "Nach dem Launch begleiten wir Sie mit Wartung, Security und datengetriebener Weiterentwicklung, damit die Website dauerhaft performt.",
+        (
+          <>
+            Full-Service aus einer Hand: Strategie, Content, Design, Entwicklung und Onpage-SEO – mit Fixpreis, Meilensteinen und wöchentlichen Updates. {" "}
+            <Link href="/" className="underline decoration-dotted text-indigo-200 hover:text-white">Webagentur Wien</Link>
+          </>
+        ),
+        (
+          <>
+            Nach dem Launch begleiten wir Sie mit Wartung, Security und datengetriebener Weiterentwicklung, damit die Website dauerhaft performt. {" "}
+            <Link href="/website-erstellen-lassen-wien" className="underline decoration-dotted text-indigo-200 hover:text-white">Website erstellen lassen</Link>
+          </>
+        ),
       ],
       features: [
         {
@@ -146,8 +177,8 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                 <span className="block bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">Webdesign in Wien</span>
               </h1>
           <p className="mt-2 md:mt-4 text-gray-600 md:text-lg">
-            Lassen Sie uns über Ihr Projekt sprechen – unverbindlich, transparent und auf Augenhöhe. Gemeinsam finden wir heraus,
-            wie Ihre neue Website aussehen und welche Ergebnisse sie bringen kann.
+            Lassen Sie uns über Ihr Projekt sprechen – unverbindlich, transparent und auf Augenhöhe. Gemeinsam definieren wir Zielgruppe, Struktur und Inhalte –
+            und machen Ihre Website zu einem Werkzeug, das konstant Anfragen generiert.
           </p>
 
           <div className="mt-8 flex items-center justify-center gap-3 md:gap-4">
@@ -159,7 +190,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
               Kostenloses Erstgespräch sichern
             </a>
             <Link
-              href="/projects"
+              href="#kalkulator1"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
               aria-label="Website-Kosten berechnen – Webagentur Wien, Webdesign Wien, Website erstellen lassen"
             >
@@ -192,12 +223,90 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
         </div>
       </Section>
 
+      {/* Video Tutorial Section (#video1) */}
+      <section id="video1" className="bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-14 md:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left copy */}
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-blue-700"><path d="M8 5v14l11-7z"/></svg>
+                Video Tutorial
+              </span>
+
+              <h2 className="mt-4 text-3xl md:text-4xl font-extrabold leading-snug text-gray-900">
+                Wie entstehen <span className="text-blue-600">erfolgreiche</span> Websites?
+              </h2>
+              <p className="mt-3 text-gray-600">
+                In diesem ausführlichen Video erklären wir Schritt für Schritt unseren Entwicklungsprozess – von der ersten Idee bis zur fertigen Website.
+              </p>
+
+              <ul className="mt-6 space-y-4">
+                {[{
+                  title: "Strategische Planung",
+                  desc: "Wie wir Ihre Anforderungen analysieren und die perfekte Lösung entwickeln",
+                },{
+                  title: "Design & Prototyping",
+                  desc: "Der kreative Prozess von ersten Skizzen bis zum finalen Design",
+                },{
+                  title: "Entwicklung & Testing",
+                  desc: "Einblicke in unsere Coding-Standards und Qualitätssicherung",
+                }].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">✓</span>
+                    <div>
+                      <p className="font-medium text-gray-900">{item.title}</p>
+                      <p className="text-sm text-gray-600">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex items-center gap-4">
+                <a href="#calendlysektion1" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition">
+                  Kostenlose Beratung
+                </a>
+                <span className="inline-flex items-center gap-2 text-sm text-gray-700 bg-gray-100 border border-gray-200 px-3 py-2 rounded-lg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-gray-700"><path d="M8 5v14l11-7z"/></svg>
+                  12 Min Video
+                </span>
+              </div>
+            </div>
+
+            {/* Right video */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              {(() => {
+                const videoId = getYouTubeId("https://youtu.be/8cmEpzDO2QY");
+                return (
+                  <div className="relative">
+                    {/* New badge */}
+                    <span className="absolute -top-3 left-3 z-10 inline-flex items-center rounded-full bg-blue-600 text-white text-xs font-semibold px-2 py-1 shadow">
+                      Neu
+                    </span>
+                    <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-200" style={{ paddingTop: "56.25%" }}>
+                      <iframe
+                        className="absolute top-0 left-0 w-full h-full"
+                        src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
+                        title="Wie entstehen erfolgreiche Websites?"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2) Zahlen & Kosten des Wartens (#content2) */}
-      <section id="content2" className="bg-[#0B1220] text-white">
+      <section id="content2" className="bg-white-50 text-gray-900">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-14 md:py-20">
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold">Zahlen, die überzeugen</h2>
-            <p className="mt-3 text-indigo-200 md:text-lg">
+            <p className="mt-3 text-gray-600 md:text-lg">
               Diese Kennzahlen zeigen, warum eine professionelle Website für Unternehmen in Wien unverzichtbar ist – und wie sie direkt Ihren Geschäftserfolg beeinflusst.
             </p>
           </div>
@@ -205,36 +314,39 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
           {/* KPIs */}
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { val: '75%', label: 'der Nutzer', sub: 'beurteilen die Glaubwürdigkeit eines Unternehmens anhand des Webdesigns', color: 'text-blue-400', ico: '👁️' },
-              { val: '50 ms', label: 'entscheiden Nutzer', sub: 'ob sie auf Ihrer Website bleiben oder abspringen – der erste Eindruck zählt', color: 'text-sky-400', ico: '🕒' },
-              { val: '60%', label: 'aller Suchanfragen', sub: 'erfolgen mobil – Responsive Design ist nicht optional, sondern Standard', color: 'text-green-400', ico: '📱' },
-              { val: '+200%', label: 'mehr Umsatz', sub: 'erzielen Firmen mit einer professionellen Website im Vergleich zu Mitbewerbern', color: 'text-purple-400', ico: '💹' }
+              { val: '75%', label: 'der Nutzer', sub: 'beurteilen die Glaubwürdigkeit eines Unternehmens anhand des Webdesigns', color: 'text-blue-600', ico: '👁️' },
+              { val: '50 ms', label: 'entscheiden Nutzer', sub: 'ob sie auf Ihrer Website bleiben oder abspringen – der erste Eindruck zählt', color: 'text-sky-600', ico: '🕒' },
+              { val: '60%', label: 'aller Suchanfragen', sub: 'erfolgen mobil – Responsive Design ist nicht optional, sondern Standard', color: 'text-green-600', ico: '📱' },
+              { val: '+200%', label: 'mehr Umsatz', sub: 'erzielen Firmen mit einer professionellen Website im Vergleich zu Mitbewerbern', color: 'text-purple-600', ico: '💹' }
             ].map((kpi, i) => (
-              <div key={i} className="rounded-2xl bg-white/5 border border-white/10 p-6">
+              <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
                 <div className="text-2xl" aria-hidden>{kpi.ico}</div>
                 <div className={`mt-3 text-3xl font-extrabold ${kpi.color}`}>{kpi.val}</div>
-                <p className="text-sm text-indigo-100/90 mt-1">{kpi.label}</p>
-                <p className="mt-2 text-sm text-indigo-200/80 leading-relaxed">{kpi.sub}</p>
+                <p className="text-sm text-gray-600 mt-1">{kpi.label}</p>
+                <p className="mt-2 text-sm text-gray-500 leading-relaxed">{kpi.sub}</p>
               </div>
             ))}
           </div>
 
           {/* Kosten des Wartens */}
-          <div className="mt-12 bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div className="mt-12 bg-white border border-gray-200 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center shadow-sm">
             <div className="md:col-span-2">
-              <h3 className="text-2xl font-semibold text-white">Die Kosten des Wartens</h3>
-              <div className="mt-4 space-y-3 text-indigo-100/90">
+              <h3 className="text-2xl font-semibold text-gray-900">Die Kosten des Wartens</h3>
+              <div className="mt-4 space-y-3 text-gray-700">
                 <p>Jeder Tag ohne professionelle Website bedeutet verlorene Kunden – Ihre Konkurrenz ist schon sichtbar.</p>
                 <p>38% der Besucher verlassen eine Seite sofort, wenn sie unattraktiv oder langsam wirkt.</p>
                 <p>Google bevorzugt moderne, schnelle Websites – ohne Optimierung bleiben Sie unsichtbar.</p>
               </div>
             </div>
             <div className="md:col-span-1">
-              <div className="rounded-xl bg-red-500/15 border border-red-500/30 p-6 text-center">
-                <div className="text-5xl font-extrabold text-red-400">–40%</div>
-                <p className="mt-2 text-white font-medium">weniger Umsatz</p>
-                <p className="mt-1 text-sm text-red-100/90">riskieren Unternehmen ohne professionelle Online‑Präsenz gegenüber digitalen Vorreitern</p>
+              <div className="rounded-xl bg-red-500/10 border border-red-500/30 p-6 text-center">
+                <div className="text-5xl font-extrabold text-red-600">–40%</div>
+                <p className="mt-2 text-gray-900 font-medium">weniger Umsatz</p>
+                <p className="mt-1 text-sm text-red-700">riskieren Unternehmen ohne professionelle Online‑Präsenz gegenüber digitalen Vorreitern</p>
               </div>
+              <p className="mt-2 text-[11px] leading-snug text-gray-500 text-center">
+                Quelle: branchenübergreifende Benchmarks / Projektdaten
+              </p>
             </div>
           </div>
         </div>
@@ -259,7 +371,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                   role="tablist"
                   aria-label="Dienstleistungen Tabs – Black2"
                   onKeyDown={onTabsKeyDown2}
-                  className="mt-3 space-y-2"
+                  className="mt-3 space-y-2 max-w-md mx-auto lg:mx-0"
                 >
                   {serviceTabs.map((t) => (
                     <button
@@ -280,7 +392,10 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                         }`}>★</span>
                         <span className="font-medium">{t.label}</span>
                       </span>
-                      <span className={`transition-transform ${selectedTab2 === t.key ? "translate-x-0.5" : ""}`}>➜</span>
+                      <span className={`flex items-center transition-transform ${selectedTab2 === t.key ? "md:translate-x-0.5" : ""}`}>
+                        <span className="md:hidden" aria-hidden>↓</span>
+                        <span className="hidden md:inline" aria-hidden>➜</span>
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -383,6 +498,91 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
 
       {/* 6) Kostenrechner */}
       <CostCalculator />
+
+      {/* FAQ JSON-LD for Rich Results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Was kostet eine Website in Wien?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Kleine Business-Websites starten ab ca. 4.000 €. Der genaue Preis hängt von Umfang, Funktionen und gewünschtem Design ab. Für ein individuelles Angebot jetzt das kostenlose Erstgespräch buchen.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Wie lange dauert die Umsetzung?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Standardprojekte gehen meist in 4–6 Wochen online. Je mehr Inhalte und Sonderfunktionen, desto länger die Umsetzung.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Können Sie meine bestehende Website relaunchen?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Ja. Wir übernehmen Inhalte, modernisieren Design & Technik und verbessern Performance sowie SEO.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Ist Suchmaschinenoptimierung (SEO) inkludiert?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Onpage-SEO (Struktur, Ladezeiten, Meta-Daten) ist Standard. Erweiterte SEO-Pakete sind optional.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Arbeiten Sie nur für Wien?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Nein. Wir sitzen in Wien, betreuen aber Kund:innen in ganz Österreich – auch remote.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Können wir Inhalte selbst pflegen?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Ja. Sie erhalten ein leicht bedienbares CMS und eine Einschulung, damit Sie Änderungen selbst vornehmen können.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Was passiert nach dem Go-Live?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Auf Wunsch kümmern wir uns um Hosting, Wartung, Backups und Updates, damit die Website langfristig stabil läuft.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Wie starten wir am besten?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Mit einem kostenlosen Erstgespräch. Dort klären wir Ihre Ziele und erstellen ein konkretes Angebot mit Fixpreis.",
+                },
+              },
+            ],
+          }),
+        }}
+      />
 
       {/* 7) FAQ – Light Variant (Sandbox #faq1) with replaced content */}
       <section id="faq1" className="bg-[#F6F7FB]">
