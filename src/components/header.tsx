@@ -106,8 +106,8 @@ const Header = () => {
       role="banner"
     >
       <div className="max-w-7xl md:px-0 px-4 mx-auto flex items-center justify-between py-3">
-        {/* Logo (hidden on mobile) */}
-        <div className="text-2xl font-bold relative z-50 hidden lg:block">
+        {/* Logo */}
+        <div className="text-2xl font-bold relative z-50">
           <Link href="/">
             <Image
               src={logo}
@@ -418,7 +418,7 @@ const Header = () => {
 
             <li>
               <Link
-                href="/projects/"
+                href="/referenzen/"
                 onClick={() => setIsOpen(false)}
                 prefetch={true}
               >

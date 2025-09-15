@@ -78,6 +78,16 @@ module.exports = {
   async redirects() {
     return [
       {
+        source: "/projects",
+        destination: "/referenzen",
+        permanent: true,
+      },
+      {
+        source: "/projects/:path*",
+        destination: "/referenzen/:path*",
+        permanent: true,
+      },
+      {
         // Enforce www prefix
         source: "/:path*",
         has: [

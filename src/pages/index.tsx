@@ -35,6 +35,7 @@ import click from "../../public/assets/images/check-circle.png";
 import logo from "../../public/assets/images/home-new11.png";
 import home1 from "../../public/assets/images/home-12.png";
 import { useRouter } from "next/router";
+import CalendlyBooking2 from "../components/CalendlyBooking2";
 import Cert1 from "../../public/assets/images/cert11.svg";
 import Cert2 from "../../public/assets/images/cert22.svg";
 import Cert3 from "../../public/assets/images/new-kmu.svg";
@@ -880,27 +881,12 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
             </div>
           </div>
         </div>
-        <div className="bg-blue-700 relative mb-48 md:mb-72 text-white h-[600px]">
-          <div className="max-w-7xl mx-auto  md:py-20 py-10 px-4">
-            <p className="md:text-3xl text-2xl font-light md:mb-4 lg:w-8/12 leading-tight md:leading-snug">
-              Buchen Sie ein unverbindliches Strategiegespräch, um innovative
-              Lösungen für Ihr Unternehmen zu entdecken.
-            </p>
-            <p className="md:pt-6 pt-3 md:text-base text-sm lg:w-6/12 ">
-              Ergreifen Sie die Chance, in einem ausführlichen Dialog mit
-              unseren Branchenexperten spezifische Strategien und Lösungen für
-              Ihre unternehmerischen Visionen zu entwickeln.
-            </p>
-          </div>
+        
 
-          <div
-            id="calendly-widget-container"
-            className="lg:mt-[-100px] px-4 left-0  w-full h-full overflow-hidden"
-            style={{ minWidth: "320px", height: "951px" }}
-          />
-        </div>
+        {/* Calendly Booking Section (after Industries) */}
+        <CalendlyBooking2 id="calendlysektion2" />
 
-        <section className="mt-96">
+        <section className="mt-1">
           <div className="max-w-7xl mx-auto  md:py-28 md:mb-20 pt-80  md:px-0">
             <p className="uppercase text-sm md:px-0 px-4">Testimonials</p>
             <p className="text-2xl md:text-4xl md:mb-8 md:px-0 px-4  font-normal">
@@ -1174,7 +1160,7 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
           </div>
         </section>
 
-        <section className="bg-white md:py-28 py-10">
+        <section className="bg-white md:py-1 py-1">
           <div className="max-w-7xl mx-auto md:px-0 px-4">
             <p className="text-sm mb-2 font-normal uppercase">Unser Prozess</p>
             <p className="md:text-4xl text-2xl md:mb-12 mb-6 leading-tight md:leading-snug">

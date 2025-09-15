@@ -1,4 +1,5 @@
 import Head from "next/head";
+import dynamic from "next/dynamic";
 import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import Section from "../components/Section";
@@ -9,6 +10,8 @@ import BlogSlider from "../components/BlogSlider";
 import { getYouTubeId } from "../../utils/youtube";
 // Removed Image and Chart imports as a section was deleted
 import { useState, type ReactNode } from "react";
+
+const StickyEmailButton = dynamic(() => import("../components/StickyEmailButton"), { ssr: false });
 
 type LatestPost = {
   id: string | number;
@@ -181,17 +184,17 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
             und machen Ihre Website zu einem Werkzeug, das konstant Anfragen generiert.
           </p>
 
-          <div className="mt-8 flex items-center justify-center gap-3 md:gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
             <a
               href="#calendlysektion1"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
+              className="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
               aria-label="Kostenloses Erstgespräch sichern – öffnet den Calendly-Dialog"
             >
               Kostenloses Erstgespräch sichern
             </a>
             <Link
               href="#kalkulator1"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
               aria-label="Website-Kosten berechnen – Webagentur Wien, Webdesign Wien, Website erstellen lassen"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-900 text-white">
@@ -235,25 +238,31 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
               </span>
 
               <h2 className="mt-4 text-3xl md:text-4xl font-extrabold leading-snug text-gray-900">
-                Wie entstehen <span className="text-blue-600">erfolgreiche</span> Websites?
+                5 Fragen, die Sie einer <span className="text-blue-600">Agentur</span> stellen sollten
               </h2>
               <p className="mt-3 text-gray-600">
-                In diesem ausführlichen Video erklären wir Schritt für Schritt unseren Entwicklungsprozess – von der ersten Idee bis zur fertigen Website.
+                Kurz und konkret: Diese fünf Fragen helfen Ihnen, die richtige Entscheidung für Ihre Website zu treffen – transparent, planbar und zielführend.
               </p>
 
               <ul className="mt-6 space-y-4">
                 {[{
-                  title: "Strategische Planung",
-                  desc: "Wie wir Ihre Anforderungen analysieren und die perfekte Lösung entwickeln",
+                  title: "Welche Ziele verfolgen wir und wie messen wir Erfolg?",
+                  desc: "Klare KPI/Conversion-Ziele, Definition von Messpunkten und Reporting.",
                 },{
-                  title: "Design & Prototyping",
-                  desc: "Der kreative Prozess von ersten Skizzen bis zum finalen Design",
+                  title: "Wie sieht der Prozess und Zeitplan aus?",
+                  desc: "Transparenter Ablauf von Kick-off bis Launch inkl. Meilensteine.",
                 },{
-                  title: "Entwicklung & Testing",
-                  desc: "Einblicke in unsere Coding-Standards und Qualitätssicherung",
+                  title: "Welche Leistungen sind enthalten?",
+                  desc: "Design, Content, SEO, Performance, Tracking – was ist dabei, was optional?",
+                },{
+                  title: "Wie erfolgt Betreuung nach dem Launch?",
+                  desc: "Wartung, Updates, Weiterentwicklung und klare Reaktionszeiten im Support.",
+                },{
+                  title: "Welche Kosten fallen an – einmalig und laufend?",
+                  desc: "Transparenter Kostenvoranschlag, Zahlungsplan und Betriebskosten (Hosting, Lizenzen).",
                 }].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <span className="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">✓</span>
+                    <span className="mt-1 inline-flex h-5 w-5 md:h-6 md:w-6 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] md:text-sm shrink-0">✓</span>
                     <div>
                       <p className="font-medium text-gray-900">{item.title}</p>
                       <p className="text-sm text-gray-600">{item.desc}</p>
@@ -262,7 +271,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                 ))}
               </ul>
 
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a href="#calendlysektion1" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition">
                   Kostenlose Beratung
                 </a>
@@ -371,7 +380,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                   role="tablist"
                   aria-label="Dienstleistungen Tabs – Black2"
                   onKeyDown={onTabsKeyDown2}
-                  className="mt-3 space-y-2 max-w-md mx-auto lg:mx-0"
+                  className="mt-3 space-y-2 max-w-lg w-full mx-auto lg:mx-0"
                 >
                   {serviceTabs.map((t) => (
                     <button
@@ -393,7 +402,16 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                         <span className="font-medium">{t.label}</span>
                       </span>
                       <span className={`flex items-center transition-transform ${selectedTab2 === t.key ? "md:translate-x-0.5" : ""}`}>
-                        <span className="md:hidden" aria-hidden>↓</span>
+                        <span
+                          className={`md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full border text-base ${
+                            selectedTab2 === t.key
+                              ? "bg-sky-500/30 text-sky-100 border-white/20"
+                              : "bg-white/10 text-indigo-200 border-white/10"
+                          }`}
+                          aria-hidden
+                        >
+                          ↓
+                        </span>
                         <span className="hidden md:inline" aria-hidden>➜</span>
                       </span>
                     </button>
@@ -685,6 +703,8 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
 
       {/* 9) Blog – Slider ähnlich Projekte */}
       <BlogSlider posts={latestPosts} />
+      {/* Sticky E-Mail Button: nur auf index2 */}
+      <StickyEmailButton />
     </>
   );
 };
