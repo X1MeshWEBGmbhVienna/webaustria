@@ -77,20 +77,36 @@ module.exports = {
 
   async redirects() {
     return [
+      // Fix common slug variants → canonical
       {
         source:
-          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist",
+          "/blog/seo-sterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert",
         destination:
-          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist2/",
+          "/blog/seo-oesterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/",
         permanent: true,
       },
       {
         source:
-          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist/",
+          "/blog/seo-sterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/",
         destination:
-          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist2/",
+          "/blog/seo-oesterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/",
         permanent: true,
       },
+      {
+        source:
+          "/blog/seo-österreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert",
+        destination:
+          "/blog/seo-oesterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/",
+        permanent: true,
+      },
+      {
+        source:
+          "/blog/seo-österreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/",
+        destination:
+          "/blog/seo-oesterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/",
+        permanent: true,
+      },
+      
       {
         source: "/karriere",
         destination: "/",
