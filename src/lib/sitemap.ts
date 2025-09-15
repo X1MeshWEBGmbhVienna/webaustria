@@ -111,7 +111,7 @@ export const generateBlogSitemap = async () => {
   const staticPosts = getStaticBlogRoutes();
   const remotePosts = await getRemoteBlogRoutes();
 
-  [...new Set([...staticPosts, ...remotePosts])].forEach((url) =>
+  Array.from(new Set<string>([...staticPosts, ...remotePosts])).forEach((url) =>
     sitemapStream.write({ url, changefreq: "monthly", priority: 0.7 })
   );
 
