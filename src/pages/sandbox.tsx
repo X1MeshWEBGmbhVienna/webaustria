@@ -728,7 +728,7 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
                 <a href="#calendlysektion1" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition">
                   Kostenloses Erstgespräch
                 </a>
-                <a href="/projects" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm">
+                <a href="/referenzen" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-900 text-white">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                   </span>

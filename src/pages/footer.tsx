@@ -64,7 +64,7 @@ const Footer: React.FC<FooterProps> = ({ reopenCookieBanner }) => {
                 <Link className="hover:text-white transition text-base" href="/uber-uns/">Über uns</Link>
               </li>
               <li>
-                <Link className="hover:text-white transition text-base" href="/karriere/">Karriere <span className="text-indigo-300">(Jetzt einsteigen!)</span></Link>
+                <Link className="hover:text-white transition text-base" href="/website-kosten/">Website Kostenrechner</Link>
               </li>
             </ul>
           </div>

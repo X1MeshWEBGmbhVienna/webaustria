@@ -542,7 +542,7 @@ Wir sind stolz darauf, vielen Unternehmen zum Erfolg auf sozialen Medien verholf
 
           {/* Semi-transparent Overlay */}
           <div className="absolute inset-0 bg-black bg-opacity-40 flex justify-center items-center">
-            <Link href="/projects">
+            <Link href="/referenzen">
               <button className="bg-white text-black h-28 w-28 rounded-full font-normal text-sm hover:bg-gray-200 transition duration-300">
                 zu den<br></br> Projekten
               </button>

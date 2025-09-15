@@ -1,14 +1,16 @@
 import Head from "next/head";
+import dynamic from "next/dynamic";
 import type { GetServerSideProps } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import Section from "../components/Section";
 import CostCalculator from "../components/CostCalculator";
 import KundenstimmenSlider from "../components/KundenstimmenSlider";
 import CalendlyBooking from "../components/CalendlyBooking";
 import BlogSlider from "../components/BlogSlider";
-import ChartImg from "../../public/assets/images/straightup-chart.png";
-import { useState } from "react";
+import { getYouTubeId } from "../../utils/youtube";
+import { useState, type ReactNode } from "react";
+
+const StickyEmailButton = dynamic(() => import("../components/StickyEmailButton"), { ssr: false });
 
 type LatestPost = {
   id: string | number;
@@ -20,22 +22,32 @@ type LatestPost = {
   images?: string[];
 };
 
-const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[] }) => {
-  // Tabs/Accordion content for #unseredienstleistungenblack1
+const Index3 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[] }) => {
+  // Tabs/Accordion content
   type ServiceKey = "webseite" | "webdesigner" | "agentur";
   type Feature = { title: string; content?: string };
   const serviceTabs: {
     key: ServiceKey;
     label: string;
-    paragraphs: string[];
+    paragraphs: ReactNode[];
     features: Feature[];
   }[] = [
     {
       key: "webseite",
       label: "Website erstellen lassen in Wien",
       paragraphs: [
-        "Unsere Webdesign-Agentur in Wien entwickelt Websites mit klarem Fokus auf Sichtbarkeit und Leads. Wir analysieren Ziele, Zielgruppen und Wettbewerb und leiten daraus eine Sitemap ab, die Suchintentionen trifft.",
-        "Die Umsetzung ist technisch sauber, schnell und SEO-stark. So entsteht eine Website, die zu Ihrer Marke passt, professionell wirkt und nachweislich Anfragen generiert.",
+        (
+          <>
+            Unsere Webdesign-Agentur in Wien entwickelt Websites mit klarem Fokus auf Sichtbarkeit und Leads. Wir analysieren Ziele, Zielgruppen und Wettbewerb und leiten daraus eine Sitemap ab, die Suchintentionen trifft. {" "}
+            <Link href="/" className="underline decoration-dotted text-indigo-200 hover:text-white">Webagentur Wien</Link>
+          </>
+        ),
+        (
+          <>
+            Die Umsetzung ist technisch sauber, schnell und SEO-stark. So entsteht eine Website, die zu Ihrer Marke passt, professionell wirkt und nachweislich Anfragen generiert. {" "}
+            <Link href="/website-erstellen-lassen-wien" className="underline decoration-dotted text-indigo-200 hover:text-white">Website erstellen lassen</Link>
+          </>
+        ),
       ],
       features: [
         {
@@ -59,8 +71,18 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
       key: "webdesigner",
       label: "Webdesigner in Wien",
       paragraphs: [
-        "Unsere Webdesigner verbinden starke UX/UI mit klaren Botschaften und CTAs – für spürbar bessere Interaktionsraten.",
-        "Responsive und barrierearme Gestaltung sorgt dafür, dass Ihre Inhalte auf allen Geräten überzeugen und professionell wirken.",
+        (
+          <>
+            Unsere Webdesigner verbinden starke UX/UI mit klaren Botschaften und CTAs – für spürbar bessere Interaktionsraten. {" "}
+            <Link href="/webdesign-und-entwicklungsdienste" className="underline decoration-dotted text-indigo-200 hover:text-white">Webdesigner Wien</Link>
+          </>
+        ),
+        (
+          <>
+            Responsive und barrierearme Gestaltung sorgt dafür, dass Ihre Inhalte auf allen Geräten überzeugen und professionell wirken. {" "}
+            <Link href="/" className="underline decoration-dotted text-indigo-200 hover:text-white">Webagentur Wien</Link>
+          </>
+        ),
       ],
       features: [
         {
@@ -84,8 +106,18 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
       key: "agentur",
       label: "Agentur für Webdesign",
       paragraphs: [
-        "Full-Service aus einer Hand: Strategie, Content, Design, Entwicklung und Onpage-SEO – mit Fixpreis, Meilensteinen und wöchentlichen Updates.",
-        "Nach dem Launch begleiten wir Sie mit Wartung, Security und datengetriebener Weiterentwicklung, damit die Website dauerhaft performt.",
+        (
+          <>
+            Full-Service aus einer Hand: Strategie, Content, Design, Entwicklung und Onpage-SEO – mit Fixpreis, Meilensteinen und wöchentlichen Updates. {" "}
+            <Link href="/" className="underline decoration-dotted text-indigo-200 hover:text-white">Webagentur Wien</Link>
+          </>
+        ),
+        (
+          <>
+            Nach dem Launch begleiten wir Sie mit Wartung, Security und datengetriebener Weiterentwicklung, damit die Website dauerhaft performt. {" "}
+            <Link href="/website-erstellen-lassen-wien" className="underline decoration-dotted text-indigo-200 hover:text-white">Website erstellen lassen</Link>
+          </>
+        ),
       ],
       features: [
         {
@@ -107,17 +139,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
     },
   ];
 
-  const [selectedTab, setSelectedTab] = useState<ServiceKey>("webseite");
-  const [openFeature, setOpenFeature] = useState<number>(-1);
   const [openFaq1, setOpenFaq1] = useState<number>(0);
-  const tabKeys: ServiceKey[] = serviceTabs.map((s) => s.key);
-  const onTabsKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    const idx = tabKeys.indexOf(selectedTab);
-    const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabKeys.length : (idx - 1 + tabKeys.length) % tabKeys.length;
-    setSelectedTab(tabKeys[nextIdx]);
-  };
 
   // State for #unseredienstleistungenblack2 (separate to avoid conflicts)
   const [selectedTab2, setSelectedTab2] = useState<ServiceKey>("webseite");
@@ -130,48 +152,86 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
     const nextIdx = e.key === "ArrowRight" ? (idx + 1) % tabKeys2.length : (idx - 1 + tabKeys2.length) % tabKeys2.length;
     setSelectedTab2(tabKeys2[nextIdx]);
   };
+
+  const oneLiners: Record<ServiceKey, string> = {
+    webseite: "Planbar, schnell, SEO-stark: von der Idee bis zum Go-Live.",
+    webdesigner: "UX/UI mit Conversion-Fokus: klare Führung, starke CTAs.",
+    agentur: "Full-Service: Strategie, Content, Entwicklung & Betreuung.",
+  };
+  const mailtoUrl =
+    "mailto:hallo@web-austria.at?subject=Anfrage%20Webdesign%20in%20Wien&body=Name:%0AFirma:%0AProjektziel:%0ATimeline:%0ABudgetrahmen:%0ATelefon:%0A";
+
   return (
     <>
       <Head>
-        <title>Webagentur & Webdesign in Wien – Websites, die Kunden gewinnen</title>
+        <title>Web Agentur & Webdesign in Wien | Web Austria</title>
         <meta
           name="description"
           content="Wir entwickeln moderne und performante Websites für Unternehmen in Wien und ganz Österreich. Design, Technik und SEO für messbare Ergebnisse."
         />
       </Head>
 
-      {/* HERO (#hero1) – Layout/Spacing/Styles beibehalten, nur Inhalte ersetzt */}
+      {/* HeaderActionsIndex3 – only on this page */}
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 mt-2">
+        <div className="flex justify-end items-center gap-3">
+          <a
+            href="#kostenrechner"
+            onClick={(e) => {
+              const target = document.querySelector('#kostenrechner');
+              if (target) {
+                e.preventDefault();
+                (target as HTMLElement).scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
+            aria-label="Kostenrechner öffnen"
+            data-event="nav_cost_calculator_click"
+          >
+            Kosten berechnen
+          </a>
+          <a
+            href={mailtoUrl}
+            className="text-sm text-gray-700 hover:text-blue-700 underline decoration-dotted"
+            aria-label="E-Mail an Web Austria schreiben – wir antworten innerhalb von 24 Stunden"
+            data-event="nav_mail_click"
+          >
+            Mail
+          </a>
+        </div>
+      </div>
+
+      {/* HERO (#hero1) */}
       <Section
         id="hero1"
         bg="bg-gradient-to-b from-white to-blue-50"
         padding="py-6 md:py-6"
-        innerClassName="relative z-10 min-h-screen"
+        innerClassName="relative z-10 pb-10"
       >
-                 <div className="text-center max-w-4xl mx-auto">
-              <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full mb-4">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-blue-700"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/></svg>
-                Digital stark. Sichtbar wachsen.
-              </span>
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.2] md:leading-[1.45] mb-3 md:mb-4">
-                Web Agentur &
-                <span className="block bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">Webdesign in Wien</span>
-              </h1>
+        <div className="text-center max-w-4xl mx-auto">
+          <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full mb-4">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-blue-700"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/></svg>
+            Digital stark. Sichtbar wachsen.
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.2] md:leading-[1.45] mb-3 md:mb-4">
+            Web Agentur &
+            <span className="block bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">Webdesign in Wien</span>
+          </h1>
           <p className="mt-2 md:mt-4 text-gray-600 md:text-lg">
-            Lassen Sie uns über Ihr Projekt sprechen – unverbindlich, transparent und auf Augenhöhe. Gemeinsam finden wir heraus,
-            wie Ihre neue Website aussehen und welche Ergebnisse sie bringen kann.
+            Lassen Sie uns über Ihr Projekt sprechen – unverbindlich, transparent und auf Augenhöhe. Gemeinsam definieren wir Zielgruppe, Struktur und Inhalte –
+            und machen Ihre Website zu einem Werkzeug, das konstant Anfragen generiert.
           </p>
 
-          <div className="mt-8 flex items-center justify-center gap-3 md:gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
             <a
               href="#calendlysektion1"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
+              className="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
               aria-label="Kostenloses Erstgespräch sichern – öffnet den Calendly-Dialog"
             >
               Kostenloses Erstgespräch sichern
             </a>
             <Link
-              href="/projects"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
+              href="#kalkulator1"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
               aria-label="Website-Kosten berechnen – Webagentur Wien, Webdesign Wien, Website erstellen lassen"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-900 text-white">
@@ -180,6 +240,9 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
               Website-Kosten berechnen
             </Link>
           </div>
+          <p className="mt-3 text-xs text-gray-500">
+            Oder direkt mailen: <a href={mailtoUrl} className="underline decoration-dotted">hallo@web-austria.at</a>
+          </p>
           <p className="mt-3 text-xs text-gray-500">Dauer: ca. 30 Minuten · Online oder persönlich in Wien</p>
         </div>
 
@@ -203,49 +266,124 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
         </div>
       </Section>
 
-      {/* 2) Zahlen & Kosten des Wartens (#content2) */}
-      <section id="content2" className="bg-[#0B1220] text-white">
+      {/* Video Tutorial Section (#video1) */}
+      <section id="video1" className="bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-14 md:py-20">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-bold">Zahlen, die überzeugen</h2>
-            <p className="mt-3 text-indigo-200 md:text-lg">
-              Diese Kennzahlen zeigen, warum eine professionelle Website für Unternehmen in Wien unverzichtbar ist – und wie sie direkt Ihren Geschäftserfolg beeinflusst.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left copy */}
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-blue-700"><path d="M8 5v14l11-7z"/></svg>
+                Video Tutorial
+              </span>
+
+              <h2 className="mt-4 text-3xl md:text-4xl font-extrabold leading-snug text-gray-900">
+                5 Fragen, die Sie einer <span className="text-blue-600">Agentur</span> stellen sollten
+              </h2>
+              <p className="mt-3 text-gray-600">
+                Kurz und konkret: Diese fünf Fragen helfen Ihnen, die richtige Entscheidung für Ihre Website zu treffen – transparent, planbar und zielführend.
+              </p>
+
+              <ul className="mt-6 space-y-4">
+                {[{
+                  title: "Welche Ziele verfolgen wir und wie messen wir Erfolg?",
+                  desc: "Klare KPI/Conversion-Ziele, Definition von Messpunkten und Reporting.",
+                },{
+                  title: "Wie sieht der Prozess und Zeitplan aus?",
+                  desc: "Transparenter Ablauf von Kick-off bis Launch inkl. Meilensteine.",
+                },{
+                  title: "Welche Leistungen sind enthalten?",
+                  desc: "Design, Content, SEO, Performance, Tracking – was ist dabei, was optional?",
+                },{
+                  title: "Wie erfolgt Betreuung nach dem Launch?",
+                  desc: "Wartung, Updates, Weiterentwicklung und klare Reaktionszeiten im Support.",
+                },{
+                  title: "Welche Kosten fallen an – einmalig und laufend?",
+                  desc: "Transparenter Kostenvoranschlag, Zahlungsplan und Betriebskosten (Hosting, Lizenzen).",
+                }].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-1 inline-flex h-5 w-5 md:h-6 md:w-6 items-center justify-center rounded-full bg-blue-600 text-white text-[10px] md:text-sm shrink-0">✓</span>
+                    <div>
+                      <p className="font-medium text-gray-900">{item.title}</p>
+                      <p className="text-sm text-gray-600">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                <a href="#calendlysektion1" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition">
+                  Kostenlose Beratung
+                </a>
+                <span className="inline-flex items-center gap-2 text-sm text-gray-700 bg-gray-100 border border-gray-200 px-3 py-2 rounded-lg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-gray-700"><path d="M8 5v14l11-7z"/></svg>
+                  12 Min Video
+                </span>
+              </div>
+            </div>
+
+            {/* Right video */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              {(() => {
+                const videoId = getYouTubeId("https://youtu.be/8cmEpzDO2QY");
+                return (
+                  <div className="relative">
+                    {/* New badge */}
+                    <span className="absolute -top-3 left-3 z-10 inline-flex items-center rounded-full bg-blue-600 text-white text-xs font-semibold px-2 py-1 shadow">
+                      Neu
+                    </span>
+                    <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-200" style={{ paddingTop: "56.25%" }}>
+                      <iframe
+                        className="absolute top-0 left-0 w-full h-full"
+                        src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
+                        title="Wie entstehen erfolgreiche Websites?"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
           </div>
 
           {/* KPIs */}
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { val: '75%', label: 'der Nutzer', sub: 'beurteilen die Glaubwürdigkeit eines Unternehmens anhand des Webdesigns', color: 'text-blue-400', ico: '👁️' },
-              { val: '50 ms', label: 'entscheiden Nutzer', sub: 'ob sie auf Ihrer Website bleiben oder abspringen – der erste Eindruck zählt', color: 'text-sky-400', ico: '🕒' },
-              { val: '60%', label: 'aller Suchanfragen', sub: 'erfolgen mobil – Responsive Design ist nicht optional, sondern Standard', color: 'text-green-400', ico: '📱' },
-              { val: '+200%', label: 'mehr Umsatz', sub: 'erzielen Firmen mit einer professionellen Website im Vergleich zu Mitbewerbern', color: 'text-purple-400', ico: '💹' }
+              { val: '75%', label: 'der Nutzer', sub: 'beurteilen die Glaubwürdigkeit eines Unternehmens anhand des Webdesigns', color: 'text-blue-600', ico: '👁️' },
+              { val: '50 ms', label: 'entscheiden Nutzer', sub: 'ob sie auf Ihrer Website bleiben oder abspringen – der erste Eindruck zählt', color: 'text-sky-600', ico: '🕒' },
+              { val: '60%', label: 'aller Suchanfragen', sub: 'erfolgen mobil – Responsive Design ist nicht optional, sondern Standard', color: 'text-green-600', ico: '📱' },
+              { val: '+200%', label: 'mehr Umsatz', sub: 'erzielen Firmen mit einer professionellen Website im Vergleich zu Mitbewerbern', color: 'text-purple-600', ico: '💹' }
             ].map((kpi, i) => (
-              <div key={i} className="rounded-2xl bg-white/5 border border-white/10 p-6">
+              <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
                 <div className="text-2xl" aria-hidden>{kpi.ico}</div>
                 <div className={`mt-3 text-3xl font-extrabold ${kpi.color}`}>{kpi.val}</div>
-                <p className="text-sm text-indigo-100/90 mt-1">{kpi.label}</p>
-                <p className="mt-2 text-sm text-indigo-200/80 leading-relaxed">{kpi.sub}</p>
+                <p className="text-sm text-gray-600 mt-1">{kpi.label}</p>
+                <p className="mt-2 text-sm text-gray-500 leading-relaxed">{kpi.sub}</p>
               </div>
             ))}
           </div>
 
           {/* Kosten des Wartens */}
-          <div className="mt-12 bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div className="mt-12 bg-white border border-gray-200 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center shadow-sm">
             <div className="md:col-span-2">
-              <h3 className="text-2xl font-semibold text-white">Die Kosten des Wartens</h3>
-              <div className="mt-4 space-y-3 text-indigo-100/90">
+              <h3 className="text-2xl font-semibold text-gray-900">Die Kosten des Wartens</h3>
+              <div className="mt-4 space-y-3 text-gray-700">
                 <p>Jeder Tag ohne professionelle Website bedeutet verlorene Kunden – Ihre Konkurrenz ist schon sichtbar.</p>
                 <p>38% der Besucher verlassen eine Seite sofort, wenn sie unattraktiv oder langsam wirkt.</p>
                 <p>Google bevorzugt moderne, schnelle Websites – ohne Optimierung bleiben Sie unsichtbar.</p>
               </div>
             </div>
             <div className="md:col-span-1">
-              <div className="rounded-xl bg-red-500/15 border border-red-500/30 p-6 text-center">
-                <div className="text-5xl font-extrabold text-red-400">–40%</div>
-                <p className="mt-2 text-white font-medium">weniger Umsatz</p>
-                <p className="mt-1 text-sm text-red-100/90">riskieren Unternehmen ohne professionelle Online‑Präsenz gegenüber digitalen Vorreitern</p>
+              <div className="rounded-xl bg-red-500/10 border border-red-500/30 p-6 text-center">
+                <div className="text-5xl font-extrabold text-red-600">–40%</div>
+                <p className="mt-2 text-gray-900 font-medium">weniger Umsatz</p>
+                <p className="mt-1 text-sm text-red-700">riskieren Unternehmen ohne professionelle Online‑Präsenz gegenüber digitalen Vorreitern</p>
               </div>
+              <p className="mt-2 text-[11px] leading-snug text-gray-500 text-center">
+                Quelle: branchenübergreifende Benchmarks / Projektdaten
+              </p>
             </div>
           </div>
         </div>
@@ -261,33 +399,59 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-18 lg:py-20">
-          <div className="text-center">
-            <p className="text-[11px] tracking-wide uppercase text-indigo-300/90">Unsere Dienstleistungen</p>
-            <div
-              role="tablist"
-              aria-label="Dienstleistungen Tabs – Black2"
-              onKeyDown={onTabsKeyDown2}
-              className="mt-3 flex flex-wrap justify-center gap-2"
-            >
-              {serviceTabs.map((t) => (
-                <button
-                  key={t.key}
-                  onClick={() => { setSelectedTab2(t.key); setOpenFeature2(-1); }}
-                  role="tab"
-                  aria-selected={selectedTab2 === t.key}
-                  aria-controls={`black2-panel-${t.key}`}
-                  className={`px-4 py-2 rounded-full border text-sm transition-all ${
-                    selectedTab2 === t.key
-                      ? "bg-white/10 border-white/20 text-white shadow-[0_10px_40px_rgba(56,189,248,0.15)]"
-                      : "bg-white/5 border-white/10 text-indigo-200 hover:bg-white/10"
-                  }`}
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Vertical tabs (left) */}
+            <aside className="lg:col-span-4">
+              <div className="h-full flex items-center">
+                <div
+                  role="tablist"
+                  aria-label="Dienstleistungen Tabs – Black2"
+                  onKeyDown={onTabsKeyDown2}
+                  className="mt-3 space-y-2 max-w-lg w-full mx-auto lg:mx-0"
                 >
-                  {t.label}
-                </button>
-              ))}
-            </div>
+                  {serviceTabs.map((t) => (
+                    <button
+                      key={t.key}
+                      onClick={() => { setSelectedTab2(t.key); setOpenFeature2(-1); }}
+                      role="tab"
+                      aria-selected={selectedTab2 === t.key}
+                      aria-controls={`black2-panel-${t.key}`}
+                      className={`group w-full text-left rounded-xl border transition-all md:text-base text-sm px-4 py-3 flex items-center justify-between ${
+                        selectedTab2 === t.key
+                          ? "bg-white/10 border-white/20 text-white shadow-[0_10px_40px_rgba(56,189,248,0.15)]"
+                          : "bg-white/5 border-white/10 text-indigo-200 hover:bg-white/10"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className={`h-6 w-6 rounded-full flex items-center justify-center text-xs ${
+                          selectedTab2 === t.key ? "bg-sky-500/30 text-sky-300" : "bg-white/10 text-indigo-300"
+                        }`}>★</span>
+                        <span>
+                          <span className="font-medium block">{t.label}</span>
+                          <span className="block text-[11px] text-indigo-300/90">{oneLiners[t.key]}</span>
+                        </span>
+                      </span>
+                      <span className={`flex items-center transition-transform ${selectedTab2 === t.key ? "md:translate-x-0.5" : ""}`}>
+                        <span
+                          className={`md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full border text-base ${
+                            selectedTab2 === t.key
+                              ? "bg-sky-500/30 text-sky-100 border-white/20"
+                              : "bg-white/10 text-indigo-200 border-white/10"
+                          }`}
+                          aria-hidden
+                        >
+                          ↓
+                        </span>
+                        <span className="hidden md:inline" aria-hidden>➜</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </aside>
 
-            <div className="mt-6 text-indigo-100 max-w-4xl mx-auto">
+            {/* Content (right) */}
+            <div className="lg:col-span-8 text-indigo-100">
               {(() => {
                 const current = serviceTabs.find((s) => s.key === selectedTab2)!;
                 const [first, ...rest] = current.label.split(" ");
@@ -331,121 +495,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
         </div>
       </section>
 
-      
-
-      {/* Unsere Dienstleistungen – Black Variant (#unseredienstleistungenblack1) */}
-      <section id="unseredienstleistungenblack1" className="bg-[#0B1220]">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16">
-          <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
-            {/* Left: Image with overlay card */}
-            <div className="relative hidden md:block md:col-span-4 md:self-center lg:ml-[-24px] xl:ml-[-48px] order-2 md:order-1">
-              <div className="relative h-[220px] sm:h-[260px] md:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden bg-indigo-950/40 ring-1 ring-white/10">
-                <Image
-                  src={ChartImg}
-                  alt="Analytics Screenshot"
-                  fill
-                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-
-              {/* Overlay card */}
-              <div className="hidden md:block absolute left-4 bottom-4 md:left-6 md:bottom-6">
-                <div className="backdrop-blur-sm bg-slate-900/80 border border-white/10 text-white rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 shadow-lg max-w-[85%]">
-                  <p className="font-semibold">{serviceTabs.find(s => s.key === selectedTab)?.label}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Text content */}
-            <div className="text-indigo-100 md:col-span-8 order-1 md:order-2">
-              <p className="text-xs tracking-wide uppercase text-indigo-300">Unsere Dienstleistungen</p>
-
-              {/* Top Tabs */}
-              <div
-                className="mt-3 flex flex-col md:flex-row gap-2 md:overflow-x-auto md:whitespace-nowrap md:no-scrollbar md:snap-x md:snap-mandatory"
-                role="tablist"
-                aria-label="Dienstleistungen Tabs"
-                onKeyDown={onTabsKeyDown}
-              >
-                {serviceTabs.map((t) => (
-                  <button
-                    key={t.key}
-                    onClick={() => { setSelectedTab(t.key); setOpenFeature(-1); }}
-                    className={`px-3 py-2 rounded-lg md:rounded-full border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500/50 md:snap-start ${
-                      selectedTab === t.key
-                        ? "bg-sky-500/20 border-sky-400/40 text-white"
-                        : "bg-white/5 border-white/10 text-indigo-200 hover:bg-white/10"
-                    } w-full md:w-auto text-left md:text-center`}
-                    role="tab"
-                    aria-selected={selectedTab === t.key}
-                    aria-controls={`panel-${t.key}`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Dynamic Title */}
-              {(() => {
-                const current = serviceTabs.find((s) => s.key === selectedTab)!;
-                const [first, ...rest] = current.label.split(" ");
-                return (
-                  <h2 className="mt-3 text-3xl md:text-4xl font-semibold leading-tight text-white">
-                    <span className="text-sky-400">{first}</span> {rest.join(" ")}
-                  </h2>
-                );
-              })()}
-
-              {/* Content area with fixed height to avoid layout shift */}
-              <div
-                id={`panel-${selectedTab}`}
-                role="tabpanel"
-                aria-labelledby={selectedTab}
-                className="mt-4 md:mt-5 md:max-h-[420px] md:overflow-auto pr-1 no-scrollbar"
-              >
-                <div className="flex flex-col gap-5">
-                  {/* Accordion features first on mobile, second on desktop */}
-                  <div className="order-1 md:order-2 space-y-3">
-                    {serviceTabs
-                      .find((s) => s.key === selectedTab)!
-                      .features.map((item, idx) => (
-                        <div key={idx} className="rounded-xl border border-white/10 overflow-hidden bg-white/5">
-                          <button
-                            className="w-full text-left px-4 md:px-5 py-3 flex items-center justify-between gap-3 text-indigo-100 hover:text-white"
-                            onClick={() => setOpenFeature(openFeature === idx ? -1 : idx)}
-                            aria-expanded={openFeature === idx}
-                          >
-                            <span className="flex items-center gap-3">
-                              <span className="h-6 w-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center">→</span>
-                              <span className="font-medium">{item.title}</span>
-                            </span>
-                            <span className={`transition-transform ${openFeature === idx ? "rotate-90" : ""}`}>▸</span>
-                          </button>
-                          {openFeature === idx && item.content !== undefined && (
-                            <div className="px-4 md:px-5 pb-4 text-sm text-indigo-200/90">
-                              {item.content}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                  </div>
-
-                  {/* Paragraphs below accordion on mobile, above on desktop */}
-                  <div className="order-2 md:order-1 space-y-4 text-indigo-200/90">
-                    {serviceTabs
-                      .find((s) => s.key === selectedTab)!
-                      .paragraphs.map((p, idx) => (
-                        <p key={idx}>{p}</p>
-                      ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Removed services section (black variant 1) */}
 
       {/* 4) Prozess in 6 Steps (#content4) */}
       <section id="content4" className="bg-white">
@@ -490,10 +540,96 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
 
       {/* Kundenstimmen – Slider (Sandbox #KundenstimmenSlide1) + KPI-Strips */}
       <KundenstimmenSlider variant="light" />
-      
 
       {/* 6) Kostenrechner */}
-      <CostCalculator />
+      <section id="kostenrechner">
+        <CostCalculator />
+      </section>
+
+      {/* FAQ JSON-LD for Rich Results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Was kostet eine Website in Wien?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Kleine Business-Websites starten ab ca. 4.000 €. Der genaue Preis hängt von Umfang, Funktionen und gewünschtem Design ab. Für ein individuelles Angebot jetzt das kostenlose Erstgespräch buchen.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Wie lange dauert die Umsetzung?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Standardprojekte gehen meist in 4–6 Wochen online. Je mehr Inhalte und Sonderfunktionen, desto länger die Umsetzung.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Können Sie meine bestehende Website relaunchen?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Ja. Wir übernehmen Inhalte, modernisieren Design & Technik und verbessern Performance sowie SEO.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Ist Suchmaschinenoptimierung (SEO) inkludiert?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Onpage-SEO (Struktur, Ladezeiten, Meta-Daten) ist Standard. Erweiterte SEO-Pakete sind optional.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Arbeiten Sie nur für Wien?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Nein. Wir sitzen in Wien, betreuen aber Kund:innen in ganz Österreich – auch remote.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Können wir Inhalte selbst pflegen?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Ja. Sie erhalten ein leicht bedienbares CMS und eine Einschulung, damit Sie Änderungen selbst vornehmen können.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Was passiert nach dem Go-Live?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Auf Wunsch kümmern wir uns um Hosting, Wartung, Backups und Updates, damit die Website langfristig stabil läuft.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Wie starten wir am besten?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text:
+                    "Mit einem kostenlosen Erstgespräch. Dort klären wir Ihre Ziele und erstellen ein konkretes Angebot mit Fixpreis.",
+                },
+              },
+            ],
+          }),
+        }}
+      />
 
       {/* 7) FAQ – Light Variant (Sandbox #faq1) with replaced content */}
       <section id="faq1" className="bg-[#F6F7FB]">
@@ -512,7 +648,9 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
                 a: (
                   <>
                     Kleine Business-Websites starten ab ca. 4.000 €. Der genaue Preis hängt von Umfang, Funktionen und gewünschtem Design ab.{" "}
-                    <a href="#calendlysektion1" className="underline decoration-2 underline-offset-4 text-blue-700 hover:text-blue-900">Kostenloses Erstgespräch</a>
+                    <a href="#calendlysektion1" className="underline decoration-2 underline-offset-4 text-blue-700 hover:text-blue-900">Kostenloses Erstgespräch</a>. {" "}
+                    Oder schicken Sie uns kurz Ihr Vorhaben an {" "}
+                    <a href={mailtoUrl} className="underline decoration-dotted text-blue-700 hover:text-blue-900">hallo@web-austria.at</a> – wir melden uns am selben Werktag.
                   </>
                 ),
               },
@@ -596,6 +734,8 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
 
       {/* 9) Blog – Slider ähnlich Projekte */}
       <BlogSlider posts={latestPosts} />
+      {/* Sticky E-Mail Button: nur auf index3 */}
+      <StickyEmailButton />
     </>
   );
 };
@@ -643,4 +783,5 @@ export const getServerSideProps: GetServerSideProps = async () => {
   }
 };
 
-export default Index2;
+export default Index3;
+

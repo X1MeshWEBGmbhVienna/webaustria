@@ -48,6 +48,25 @@ const WebdesignUndEntwicklungsdienste = () => {
             </Link>
           </div>
           <p className="mt-3 text-xs text-gray-500">Dauer: ca. 30 Minuten · Online oder persönlich in Wien</p>
+          {/* Quick Links (Chips) */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {[
+              { href: "/website-erstellen-lassen-wien/", label: "Website erstellen" },
+              { href: "/onlineshop-agentur-in-wien/", label: "Online Shop" },
+              { href: "/seo-wien/", label: "SEO" },
+              { href: "/ux-agentur-wien/", label: "UI/UX" },
+              { href: "/grafik-design/", label: "Branding" },
+              { href: "/app-entwicklung-wien/", label: "App" },
+            ].map((c, i) => (
+              <Link
+                key={i}
+                href={c.href}
+                className="inline-flex items-center px-3 py-1.5 rounded-full text-sm bg-white border border-gray-200 text-gray-800 hover:border-blue-300 hover:text-blue-700 transition"
+              >
+                {c.label}
+              </Link>
+            ))}
+          </div>
         </div>
         {/* KPIs */}
         <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
@@ -61,6 +80,40 @@ const WebdesignUndEntwicklungsdienste = () => {
               <div className={`text-3xl font-extrabold ${i===3? 'text-violet-600':'text-blue-600'}`}>{s.k}</div>
               <div className="mt-1 text-gray-700 text-sm">{s.l1} · {s.l2}</div>
             </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Alle Leistungen – Verlinkungen zu allen Service-Seiten */}
+      <Section id="alle-leistungen" bg="bg-white" padding="py-10 md:py-16">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Alle Leistungen</h2>
+          <p className="mt-3 text-gray-600 md:text-lg">Direkt zur passenden Seite – kompakt und übersichtlich.</p>
+        </div>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {[
+            { href: "/website-erstellen-lassen-wien/", label: "Website erstellen lassen", icon: "🧭" },
+            { href: "/webdesign-und-entwicklungsdienste/", label: "Webdesign & Entwicklung", icon: "🎨" },
+            { href: "/onlineshop-agentur-in-wien/", label: "Online Shop Erstellung", icon: "🛒" },
+            { href: "/app-entwicklung-wien/", label: "App Entwicklung", icon: "📱" },
+            { href: "/grafik-design/", label: "Grafikdesign", icon: "🖌️" },
+            { href: "/ux-agentur-wien/", label: "UI/UX Design", icon: "🧩" },
+            { href: "/seo-wien/", label: "SEO", icon: "🔍" },
+            { href: "/social-media-agentur-wien/", label: "Social Media Marketing", icon: "📣" },
+            { href: "/wordpress-agentur-wien/", label: "WordPress Agentur", icon: "🧱" },
+            { href: "/webdesign-graz/", label: "Webdesign Graz", icon: "📍" },
+            { href: "/homepage-erstellen-lassen/", label: "Homepage erstellen lassen", icon: "🏠" },
+            { href: "/services/", label: "Alle Services", icon: "✨" },
+          ].map((s, i) => (
+            <Link
+              key={i}
+              href={s.href}
+              className="group rounded-2xl bg-white border border-gray-200 p-6 shadow-sm hover:border-blue-300 hover:shadow-[0_10px_28px_rgba(37,99,235,0.15)] transition"
+            >
+              <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-lg">{s.icon}</div>
+              <h3 className="mt-3 text-lg font-semibold text-gray-900 group-hover:text-blue-700">{s.label}</h3>
+              <span className="mt-1 inline-flex items-center gap-1 text-sm text-blue-600">Mehr erfahren →</span>
+            </Link>
           ))}
         </div>
       </Section>
@@ -213,4 +266,3 @@ const WebdesignUndEntwicklungsdienste = () => {
 };
 
 export default WebdesignUndEntwicklungsdienste;
-

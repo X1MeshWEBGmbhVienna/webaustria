@@ -8,50 +8,50 @@ const projects = [
   {
     id: 1,
     image: require("../../public/assets/images/mark-ref.png"),
-    title: "Metag",
-    url: "/projects/metag",
+    title: "MARKU",
+    url: "/referenzen/marku",
   },
   {
     id: 2,
     image: require("../../public/assets/images/alushaj-ref.png"),
     title: "Alushaj",
-    url: "/projects/alushaj",
+    url: "/referenzen/alushaj",
   },
   {
     id: 3,
     image: require("../../public/assets/images/straig.jpg"),
-    title: "Cardseven",
-    url: "/projects/cardseven",
+    title: "Ventum",
+    url: "/referenzen/ventum",
   },
   {
     id: 4,
     image: require("../../public/assets/images/hume.png"),
-    title: "Hummë",
-    url: "/projects/humme",
+    title: "Vienna Guide",
+    url: "/referenzen/vienna",
   },
   {
     id: 5,
     image: require("../../public/assets/images/remdo.webp"),
-    title: "Romdo Rental",
-    url: "/projects/romdo-rental",
+    title: "Ekena.de",
+    url: "/referenzen/ekena",
   },
   {
     id: 6,
     image: require("../../public/assets/images/energie.png"),
-    title: "Energie Konzept",
-    url: "/projects/energie",
+    title: "Pizzaboy",
+    url: "/referenzen/pizzaboy",
   },
   {
     id: 7,
     image: require("../../public/assets/images/garten.png"),
-    title: "Garten Pflaster",
-    url: "/projects/garten-pflaster",
+    title: "Mesh Web",
+    url: "/referenzen/mesh-web",
   },
   {
     id: 8,
     image: require("../../public/assets/images/otho-ref.png"),
-    title: "Otho Ref",
-    url: "/projects/otho",
+    title: "Scholl Stahlbau",
+    url: "/referenzen/scholl",
   },
 ];
 
@@ -63,21 +63,19 @@ export default function LoadingOverlay() {
     <div className="fixed inset-0 bg-white z-50 flex items-center justify-center p-8">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
         {preview.map((p) => (
-          <Link href={p.url} key={p.id}>
-            <a className="block rounded-lg overflow-hidden shadow-lg animate-pulse">
-              <div className="relative w-36 h-36 md:w-48 md:h-48 bg-gray-100">
-                <Image
-                  src={p.image}
-                  alt={p.title}
-                  fill
-                  style={{ objectFit: "cover" }}
-                  placeholder="empty"
-                  quality={100}
-                  unoptimized
-                />
-              </div>
-              <p className="mt-2 text-center text-sm font-medium">{p.title}</p>
-            </a>
+          <Link href={p.url} key={p.id} className="block rounded-lg overflow-hidden shadow-lg animate-pulse">
+            <div className="relative w-36 h-36 md:w-48 md:h-48 bg-gray-100">
+              <Image
+                src={p.image}
+                alt={p.title}
+                fill
+                style={{ objectFit: "cover" }}
+                placeholder="empty"
+                quality={100}
+                unoptimized
+              />
+            </div>
+            <p className="mt-2 text-center text-sm font-medium">{p.title}</p>
           </Link>
         ))}
       </div>

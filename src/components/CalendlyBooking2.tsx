@@ -117,10 +117,7 @@ const CalendlyBooking2: React.FC<Props> = ({ id }) => {
       <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
         {id && (
           <div className="mb-4 flex items-center gap-2">
-            <span className="text-xs font-mono bg-blue-900/40 text-blue-200 border border-blue-700/50 px-2 py-1 rounded">
-              #{id}
-            </span>
-            <span className="text-xs text-blue-100/80">Sandbox Sektion</span>
+            
           </div>
         )}
 

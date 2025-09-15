@@ -14,3 +14,4 @@ Allow: /assets/
 Disallow: /register/
 Disallow: /intern/
 Disallow: /projects/admin/
+Disallow: /referenzen/admin/

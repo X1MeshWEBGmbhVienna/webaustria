@@ -230,7 +230,7 @@ const ProjectsSlider: React.FC = () => {
 
         <div className="mt-8 text-center">
           <a
-            href="/projects"
+            href="/referenzen"
             className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
           >
             Alle Projekte ansehen

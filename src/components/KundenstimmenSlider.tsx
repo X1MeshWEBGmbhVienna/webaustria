@@ -7,6 +7,8 @@ import Claudia from "../../public/assets/images/claudia.png";
 import Wolf from "../../public/assets/images/wolf.png";
 import Ekena from "../../public/assets/images/ekena-fis.jpg";
 import Mark from "../../public/assets/images/marku1.png";
+import Jay from "../../public/assets/images/jay.png";
+import Micheal from "../../public/assets/images/micheal.png";
 
 type Variant = "light" | "dark";
 
@@ -110,10 +112,24 @@ const testimonials = [
   },
   {
     quote:
+      "Unsere Investition in eine Website durch Web-Austria hat sich mehr als ausgezahlt. Zwar liegen die Kosten etwas über dem Durchschnitt, aber der WOW-Effekt unserer neuen Online-Präsenz ist unübertroffen. Unsere Website sticht nun deutlich aus der Masse heraus, ein echter Gewinn für unser Unternehmen.",
+    name: "Jay Gushin",
+    role: "CEO, StraightUp Consulting",
+    avatar: Jay,
+  },
+  {
+    quote:
       "Unsere Website ist jetzt sowohl optisch als auch inhaltlich auf Top-Niveau. Sie repräsentiert perfekt unsere Werte und unser Angebot – ein echter Gewinn für unser Unternehmen.",
     name: "Claudia Dallinger",
     role: "CEO, CardSeven GmbH",
     avatar: Claudia,
+  },
+  {
+    quote:
+      "Als neugegründetes Unternehmen waren wir uns unsicher, welche Schritte für eine erfolgreiche Markenpräsenz notwendig sind. Die Beratung und Umsetzung durch Meriton von Web-Austria war erstklassig. Von unserem Logo bis zur Website wurde alles perfekt realisiert, sodass wir uns optimal am Markt positionieren können.",
+    name: "Michael Tinhof",
+    role: "CEO, Energie Konzept GmbH",
+    avatar: Micheal,
   },
   {
     quote:

@@ -46,7 +46,6 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
     "/uber-uns/",
     "/webdesign-und-entwicklungsdienste/",
     "/referenzen/",
-    "/karriere/",
     "/kontakt/",
   ];
 

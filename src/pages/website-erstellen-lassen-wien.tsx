@@ -645,7 +645,7 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
 
           {/* Semi-transparent Overlay */}
           <div className="absolute inset-0 bg-black bg-opacity-40 flex justify-center items-center">
-            <Link href="/projects">
+            <Link href="/referenzen">
               <button className="bg-white text-black h-28 w-28 rounded-full font-normal text-sm hover:bg-gray-200 transition duration-300">
                 zu den<br></br> Projekten
               </button>
@@ -1210,9 +1210,14 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
                 <p className="text-sm uppercase text-blue-800">
                   Kosten-Kalkulator
                 </p>
-                <h2 className="md:text-4xl text-2xl mb-6 leading-tight md:leading-snug">
+                <h2 className="md:text-4xl text-2xl mb-2 leading-tight md:leading-snug">
                   Website Kosten
                 </h2>
+                <p className="mb-6">
+                  <Link href="/website-kosten" className="text-blue-700 underline underline-offset-4">
+                    → Details, Preisbeispiele & FAQ ansehen
+                  </Link>
+                </p>
 
                 <p className="text-sm md:text-lg mb-2 text-gray-600">
                   Nutzen Sie unseren groben Preisrechner, um eine erste

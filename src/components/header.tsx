@@ -438,17 +438,7 @@ const Header = () => {
                 </span>
               </Link>
             </li>
-            <li>
-              <Link
-                href="/karriere/"
-                onClick={() => setIsOpen(false)}
-                prefetch={true}
-              >
-                <span className="inline-flex items-center h-10 px-1 font-medium transition-colors duration-200 text-gray-800 hover:text-blue-700 text-[16px]">
-                  Karriere
-                </span>
-              </Link>
-            </li>
+            
             <li>
               <Link
                 href="/kontakt/"

@@ -78,6 +78,35 @@ module.exports = {
   async redirects() {
     return [
       {
+        source:
+          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist",
+        destination:
+          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist2/",
+        permanent: true,
+      },
+      {
+        source:
+          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist/",
+        destination:
+          "/blog/warum-mobile-optimierung-fr-deinen-onlineshop-unverzichtbar-ist2/",
+        permanent: true,
+      },
+      {
+        source: "/karriere",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/karriere/",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/karriere/:path*",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/projects",
         destination: "/referenzen",
         permanent: true,

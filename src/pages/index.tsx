@@ -34,8 +34,8 @@ import "react-datepicker/dist/react-datepicker.css";
 import click from "../../public/assets/images/check-circle.png";
 import logo from "../../public/assets/images/home-new11.png";
 import home1 from "../../public/assets/images/home-12.png";
-import { useRouter } from "next/router";
 import CalendlyBooking2 from "../components/CalendlyBooking2";
+import CostCalculator from "../components/CostCalculator";
 import Cert1 from "../../public/assets/images/cert11.svg";
 import Cert2 from "../../public/assets/images/cert22.svg";
 import Cert3 from "../../public/assets/images/new-kmu.svg";
@@ -251,75 +251,6 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
   ];
 
   const [activeStep, setActiveStep] = useState(0);
-  const [showFinalForm, setShowFinalForm] = useState(false);
-
-  const [formData, setFormData] = useState({
-    projectType: "",
-    projectScope: "",
-    additionalServices: "",
-    deadline: "",
-    email: "",
-    fullName: "",
-    companyName: "",
-    telephone: "",
-  });
-
-  const [showAlert, setShowAlert] = useState(false);
-  const router = useRouter();
-
-  const handleChange = (event: any) => {
-    const { name, value } = event.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
-
-  const handleShowFinalForm = () => {
-    setShowFinalForm(true);
-  };
-
-  const handleSubmit = (event: any) => {
-    event.preventDefault();
-
-    const data = {
-      service_id: "service_ijo2j4j",
-      template_id: "template_v9or37n",
-      user_id: "ZBs4LfDBr_8HF2bjR",
-      template_params: {
-        project_type: formData.projectType,
-        project_scope: formData.projectScope,
-        additional_services: formData.additionalServices,
-        deadline: formData.deadline,
-        full_name: formData.fullName,
-        email: formData.email,
-        tel: formData.telephone,
-      },
-    };
-
-    fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    })
-      .then((response) => {
-        if (response.status === 200) {
-          setShowFinalForm(false);
-          setShowAlert(true); // Show the alert
-
-          setTimeout(() => {
-            router.push("/thank-you");
-          }, 3000);
-        } else {
-          alert("Failed to send email. Please try again later.");
-        }
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-      });
-  };
 
   return (
     <>
@@ -693,7 +624,7 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
 
         {/* Semi-transparent Overlay */}
         <div className="absolute inset-0 bg-black bg-opacity-40 flex justify-center items-center">
-          <Link href="/projects">
+          <Link href="/referenzen">
             <button className="bg-white text-black h-28 w-28 rounded-full font-normal text-sm hover:bg-gray-200 transition duration-300">
               zu den<br></br> Projekten
             </button>
@@ -844,7 +775,7 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
 
               {/* Button */}
               <div className="text-center mt-4">
-                <Link href="/projects">
+                <Link href="/referenzen">
                   <button className="bg-blue-700 text-white text-sm px-10 py-2 rounded-full font-medium flex items-center justify-center mx-auto hover:bg-blue-800 transition duration-300">
                     <p className="pr-2">Projekte</p>{" "}
                     <FaArrowRight className="text-xs" />
@@ -1160,6 +1091,18 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
           </div>
         </section>
 
+        {/* Kosten-Kalkulator – oberhalb des Blog-Bereichs eingefügt */}
+        <CostCalculator />
+        <div className="bg-white">
+          <div className="max-w-7xl mx-auto md:px-0 px-4">
+            <div className="mt-3 mb-6">
+              <Link href="/website-kosten" className="text-blue-700 underline underline-offset-4">
+                Mehr zu Website-Kosten, Preisbeispiele & FAQ →
+              </Link>
+            </div>
+          </div>
+        </div>
+
         <section className="bg-white md:py-1 py-1">
           <div className="max-w-7xl mx-auto md:px-0 px-4">
             <p className="text-sm mb-2 font-normal uppercase">Unser Prozess</p>
@@ -1220,330 +1163,6 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
                   );
                 })}
               </div>
-            </div>
-          </div>
-        </section>
-        <section className="bg-[#F8F9FF]">
-          <div className="md:py-28 py-10 max-w-7xl mx-auto flex flex-col md:flex-row">
-            {/* Left Side: Information */}
-            <div className=" md:px-0 px-4 md:mt-28 md:mb-0">
-              <p className="text-sm uppercase text-blue-800">
-                Kosten-Kalkulator
-              </p>
-              <h3 className="md:text-4xl text-2xl mb-6 leading-tight md:leading-snug">
-                Website Kosten
-              </h3>
-
-              <p className="text-sm md:text-base mb-2 text-gray-600">
-                Nutzen Sie unseren groben Preisrechner, um eine erste Schätzung
-                der Kosten <br></br> für Ihr digitales Projekt zu erhalten.
-              </p>
-              <p className="text-sm md:text-base mb-2 text-gray-600">
-                Wählen Sie einfach die Art des Projekts, den gewünschten
-                Funktionsumfang<br></br> und eventuelle zusätzliche
-                Dienstleistungen aus und passen Sie den<br></br> Zeitrahmen für
-                die Umsetzung an. Bitte beachten Sie, dass dies eine<br></br>{" "}
-                vorläufige Kostenschätzung ist, die Ihnen einen ersten Überblick
-                verschaffen<br></br> soll. Für ein detailliertes Angebot
-                kontaktieren Sie uns bitte direkt.
-              </p>
-            </div>
-
-            {/* Right Side: Form */}
-            <div className="md:w-1/3 md:ml-40">
-              {showFinalForm ? (
-                // Final Form
-                <form
-                  onSubmit={handleSubmit}
-                  className="md:bg-white p-8 rounded-lg md:shadow-lg text-gray-800"
-                >
-                  <h3 className="text-3xl mb-6">Eine letzte Sache...</h3>
-
-                  {/* Email */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-sm mb-2"
-                      htmlFor="email"
-                    >
-                      E-Mail *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      placeholder="E-Mail"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      required
-                    />
-                  </div>
-
-                  {/* Full Name */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-sm mb-2"
-                      htmlFor="full-name"
-                    >
-                      Voller Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="full-name"
-                      name="fullName"
-                      placeholder="Voller Name"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      required
-                    />
-                  </div>
-
-                  {/* Company Name */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-sm mb-2"
-                      htmlFor="company-name"
-                    >
-                      Firmenname *
-                    </label>
-                    <input
-                      type="text"
-                      id="company-name"
-                      name="companyName"
-                      placeholder="Firmenname"
-                      value={formData.companyName}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      required
-                    />
-                  </div>
-
-                  {/* Telephone */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-sm mb-2"
-                      htmlFor="tel"
-                    >
-                      Tel. *
-                    </label>
-                    <input
-                      type="tel"
-                      id="tel"
-                      name="telephone"
-                      placeholder="Tel."
-                      value={formData.telephone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      required
-                    />
-                  </div>
-
-                  {/* Terms & Conditions */}
-                  <div className="mb-6 flex items-center">
-                    <input
-                      type="checkbox"
-                      id="terms"
-                      className="h-4 w-4 text-blue-800 focus:ring-blue-500 border-gray-300"
-                      required
-                    />
-                    <label
-                      htmlFor="terms"
-                      className="ml-3 text-gray-600 text-sm"
-                    >
-                      Ich stimme den Allgemeinen Geschäftsbedingungen und der
-                      Datenschutzrichtlinie zu.
-                    </label>
-                  </div>
-
-                  {/* Submit Button */}
-                  <div className="md:flex md:justify-end pb-5">
-                    <button
-                      type="submit"
-                      className="bg-[#0C2CE8] hover:bg-blue-600 w-full md:w-36 text-white font-semibold py-3 px-8 rounded-sm shadow-lg transition duration-300 ease-in-out"
-                    >
-                      Senden
-                    </button>
-                  </div>
-
-                  <div className="bg-[#0C2CE8]">
-                    <div className="px-4 py-4">
-                      <p className="text-white pt-2">Kostenschatzung:</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4">
-                    <p
-                      className={`border border-green-600 text-green-700 bg-white p-2 rounded-lg ${
-                        showAlert ? "" : "hidden"
-                      }`}
-                    >
-                      Danke für deine Nachricht. Es wurde gesendet.
-                    </p>
-                  </div>
-                </form>
-              ) : (
-                // Initial Form
-                <form className="bg-white md:p-8 p-4 rounded-lg nd:shadow-lg text-gray-800 mx-4 md:mx-0 mt-8 lg:mt-0">
-                  <p className="text-2xl lg:text-3xl font-light md:mb-6 md:mt-0 mt-6 mb-4">
-                    Starten Sie Ihre Kostenkalkulation jetzt
-                  </p>
-
-                  {/* Project Type */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-sm lg:text-base font-light mb-2"
-                      htmlFor="project-type"
-                    >
-                      Welche Art von digitalem Projekt möchten Sie umsetzen?
-                    </label>
-                    <select
-                      id="project-type"
-                      name="projectType"
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="">Ihre Auswahl</option>
-                      <option value="website">Website-Entwicklung</option>
-                      <option value="app">App-Entwicklung</option>
-                      <option value="ecommerce">E-Commerce-Shop</option>
-                      <option value="other">Digitale Marketingkampagne</option>
-                    </select>
-                  </div>
-
-                  {/* Project Scope */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-base font-light mb-2"
-                      htmlFor="additional-web"
-                    >
-                      Wie umfangreich soll Ihr Projekt sein?
-                    </label>
-                    <select
-                      id="additional-web"
-                      name="projectScope"
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="">Ihre Auswahl</option>
-                      <option value="basic">
-                        Basis (eine einfache Lösung mit Standardfunktionen)
-                      </option>
-                      <option value="erweitert">
-                        Erweitert (eine Lösung mit zusätzlichen Funktionen und
-                        Anpassungen)
-                      </option>
-                      <option value="premium">
-                        Premium (eine hochkomplexe Lösung mit umfangreichen
-                        Funktionen und individuellen Anpassungen)
-                      </option>
-                    </select>
-                  </div>
-
-                  {/* Additional Services */}
-                  <div className="mb-6">
-                    <label
-                      className="block text-gray-700 text-base font-light mb-2"
-                      htmlFor="additional-services"
-                    >
-                      Benötigen Sie zusätzliche Dienstleistungen?
-                    </label>
-                    <select
-                      id="additional-services"
-                      name="additionalServices"
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-[#F1F3FF] border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="">Ihre Auswahl</option>
-                      <option value="seo">SEO-Optimierung</option>
-                      <option value="content">Content-Erstellung</option>
-                      <option value="maintenance">Wartung und Support</option>
-                      <option value="other">Sonstige</option>
-                    </select>
-                  </div>
-
-                  {/* Deadline */}
-                  <div className=" mb-6">
-                    <label className="block text-gray-700 text-base font-light mb-2">
-                      Bis wann benötigen Sie die Fertigstellung des Projekts?
-                    </label>
-                    <div className="flex items-center gap-8 mt-2">
-                      <div className="flex items-center">
-                        <input
-                          id="deadline-1-5"
-                          type="radio"
-                          name="deadline"
-                          value="1-5"
-                          onChange={handleChange}
-                          className="h-4 w-4 text-blue-800 focus:ring-blue-500 border-gray-300"
-                        />
-                        <label
-                          htmlFor="deadline-1-5"
-                          className="ml-3 text-gray-600"
-                        >
-                          1-5
-                        </label>
-                      </div>
-                      <div className="flex items-center">
-                        <input
-                          id="deadline-5-10"
-                          type="radio"
-                          name="deadline"
-                          value="5-10"
-                          onChange={handleChange}
-                          className="h-4 w-4 text-blue-800 focus:ring-blue-500 border-gray-300"
-                        />
-                        <label
-                          htmlFor="deadline-5-10"
-                          className="ml-3 text-gray-600"
-                        >
-                          5-10
-                        </label>
-                      </div>
-                      <div className="flex items-center">
-                        <input
-                          id="deadline-10-15"
-                          type="radio"
-                          name="deadline"
-                          value="10-15"
-                          onChange={handleChange}
-                          className="h-4 w-4 text-blue-800 focus:ring-blue-500 border-gray-300"
-                        />
-                        <label
-                          htmlFor="deadline-10-15"
-                          className="ml-3 text-gray-600"
-                        >
-                          10-15
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#0C2CE8]">
-                    <div className="px-4 py-4 flex flex-col lg:flex-row justify-between">
-                      <p className="text-white pt-2 mb-4 lg:mb-0">
-                        Kostenschatzung:
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handleShowFinalForm}
-                        className="bg-white hover:bg-white text-black  py-3 px-8 rounded-sm shadow-lg transition duration-300 ease-in-out"
-                      >
-                        Berrechnen
-                      </button>
-                    </div>
-                  </div>
-                  <div className="mt-4">
-                    <p
-                      className={`border border-green-600 text-green-700 bg-white p-2 rounded-lg ${
-                        showAlert ? "" : "hidden"
-                      }`}
-                    >
-                      Danke für deine Nachricht. Es wurde gesendet.
-                    </p>
-                  </div>
-                </form>
-              )}
             </div>
           </div>
         </section>

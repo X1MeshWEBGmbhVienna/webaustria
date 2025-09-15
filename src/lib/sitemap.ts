@@ -71,7 +71,6 @@ export const generatePagesSitemap = async () => {
       priority: 0.8,
     },
     { url: "/referenzen/", changefreq: "monthly", priority: 0.7 },
-    { url: "/karriere/", changefreq: "yearly", priority: 0.5 },
     { url: "/kontakt/", changefreq: "yearly", priority: 0.6 },
   ];
 
