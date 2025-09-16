@@ -153,7 +153,6 @@ line-height: 180%;">
     "Webdesign Österreich – Tipps & Strategien für starke Unternehmensseiten",
   metaDescription:
     "Entdecke, worauf es beim Webdesign in Österreich ankommt. Vermeide Fehler, optimiere deine Seite & stärke deinen Online-Auftritt.",
-  content: "",
 };
 
 export default function WebdesignOesterreich() {
