@@ -268,7 +268,7 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
     <>
       <Head>
         <title>Sandbox – Kundenstimmen Slider</title>
-        <meta name="robots" content="noindex" />
+        <meta name="robots" content="noindex, nofollow" />
       </Head>
       <main className="bg-transparent">
         {/* Content 1 – Vorteile Grid */}

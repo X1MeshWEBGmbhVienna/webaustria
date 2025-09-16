@@ -120,7 +120,12 @@ export default function SEOUXAustria() {
     { id: "sec-stellschrauben", title: "Wichtige Stellschrauben" },
     { id: "sec-zahlen", title: "Wirkung in Zahlen" },
     { id: "sec-massnahmen", title: "Konkrete Maßnahmen" },
+    { id: "sec-case", title: "Case Study" },
+    { id: "sec-patterns", title: "Patterns" },
+    { id: "sec-checkliste", title: "UX‑Checkliste" },
+    { id: "sec-accessibility", title: "Barrierefreiheit" },
     { id: "sec-seo", title: "SEO‑Vorteile" },
+    { id: "sec-landeseiten", title: "Landesseiten" },
     { id: "sec-fazit", title: "Fazit" },
   ];
   const tags = ["SEO", "User Experience", "Conversion", "Core Web Vitals", "Interne Links"];
@@ -265,13 +270,13 @@ export default function SEOUXAustria() {
             {/* Text before image */}
             <div dangerouslySetInnerHTML={{ __html: blog.contentBeforeImg }} />
 
-            {/* Praktisches Beispiel – Callout */}
-            <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5 shadow-sm">
-              <div className="flex items-center gap-2 text-blue-800 font-semibold mb-3">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-blue-700"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-                Praktisches Beispiel
-              </div>
-              <pre className="text-white bg-[#1E2A44] rounded-xl p-4 text-sm overflow-x-auto shadow-md">
+          {/* Praktisches Beispiel – Callout */}
+          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5 shadow-sm">
+            <div className="flex items-center gap-2 text-blue-800 font-semibold mb-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-blue-700"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              Praktisches Beispiel
+            </div>
+            <pre className="text-white bg-[#1E2A44] rounded-xl p-4 text-sm overflow-x-auto shadow-md">
 {`/* Beispiel: Interne Links – Hub → Ratgeber → Leistung */
 <a href="/blog" className="underline">Blog‑Hub</a> →
 <a href="/blog/wie-seo-deinen-onlineshop-voranbringen-kann" className="underline">Ratgeber</a> →
@@ -279,22 +284,129 @@ export default function SEOUXAustria() {
 
 /* Beispiel: Snippets – FAQ Markup erhöhen CTR */
 // FAQ‑Schema in Ratgeberseiten integrieren`}
-              </pre>
-            </div>
+            </pre>
+          </div>
 
-            {/* Middle image */}
-            <div className="my-12 rounded-lg overflow-hidden shadow-xl">
-              <Image
-                src={blog.images[1]}
-                alt="SEO & UX – Illustration"
-                width={1200}
-                height={600}
-                className="w-full h-auto object-cover"
-              />
+          {/* Case Study */}
+          <section id="sec-case" className="rounded-2xl border border-gray-200 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] p-6">
+            <div className="md:flex items-start gap-6">
+              <div className="md:w-2/3">
+                <h2 className="text-2xl font-semibold">Case Study: IA + interne Links → +24% Conversions</h2>
+                <p className="mt-2 text-gray-700">
+                  Durch Aufbau eines Themen‑Hubs, klare Breadcrumbs und kontextuelle Links von Ratgeber → Leistung stieg die CTR aus der SERP und die
+                  Form‑Submits um 24%. Zusätzlich senkten optimierte LCP‑Werte die Absprungrate.
+                </p>
+                <ul className="mt-3 grid sm:grid-cols-3 gap-3 text-sm">
+                  <li className="rounded-lg border p-3"><span className="font-semibold">IA:</span> Hub → Cluster → Leistung</li>
+                  <li className="rounded-lg border p-3"><span className="font-semibold">LCP:</span> 1.2s → 0.9s</li>
+                  <li className="rounded-lg border p-3"><span className="font-semibold">SERP‑CTR:</span> +14%</li>
+                </ul>
+              </div>
+              <div className="md:w-1/3 mt-4 md:mt-0">
+                <div className="rounded-xl overflow-hidden border border-gray-200">
+                  <Image src="/assets/images/seo4.webp" alt="IA & interne Verlinkung" width={600} height={360} className="w-full h-auto object-cover" />
+                </div>
+              </div>
             </div>
+          </section>
 
-            {/* Text after image */}
-            <div dangerouslySetInnerHTML={{ __html: blog.contentAfterImg }} />
+          {/* Middle image */}
+          <div className="my-12 rounded-lg overflow-hidden shadow-xl">
+            <Image
+              src={blog.images[1]}
+              alt="SEO & UX – Illustration"
+              width={1200}
+              height={600}
+              className="w-full h-auto object-cover"
+            />
+          </div>
+
+          {/* Patterns, die wirken */}
+          <section id="sec-patterns" className="space-y-4">
+            <h2 className="text-3xl font-medium">SEO/UX‑Patterns, die wirken</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[{
+                title: 'Topic‑Cluster & Hubs',
+                text: 'Zentrale Hub‑Seite mit Cluster‑Artikeln – stärkt Relevanz, verbessert Orientierung.'
+              },{
+                title: 'Breadcrumbs + klare Trails',
+                text: 'Erleichtern Navigation und werden in der SERP angezeigt – besseres Verständnis.'
+              },{
+                title: 'Sticky TOC bei langen Ratgebern',
+                text: 'Schnelles Springen zu Abschnitten, längere Verweildauer und höhere Zufriedenheit.'
+              },{
+                title: 'Related‑Links in Content‑Blöcken',
+                text: 'Kontextuelle interne Links steigern Klicktiefe und Conversion‑Pfade.'
+              }].map((c, i) => (
+                <div key={i} className="rounded-2xl border border-gray-200 p-5 bg-white">
+                  <p className="font-semibold text-gray-900">{c.title}</p>
+                  <p className="mt-1 text-gray-700 text-sm">{c.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Text after image */}
+          <div dangerouslySetInnerHTML={{ __html: blog.contentAfterImg }} />
+
+          {/* UX‑Checkliste */}
+          <section id="sec-checkliste" className="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+            <h2 className="text-2xl font-semibold text-blue-900">Schnelle UX/SEO‑Checkliste</h2>
+            <ul className="mt-3 grid sm:grid-cols-2 gap-3 text-sm text-blue-900/90">
+              {[
+                'Klarer H1, logische H2/H3‑Struktur',
+                'Title/Meta präzise, Suchintention erfüllt',
+                'Interne Links: Hub → Ratgeber → Leistung',
+                'Primäre CTA sichtbar, eindeutig',
+                'LCP < 2.5s, CLS < 0.1, INP < 200ms',
+                'Breadcrumbs aktiv, Suchfunktion auffindbar',
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="mt-1 text-blue-700"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Barrierefreiheit */}
+          <section id="sec-accessibility" className="rounded-2xl border border-gray-200 bg-white p-6">
+            <h2 className="text-2xl font-semibold">Barrierefreiheit: SEO beginnt bei Zugänglichkeit</h2>
+            <p className="mt-2 text-gray-700">
+              Sauberes semantisches HTML, sinnvolle Alt‑Texte, fokussierbare Elemente und ausreichende Kontraste verbessern sowohl die Nutzbarkeit als auch
+              SEO‑Signale. Prüfe AA/AAA‑Kontraste und sichtbare Fokusrahmen.
+            </p>
+            <div className="mt-4 grid sm:grid-cols-3 gap-3 text-sm">
+              <div className="rounded-xl border border-gray-200 p-4"><span className="font-semibold">Fließtext:</span> Kontrast ≥ 4.5:1</div>
+              <div className="rounded-xl border border-gray-200 p-4"><span className="font-semibold">Große Überschriften:</span> ≥ 3:1</div>
+              <div className="rounded-xl border border-gray-200 p-4"><span className="font-semibold">Interaktive Elemente:</span> sichtbarer Fokus</div>
+            </div>
+          </section>
+
+          {/* Landesseiten Links */}
+          <section id="sec-landeseiten" className="rounded-2xl border border-gray-200 bg-white p-6">
+            <h2 className="text-2xl font-semibold">Relevante Landesseiten</h2>
+            <p className="mt-2 text-gray-700">Direkt zu unseren regionalen Leistungen:</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {[
+                { href: '/seo-wien', label: 'SEO Wien' },
+                { href: '/webdesign-graz', label: 'Webdesign Graz' },
+                { href: '/website-erstellen-lassen-wien', label: 'Website erstellen Wien' },
+                { href: '/ux-agentur-wien', label: 'UX‑Agentur Wien' },
+                { href: '/onlineshop-agentur-in-wien', label: 'Onlineshop Agentur Wien' },
+                { href: '/social-media-agentur-wien', label: 'Social Media Wien' },
+                { href: '/wordpress-agentur-wien', label: 'WordPress Agentur Wien' },
+              ].map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="inline-flex items-center px-3 py-1.5 rounded-full text-sm bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </section>
 
             {/* Vorteile vs. Herausforderungen – Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

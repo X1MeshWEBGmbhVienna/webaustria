@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
-import { GetStaticProps } from "next";
+import { GetServerSideProps } from "next";
 
 type Props = {
   pages: string[];
@@ -40,7 +40,7 @@ const SitemapPage = ({ pages, blogs, legal }: Props) => {
   );
 };
 
-export const getStaticProps: GetStaticProps<Props> = async () => {
+export const getServerSideProps: GetServerSideProps<Props> = async () => {
   const corePages = [
     "/",
     "/uber-uns/",
@@ -50,6 +50,8 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
   ];
 
   const servicePages = [
+    "/website-kosten/",
+    "/webdesign-oesterreich/",
     "/website-erstellen-lassen-wien/",
     "/app-entwicklung-wien/",
     "/onlineshop-agentur-in-wien/",

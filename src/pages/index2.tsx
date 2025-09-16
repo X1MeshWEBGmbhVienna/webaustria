@@ -161,6 +161,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
           name="description"
           content="Wir entwickeln moderne und performante Websites für Unternehmen in Wien und ganz Österreich. Design, Technik und SEO für messbare Ergebnisse."
         />
+        <meta name="robots" content="noindex, nofollow" />
       </Head>
 
       {/* HERO (#hero1) – Layout/Spacing/Styles beibehalten, nur Inhalte ersetzt */}

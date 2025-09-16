@@ -70,11 +70,12 @@ export const generatePagesSitemap = async () => {
       changefreq: "monthly",
       priority: 0.8,
     },
-    { url: "/referenzen/", changefreq: "monthly", priority: 0.7 },
     { url: "/kontakt/", changefreq: "yearly", priority: 0.6 },
   ];
 
   const servicePages = [
+    { url: "/website-kosten/", changefreq: "monthly", priority: 0.9 },
+    { url: "/webdesign-oesterreich/", changefreq: "monthly", priority: 0.9 },
     { url: "/website-erstellen-lassen-wien/", changefreq: "monthly", priority: 0.9 },
     { url: "/app-entwicklung-wien/", changefreq: "monthly", priority: 0.9 },
     { url: "/onlineshop-agentur-in-wien/", changefreq: "monthly", priority: 0.9 },
@@ -87,14 +88,26 @@ export const generatePagesSitemap = async () => {
     { url: "/wordpress-agentur-wien/", changefreq: "monthly", priority: 0.8 },
   ];
 
-  const projectRoutes = getProjectRoutes().map((url) => ({
-    url,
-    changefreq: "yearly" as const,
-    priority: 0.5,
-  }));
-
-  [...corePages, ...servicePages, ...projectRoutes].forEach((entry) =>
+  [...corePages, ...servicePages].forEach((entry) =>
     sitemapStream.write(entry)
+  );
+
+  sitemapStream.end();
+  const xml = await streamToPromise(sitemapStream).then((d) => d.toString());
+  return xml;
+};
+
+// Referenzen: Listing + alle Projektseiten
+export const generateReferenzenSitemap = async () => {
+  const sitemapStream = new SitemapStream({ hostname: baseUrl });
+
+  // Listing-Seite der Referenzen
+  sitemapStream.write({ url: "/referenzen/", changefreq: "monthly", priority: 0.7 });
+
+  // Detailseiten aus dem Dateisystem
+  const projectRoutes = getProjectRoutes();
+  projectRoutes.forEach((url) =>
+    sitemapStream.write({ url, changefreq: "yearly", priority: 0.5 })
   );
 
   sitemapStream.end();
@@ -141,6 +154,7 @@ export const generateSitemapIndex = async () => {
   const now = new Date().toISOString();
   const entries = [
     `${baseUrl}sitemap-pages.xml`,
+    `${baseUrl}sitemap-referenzen.xml`,
     `${baseUrl}sitemap-blog.xml`,
     `${baseUrl}sitemap-legal.xml`,
   ];
