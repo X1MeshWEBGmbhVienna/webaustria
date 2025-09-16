@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 // Images
@@ -114,6 +115,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Scholl Stahlbau – UI/UX, WordPress (Divi) & SEO | Referenzen"
+        description="Case Study: Scholl Stahlbau – UX/UI, WordPress mit Divi, SEO und Performance. Klare Leistungssegmente, starke Referenzgalerie und mobil optimierte Nutzerführung."
+        canonical="https://www.web-austria.at/referenzen/scholl/"
+        ogImage="https://www.web-austria.at/assets/images/scholl-home.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Scholl Stahlbau – UI/UX, WordPress (Divi) & SEO | Referenzen</title>
@@ -557,4 +564,3 @@ export default function ProjectPage() {
     </>
   );
 }
-

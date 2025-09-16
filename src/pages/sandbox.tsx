@@ -17,6 +17,7 @@ import CalendlyBooking2 from "../components/CalendlyBooking2";
 import CostCalculator from "../components/CostCalculator";
 import ProjectsSlider from "../components/ProjectsSlider";
 import { getYouTubeId } from "../../utils/youtube";
+import YouTubePreview from "../components/YouTubePreview";
 interface BlogPost {
   id: number;
   title: string;
@@ -765,21 +766,13 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
               {/* Left: video */}
               <div className="lg:col-span-6 order-1">
                 {(() => {
-                  const videoId = getYouTubeId("https://youtu.be/8cmEpzDO2QY");
                   return (
                     <div className="relative">
                       <span className="absolute -top-3 left-3 z-10 inline-flex items-center rounded-full bg-blue-500 text-white text-xs font-semibold px-2 py-1 shadow">
                         Neu
                       </span>
                       <div className="relative w-full overflow-hidden rounded-xl shadow-[0_12px_40px_rgba(0,0,0,0.5)] ring-1 ring-white/10" style={{ paddingTop: "56.25%" }}>
-                        <iframe
-                          className="absolute top-0 left-0 w-full h-full"
-                          src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
-                          title="Wie entstehen erfolgreiche Websites?"
-                          frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
+                        <YouTubePreview url="https://youtu.be/8cmEpzDO2QY" title="Wie entstehen erfolgreiche Websites?" />
                       </div>
                     </div>
                   );
@@ -881,27 +874,19 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
 
               {/* Right video */}
               <div className="lg:col-span-6 order-1 lg:order-2">
-                {(() => {
-                  const videoId = getYouTubeId("https://youtu.be/8cmEpzDO2QY");
-                  return (
-                    <div className="relative">
-                      {/* New badge */}
-                      <span className="absolute -top-3 left-3 z-10 inline-flex items-center rounded-full bg-blue-600 text-white text-xs font-semibold px-2 py-1 shadow">
-                        Neu
-                      </span>
-                      <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-200" style={{ paddingTop: "56.25%" }}>
-                        <iframe
-                          className="absolute top-0 left-0 w-full h-full"
-                          src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
-                          title="Wie entstehen erfolgreiche Websites?"
-                          frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      </div>
+              {(() => {
+                return (
+                  <div className="relative">
+                    {/* New badge */}
+                    <span className="absolute -top-3 left-3 z-10 inline-flex items-center rounded-full bg-blue-600 text-white text-xs font-semibold px-2 py-1 shadow">
+                      Neu
+                    </span>
+                    <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-200" style={{ paddingTop: "56.25%" }}>
+                      <YouTubePreview url="https://youtu.be/8cmEpzDO2QY" title="Wie entstehen erfolgreiche Websites?" />
                     </div>
-                  );
-                })()}
+                  </div>
+                );
+              })()}
               </div>
             </div>
           </div>

@@ -6,26 +6,22 @@ import AboutHero from "../../public/assets/images/uber-uns-hero.webp";
 import meriton from "../../public/assets/images/meriton1.png";
 
 import Head from "next/head";
+import Seo from "../components/Seo";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 const AboutUs: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
   return (
     <>
+      <Seo
+        title="Über uns | Web Austria"
+        description="Web Austria, Ihre Webdesign-Agentur in Wien für maßgeschneiderte Websites und SEO. Von der Planung bis zur Wartung alles perfekt auf Sie abgestimmt."
+        canonical="https://www.web-austria.at/uber-uns/"
+        ogImage="https://www.web-austria.at/assets/images/about-us.png"
+        type="website"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link rel="canonical" href="https://www.web-austria.at/uber-uns/" />
-        <title>Über uns | Web Austria</title>
-        <meta
-          name="description"
-          content="Web Austria, Ihre Webdesign-Agentur in Wien für maßgeschneiderte Websites und SEO. Von der Planung bis zur Wartung alles perfekt auf Sie abgestimmt."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
-        {/* Schema.org Markup */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/uber-uns/"
-        />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -58,40 +54,6 @@ const AboutUs: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/uber-uns/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
       <section>
         <div className="lg:container lg:px-0 lg:gap-x-20 items-center flex flex-col lg:flex-row justify-between">

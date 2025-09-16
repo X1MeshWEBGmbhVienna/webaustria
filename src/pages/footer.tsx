@@ -88,8 +88,9 @@ const Footer: React.FC<FooterProps> = ({ reopenCookieBanner }) => {
           <div>
             <h4 className="text-sm text-indigo-300 mb-3">Kontakt</h4>
             <div className="space-y-2 text-indigo-100/90 text-base">
-              <p>Web Austria GmbH</p>
-              <p>Wien, Österreich</p>
+              <p>X1 Mesh WEB GmbH</p>
+              <p>Zimmermanngasse 8</p>
+              <p>1090 Wien, Österreich</p>
               <a href="mailto:hallo@web-austria.at" id="track-email" className="underline decoration-dotted underline-offset-4 hover:text-white">hallo@web-austria.at</a>
             </div>
           </div>
@@ -124,7 +125,7 @@ const Footer: React.FC<FooterProps> = ({ reopenCookieBanner }) => {
 
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col md:flex-row md:items-center justify-between text-sm text-indigo-300 border-t border-white/10 pt-6">
-          <p>&copy; 2025 Web Austria GmbH. Alle Rechte vorbehalten.</p>
+          <p>&copy; 2025 X1 Mesh WEB GmbH. Alle Rechte vorbehalten.</p>
           <div className="flex flex-wrap items-center gap-6 mt-4 md:mt-0">
             <button onClick={reopenCookieBanner} className="hover:text-white underline decoration-dotted underline-offset-4">Cookies</button>
             <Link href="/impressum/" className="hover:text-white">Impressum</Link>

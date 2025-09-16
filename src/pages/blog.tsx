@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
+import Seo from "../components/Seo";
 import { useRouter } from "next/router";
 
 // TypeScript interface for blog post
@@ -117,13 +118,12 @@ const BlogPage: React.FC<BlogPageProps> = ({
   if (!filtered || filtered.length === 0)
     return (
       <>
-        <Head>
-          <title>Blog | Web Austria</title>
-          <meta
-            name="description"
-            content="Aktuelle Blogbeiträge rund um Webentwicklung, Design & Digitalisierung."
-          />
-        </Head>
+        <Seo
+          title="Blog | Web Austria"
+          description="Aktuelle Blogbeiträge rund um Webentwicklung, Design & Digitalisierung."
+          canonical="https://www.web-austria.at/blog/"
+          type="website"
+        />
         <section className="py-16">
           <div className="max-w-7xl mx-auto px-4">
             <h1 className="text-2xl md:text-5xl font-medium mb-10">
@@ -141,13 +141,12 @@ const BlogPage: React.FC<BlogPageProps> = ({
 
   return (
     <>
-      <Head>
-        <title>Blog | Web Austria</title>
-        <meta
-          name="description"
-          content="Aktuelle Blogbeiträge rund um Webentwicklung, Design & Digitalisierung."
-        />
-      </Head>
+      <Seo
+        title="Blog | Web Austria"
+        description="Aktuelle Blogbeiträge rund um Webentwicklung, Design & Digitalisierung."
+        canonical="https://www.web-austria.at/blog/"
+        type="website"
+      />
 
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">

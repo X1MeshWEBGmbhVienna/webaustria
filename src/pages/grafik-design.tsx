@@ -29,6 +29,8 @@ import webImage from "../../public/assets/images/homeservice.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "@/components/CalendlyPopup";
 
@@ -196,18 +198,13 @@ Unsere Designer sind Künstler und strategische Denker. Sie verstehen und sprech
 
   return (
     <>
+      <Seo
+        title="Grafikdesign Agentur Wien - Ihre Grafikdesign Agentur"
+        description="Professionelle Grafikdesign-Dienstleistungen in Wien. Ihre erfahrene Grafikdesign-Agentur für maßgeschneiderte Lösungen."
+        canonical="https://www.web-austria.at/grafik-design/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/grafik-design/"
-        />
-        <title>Grafikdesign Agentur Wien - Ihre Grafikdesign Agentur</title>
-        <meta
-          name="description"
-          content="Professionelle Grafikdesign-Dienstleistungen in Wien. Ihre erfahrene Grafikdesign-Agentur für maßgeschneiderte Lösungen."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -242,39 +239,6 @@ Unsere Designer sind Künstler und strategische Denker. Sie verstehen und sprech
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/grafik-design/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
       <div>
@@ -1224,6 +1188,7 @@ Unsere Designer sind Künstler und strategische Denker. Sie verstehen und sprech
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

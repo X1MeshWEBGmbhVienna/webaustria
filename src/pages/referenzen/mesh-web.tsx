@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 import HeroImg from "../../../public/assets/images/mesh-1.png";
@@ -124,6 +125,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Mesh Web – Branding, UI/UX, Next.js, SEO & Ads | Referenzen"
+        description="Case Study: Mesh Web – Full‑Service Umsetzung mit Logo & CI, UI/UX, Next.js Entwicklung, SEO‑Setup, Google & Meta Ads sowie Video‑Produktion."
+        canonical="https://www.web-austria.at/referenzen/mesh-web/"
+        ogImage="https://www.web-austria.at/assets/images/mesh-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Mesh Web – Branding, UI/UX, Next.js, SEO & Ads | Referenzen</title>

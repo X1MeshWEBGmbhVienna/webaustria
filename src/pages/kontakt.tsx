@@ -1,9 +1,11 @@
 import { NextPage } from "next";
 import Head from "next/head";
+import Seo from "../components/Seo";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { FiPhone, FiMail, FiMapPin, FiClock, FiCheck } from "react-icons/fi";
+import StickyBottomCTA from "../components/StickyBottomCTA";
 
 const Kontakt: NextPage = () => {
   const router = useRouter();
@@ -88,18 +90,13 @@ const Kontakt: NextPage = () => {
 
   return (
     <>
-      <Head>
-        <link rel="canonical" href="https://www.web-austria.at/kontakt/" />
-        <title>Kontakt | Web Austria</title>
-        <meta
-          name="description"
-          content="Kontaktseite von Web Austria: Klarer, reduzierter Aufbau mit schnellem Formular und direkten Kontaktoptionen."
-        />
-        <meta property="og:title" content="Kontakt – Web Austria" />
-        <meta property="og:url" content="https://www.web-austria.at/kontakt/" />
-        <meta property="og:type" content="website" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      </Head>
+      <Seo
+        title="Kontakt | Web Austria"
+        description="Kontaktseite von Web Austria: Klarer, reduzierter Aufbau mit schnellem Formular und direkten Kontaktoptionen."
+        canonical="https://www.web-austria.at/kontakt/"
+        ogImage="https://www.web-austria.at/assets/images/contact.png"
+        type="website"
+      />
 
       {/* Hero */}
       <section className="bg-white">
@@ -295,6 +292,8 @@ const Kontakt: NextPage = () => {
           </div>
         </div>
       </section>
+      {/* Sticky CTA (mobile) */}
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

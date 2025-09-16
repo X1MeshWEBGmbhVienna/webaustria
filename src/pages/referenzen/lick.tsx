@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 // Assets (Lick)
@@ -103,6 +104,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Elisabeth Lick – Logo, CI, UI/UX, WordPress, SEO | Referenzen"
+        description="Case Study: Elisabeth Lick – Logo, Corporate Design, UX & UI, WordPress Entwicklung, SEO & Performance. Reduziertes Portfolio mit Bildfokus."
+        canonical="https://www.web-austria.at/referenzen/lick/"
+        ogImage="https://www.web-austria.at/assets/images/lick-11.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Elisabeth Lick – Logo, CI, UI/UX, WordPress, SEO | Referenzen</title>
@@ -529,4 +536,3 @@ export default function ProjectPage() {
     </>
   );
 }
-

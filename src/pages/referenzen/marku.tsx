@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 // Assets (MARKU)
@@ -129,6 +130,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="MARKU Steuerberatung – Branding, UI/UX, WordPress (ACF), SEO | Referenzen"
+        description="Case Study: MARKU Steuerberatung – Logo & CI, UX/UI‑Design, WordPress mit ACF, SEO & Performance. Klarer Auftritt, schnelle Orientierung, mehr Anfragen."
+        canonical="https://www.web-austria.at/referenzen/marku/"
+        ogImage="https://www.web-austria.at/assets/images/mark-ref.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>MARKU Steuerberatung – Branding, UI/UX, WordPress (ACF), SEO | Referenzen</title>
@@ -508,4 +515,3 @@ export default function ProjectPage() {
     </>
   );
 }
-

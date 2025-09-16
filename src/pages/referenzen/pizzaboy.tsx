@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 // Assets
@@ -101,6 +102,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Pizza Boy – Logo, CI, UI/UX, Tailwind, SEO | Referenzen"
+        description="Case Study: Pizza Boy – Logo, Corporate Design, UI/UX, HTML & Tailwind CSS Entwicklung, Digitale Speisekarte, Mehrsprachig und lokale SEO."
+        canonical="https://www.web-austria.at/referenzen/pizzaboy/"
+        ogImage="https://www.web-austria.at/assets/images/pizz-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Pizza Boy – Logo, CI, UI/UX, Tailwind, SEO | Referenzen</title>

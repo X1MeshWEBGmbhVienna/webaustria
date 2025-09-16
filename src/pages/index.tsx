@@ -1,5 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
+import Seo from "../components/Seo";
 import Image from "next/image";
 import Review1 from "../../public/assets/images/reviews.png";
 import Review2 from "../../public/assets/images/reviews2.png";
@@ -254,17 +255,16 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
 
   return (
     <>
+      <Seo
+        title="Web Agentur in Österreich - Webdesign Wien"
+        description="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
+        canonical="https://www.web-austria.at/"
+        ogImage="https://www.web-austria.at/assets/images/Home-image.png"
+        type="website"
+      />
       <Head>
-        <title>Web Agentur in Österreich - Webdesign Wien</title>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link rel="canonical" href="https://www.web-austria.at/" />
-        <meta
-          name="description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
-        {/* Schema.org Markup */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -297,37 +297,6 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta property="og:url" content="https://www.web-austria.at/" />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       <div className=" max-w-7xl mx-auto ">

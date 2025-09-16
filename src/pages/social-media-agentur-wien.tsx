@@ -30,6 +30,8 @@ import webImage from "../../public/assets/images/home13.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "@/components/CalendlyPopup";
 import { useRouter } from "next/router";
@@ -260,18 +262,13 @@ Wir sind stolz darauf, vielen Unternehmen zum Erfolg auf sozialen Medien verholf
 
   return (
     <>
+      <Seo
+        title="Social Media Agentur Wien - Digitale Kommunikation"
+        description="Full-Service Social Media Agentur in Wien: Erreiche deine Unternehmensziele mit professionellem Facebook-, Instagram-, TikTok- und LinkedIn-Marketing."
+        canonical="https://www.web-austria.at/social-media-agentur-wien/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/social-media-agentur-wien/"
-        />
-        <title>Social Media Agentur Wien - Digitale Kommunikation</title>
-        <meta
-          name="description"
-          content="Full-Service Social Media Agentur in Wien: Erreiche deine Unternehmensziele mit professionellem Facebook-, Instagram-, TikTok- und LinkedIn-Marketing."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -1518,6 +1515,7 @@ Wir sind stolz darauf, vielen Unternehmen zum Erfolg auf sozialen Medien verholf
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

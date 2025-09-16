@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 import HeroImg from "../../../public/assets/images/vie-1.png";
 import Section1Img from "../../../public/assets/images/v-1.png";
@@ -130,6 +131,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Vienna Local Guide – Webdesign & Entwicklung in Wien | Referenzen"
+        description="Case Study: Vienna Local Guide – moderne, mobile‑optimierte Tourismus‑Website mit klarer Informationsarchitektur, schnellem Performance‑Setup und intuitiver Navigation."
+        canonical="https://www.web-austria.at/referenzen/vienna/"
+        ogImage="https://www.web-austria.at/assets/images/vie-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Vienna Local Guide – Webdesign & Entwicklung in Wien | Referenzen</title>

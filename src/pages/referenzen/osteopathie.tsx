@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 import HeroImg from "../../../public/assets/images/ost-11.png";
@@ -123,6 +124,12 @@ export default function OsteopathieCase() {
 
   return (
     <>
+      <Seo
+        title="Osteopathie Wien – Webdesign & WordPress (ACF) | Referenzen"
+        description="Case Study: Osteopathie Wien – ruhiges, vertrauensbildendes Webdesign mit klarer Terminführung, WordPress (ACF) und suchmaschinenfreundlicher Struktur."
+        canonical="https://www.web-austria.at/referenzen/osteopathie/"
+        ogImage="https://www.web-austria.at/assets/images/osteopathie-home.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Osteopathie Wien – Webdesign & WordPress (ACF) | Referenzen</title>
@@ -518,4 +525,3 @@ export default function OsteopathieCase() {
     </>
   );
 }
-

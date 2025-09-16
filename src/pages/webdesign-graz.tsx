@@ -32,6 +32,8 @@ import webImage from "../../public/assets/images/service2.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "../components/CalendlyPopup";
 import click from "../../public/assets/images/check-circle.png";
@@ -332,18 +334,13 @@ const WebdesignGraz = ({ latestPosts }: { latestPosts: any[] }) => {
 
   return (
     <>
+      <Seo
+        title="Webdesign Graz | Professionelle Websites von Web Austria"
+        description="Ihr Partner für Webdesign in Graz: Kreative Websites, SEO und responsive Designs, perfekt abgestimmt auf Ihre Unternehmensziele. Jetzt starten!"
+        canonical="https://www.web-austria.at/webdesign-graz/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <title>Webdesign Graz | Professionelle Websites von Web Austria</title>
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/webdesign-graz/"
-        />
-        <meta
-          name="description"
-          content="Ihr Partner für Webdesign in Graz: Kreative Websites, SEO und responsive Designs, perfekt abgestimmt auf Ihre Unternehmensziele. Jetzt starten!"
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -378,39 +375,6 @@ const WebdesignGraz = ({ latestPosts }: { latestPosts: any[] }) => {
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/website-erstellen-lassen-wien/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
@@ -1638,6 +1602,7 @@ const WebdesignGraz = ({ latestPosts }: { latestPosts: any[] }) => {
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

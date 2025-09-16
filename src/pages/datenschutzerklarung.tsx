@@ -1,21 +1,17 @@
 import { NextPage } from "next";
 import Head from "next/head";
+import Seo from "../components/Seo";
 
 const Datenschutzerklarung: NextPage = () => {
   return (
     <>
+      <Seo
+        title="Datenschutzerklärung | Web Austria"
+        description="Erfahren Sie alles über die Datenschutzrichtlinien von Web Austria. Wir legen großen Wert auf den Schutz Ihrer persönlichen Daten."
+        canonical="https://www.web-austria.at/datenschutzerklarung/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/datenschutzerklarung/"
-        />
-        <title>Datenschutzerklärung | Web Austria</title>
-        <meta
-          name="description"
-          content="Erfahren Sie alles über die Datenschutzrichtlinien von Web Austria. Wir legen großen Wert auf den Schutz Ihrer persönlichen Daten."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -50,336 +46,197 @@ const Datenschutzerklarung: NextPage = () => {
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/datenschutzerklarung/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
-      <div className="p-6 text-gray-800 w-full max-w-7xl mx-auto  py-10 px-8 ">
-        <h1 className=" text-2xl font-bold mb-6">
-          Datenschutzerklärung der Web Austria GmbH
-        </h1>
-
-        <section className="mb-6">
-          <p className=" font-medium pb-4">
-            Angaben gemäß Informationspﬂicht laut §5 E-Commerce Gesetz, §14
-            Unternehmensgesetzbuch, §63 Gewerbeordnung und<br></br>{" "}
-            Offenlegungspﬂicht laut §25 Mediengesetz.
-          </p>
-          <p className="underline text-lg pb-4">
-            Verantwortlicher für die Datenerfassung auf dieser Webseite ist:
-          </p>
-          <p>
-            Unternehmen: Zimmermanngasse 8, 1090 Wien <br />
-            Telefon: +43 676 6559798 <br />
-            E-Mail:
-            <span className="text-blue-500 underline">
-              ms@mesh-web.com
-            </span>{" "}
-            <br />
-            UID: ATU77147856 <br />
-            FN: 555871h
-          </p>
-        </section>
-
-        <section className="mb-6">
-          <p className="pb-4">
-            Unser Datenschutzbeauftragter ist erreichbar unter:
-          </p>
-          <p className="text-lg">Datenschutzbeauftragter:</p>
-          <p className="pb-4">
-            Meriton Shurdhani <br />
-            Zimmermanngasse 8, 1090 Wien <br />
-            +43 676 655 9798
-          </p>
-          <p className="">
-            Um den Rahmen unserer Datenerfassung transparent zu machen, erklären
-            wir hiermit, dass beim Zugriff auf unsere Webseite bestimmte
-            Nutzerinformationen automatisch erfasst werden. Diese Erfassung
-            dient dem Zweck, Ihnen die Nutzung unserer Webseite zu ermöglichen
-            und um eine durchgängige Sicherheit und Performance der Seite zu
-            gewährleisten. Gemäß Art. 6 Abs. 1 f) DSGVO ist diese Verarbeitung
-            von personenbezogenen Daten legitimiert. Im Rahmen Ihres Besuchs
-            werden speziﬁsche Daten erhoben, wie:
-          </p>
-        </section>
-
-        <section>
-          <ul className="list-disc ml-10 mb-4 space-y-2">
-            <li>Die IP-Adresse des Nutzers</li>
-            <li>Art, Version und Spracheinstellungen des Browsers</li>
-            <li>Das verwendete Betriebssystem und seine Oberﬂäche</li>
-            <li>Der Zugriffsstatus, dargestellt durch den HTTP-Statuscode</li>
-            <li>Datum, Uhrzeit der Anfrage und die dazugehörige Zeitzone</li>
-            <li>
-              Der Inhalt der Anforderung sowie die Ursprungsseite dieser
-              Anforderung
-            </li>
-            <li>Das Datenvolumen, das übertragen wurde</li>
-          </ul>
-          <p>
-            Diese Informationen werden nur solange vorgehalten, wie sie zur
-            Erfüllung der<br></br> genannten Zwecke notwendig sind. Zusätzlich
-            möchten wir Sie informieren, dass Sie das Recht haben, bei einer
-            Datenschutzbehörde Beschwerde einzulegen, sollten Sie Bedenken
-            hinsichtlich der Verarbeitung Ihrer Daten haben. Für weitere
-            Informationen zu den Datenschutzbeauftragten und deren
-            Kontaktaufnahme besuchen Sie bitte den folgenden Link: [Link zur
-            Datenschutzbehörde].
-          </p>
-        </section>
-
-        <section className="mb-6">
-          <h2 className="text-2xl font-medium mt-4">
-            Ihre Rechte als Betroffener
-          </h2>
-          <p className="mb-4 mt-4">Sie haben das Recht auf:</p>
-          <ul className="list-disc ml-10 space-y-2">
-            <li>Berichtigung und Löschung Ihrer Daten</li>
-            <li>Datenübertragbarkeit</li>
-            <li>Einschränkung der Verarbeitung</li>
-            <li>Auskunft über Ihre personenbezogenen Daten</li>
-            <li>Widerspruch gegen die Verarbeitung Ihrer Daten</li>
-          </ul>
-          <p className="pt-4">
-            Die genauen Bedingungen für die Ausübung dieser Rechte ﬁnden sich in
-            der DSGVO und im BDSG-neu.
-          </p>
-        </section>
-
-        <section className="mb-6">
-          <h3 className="text-2xl font-medium pb-4">
-            Kontaktformular und E-Mail-Kontakt
-          </h3>
-          <p className="pb-3">
-            Wenn Sie uns über das Kontaktformular auf unserer Webseite Anfragen
-            zukommen lassen, werden die von Ihnen mitgeteilten Daten
-            gespeichert, um Ihre Fragen zu beantworten. Die Daten aus dem
-            Kontaktformular werden verschlüsselt übermittelt.
-          </p>
-          <p>
-            Rechtsgrundlage für die Verarbeitung dieser Daten ist Art. 6 Abs. 1
-            b) oder f) DSGVO, je nach Inhalt Ihrer Anfrage.
-          </p>
-        </section>
-
-        <section className="mb-6">
-          <h2 className=" text-2xl font-medium pb-4">SSL-Verschlüsselung</h2>
-          <p>
-            Zum Schutz Ihrer Daten nutzen wir auf unserer Webseite eine
-            SSL-Verschlüsselung. Sie erkennen eine verschlüsselte Verbindung
-            daran, dass die Adresszeile des Browsers von „http://“ zu „https://“
-            wechselt.{" "}
-          </p>
-        </section>
-
-        <section className="mb-6">
-          <h2 className="text-2xl font-medium pb-4">
-            Widerspruch gegen Werbe-E-Mails
-          </h2>
-          <p>
-            Wir widersprechen der Nutzung von im Rahmen der Impressumspﬂicht
-            veröffentlichten Kontaktdaten zur Übersendung von nicht ausdrücklich
-            angeforderter Werbung und Informationsmaterialien.
-          </p>
-        </section>
-
-        <section className="mb-6">
-          <h2 className="text-2xl font-medium pb-4">
-            Übermittlung Ihrer Daten an Dritte
-          </h2>
-          <p className="mb-4">
-            Ihre personenbezogenen Daten werden nur unter bestimmten Umständen
-            und unter strikter Einhaltung aller Datenschutzbestimmungen an
-            Dritte weitergegeben. Im Einzelnen handelt es sich um folgende Fälle
-            und Empfänger:
-          </p>
-          <p className="mb-6">
-            Durch den Besuch unserer Website werden Daten an folgende Dienste
-            und Plattformen übermittelt:
-          </p>
-          <ul className="list-disc ml-10 space-y-6 mb-4">
-            <li>Google Analytics</li>
-            <li>Google Search Console</li>
-            <li>Google Ads</li>
-            <li>Facebook</li>
-            <li>Instagram</li>
-            <li>LinkedIn</li>
-            <li>Twitter</li>
-          </ul>
-
-          <p className="mt-6">
-            Bei der Zusendung Ihrer Daten, beispielsweise durch Ausfüllen eines
-            Kontaktformulars oder einer Anmeldung, erfolgt eine Weitergabe Ihrer
-            Informationen an folgende Dienste zur weiteren Verarbeitung und
-            Speicherung:
-          </p>
-          <ul className="list-disc ml-10 space-y-6 mt-4">
-            <li>Zoho CRM</li>
-            <li>Google Docs</li>
-            <li>Google Ads</li>
-            <li>Google Drive</li>
-            <li>Microsoft</li>
-            <li>Apple</li>
-          </ul>
-          <p className="mt-4">
-            Wir gewährleisten, dass diese Übermittlungen im Einklang mit den
-            geltenden <br></br> Datenschutzgesetzen erfolgen und setzen uns
-            dafür ein, die Sicherheit Ihrer Daten zu jeder Zeit zu schützen.
-          </p>
-        </section>
-        <section className="mb-6">
-          <h2 className="text-2xl font-medium pb-4">
-            Information von dritten Anbietern
-          </h2>
-          <p className="pb-4">Google Analytics</p>
-          <p className="pb-4">
-            Verarbeitete Daten: Besuchszeitpunkte, Seitenaufrufe, Verweildauer,
-            Absprungraten, die Quellen des Verkehrs und demograﬁsche Daten wie
-            Alter und Interessen der Nutzer.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Google hat eine umfassende
-            Datenschutzerklärung, die<br></br> beschreibt, wie Daten gesammelt
-            und verwendet werden. Suchen Sie nach “Google Datenschutzerklärung”
-            für die neuesten Informationen.
-          </p>
-          <p className="pb-4 pt-4">Google Search Console</p>
-          <p className="pb-4">
-            Verarbeitete Daten: Informationen über die Sichtbarkeit und
-            Performance der Website in der Google-Suche, einschließlich
-            Suchanfragen, die zu einer Website führten, und die
-            Click-Through-Rate (CTR) für bestimmte Keywords.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Da dies ein Google-Service ist, gilt auch hier
-            die allgemeine Google Datenschutzerklärung.
-          </p>
-          <p className="pb-4 pt-4">Google Ads </p>
-          <p className="pb-4">
-            Verarbeitete Daten: Daten über die Interaktionen der Nutzer mit
-            Werbeanzeigen, wie Klicks auf Anzeigen, Anzeigenleistung und
-            Informationen darüber, wie Nutzer auf die Website gekommen sind.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Google bietet detaillierte Informationen zur
-            Datennutzung in Verbindung mit Google Ads in seiner
+      {/* Hero */}
+      <section className="border-b bg-gradient-to-br from-blue-50 to-indigo-50/60">
+        <div className="max-w-7xl mx-auto px-6 py-14">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-blue-700">
             Datenschutzerklärung
+          </h1>
+          <p className="mt-3 text-gray-700 text-lg max-w-3xl">
+            Informationen zum Schutz Ihrer personenbezogenen Daten bei der Nutzung unserer Website.
           </p>
-          <p className="pb-4 pt-4">Facebook, Instagram, und LinkedIn</p>
-          <p className="pb-4">
-            Verarbeitete Daten: Informationen über Interaktionen mit
-            Werbeanzeigen oder Beiträgen, demograﬁsche Daten, Interessen und
-            Verhalten der Nutzer auf diesen Plattformen.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Alle diese Plattformen bieten ausführliche
-            <br></br>
-            Datenschutzerklärungen auf ihren Websites an, die erklären, wie sie
-            Daten sammeln
-          </p>
-          <p className="pb-4">
-            und verwenden (suchen Sie nach “Facebook Datenschutzerklärung”,
-            “Instagram Datenschutzerklärung”, “LinkedIn Datenschutzerklärung”).
-          </p>
-          <p className="pb-4 pt-4">Twitter</p>
-          <p className="pb-4">
-            Verarbeitete Daten: Interaktionen mit Tweets, Anzeigen, die
-            angezeigten Inhalte und möglicherweise Standortdaten, um die
-            Nutzungserfahrung zu personalisieren.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Twitter bietet eine Datenschutzerklärung, die
-            Einzelheiten darüber enthält, wie Nutzerdaten gesammelt, verwendet
-            und geteilt werden
-          </p>
-          <p className="pb-4 pt-4">Zoho CRM</p>
-          <p className="pb-4">
-            Verarbeitete Daten: Kundenmanagementdaten, einschließlich
-            Kontaktinformationen, Kommunikationshistorie, Kaufhistorie und
-            Interaktionen mit Marketingkampagnen.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Zoho hat eine Datenschutzerklärung, die
-            speziﬁsch für ihre Produkte gilt und die Verarbeitung
-            personenbezogener Daten beschreibt.
-          </p>
-          <p className="pb-4 pt-4">Google Docs & Google Drive </p>
-          <p className="pb-4">
-            Verarbeitete Daten: Dokumentinhalte, Bearbeitungshistorie,
-            Kommentare und Freigabeeinstellungen für Dokumente und Dateien, die
-            auf Google Drive gespeichert sind.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Die Google Datenschutzerklärung deckt auch
-            diese Dienste ab.
-          </p>
-          <p className="pb-4 pt-4">Microsoft</p>
-          <p className="pb-4">
-            Verarbeitete Daten: Je nach genutztem Service (z.B. Oﬃce 365) können
-            Daten wie Nutzeridentitäten, Dokumentinhalte, Nutzungsdaten und
-            Kommunikationsdaten verarbeitet werden.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Microsoft bietet detaillierte
-            Datenschutzrichtlinien für seine verschiedenen Dienste an.
-          </p>
-          <p className="pb-4 pt-4">Apple </p>
-          <p className="pb-4">
-            Verarbeitete Daten: Informationen zu Nutzeridentitäten,
-            Gerätekonﬁgurationen, sowie Nutzungsinformationen von Diensten wie
-            iCloud.
-          </p>
-          <p className="pb-4">
-            Datenschutzerklärung: Apple veröffentlicht Datenschutzrichtlinien,
-            die die Sammlung und Nutzung personenbezogener Daten durch ihre
-            Produkte und Dienstleistungen abdecken.
-          </p>
-          <h3 className="font-medium text-2xl mt-4 mb-4">Datensicherheit</h3>
-          <p>
-            Wir haben umfangreiche technische und organisatorische Maßnahmen
-            ergriffen, um Ihre Daten vor Verlust, Zerstörung, Manipulation und
-            unberechtigtem Zugriff zu schützen.
-          </p>
-          <h3 className="font-medium text-2xl mt-4 mb-4">
-            Änderungen unserer Datenschutzerklärung
-          </h3>
-          <p>
-            Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie
-            stets aktuellen rechtlichen Anforderungen anzupassen oder um
-            Änderungen unserer Dienste in der Datenschutzerklärung umzusetzen.
-          </p>
-        </section>
+        </div>
+      </section>
+
+      {/* Content */}
+      <div className="max-w-7xl mx-auto px-6 py-10 text-gray-800">
+        {/* Intro + Responsible */}
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="md:col-span-2 rounded-2xl border border-gray-200 bg-white shadow-sm p-6">
+            <p className="font-medium">
+              Angaben gemäß Informationspflicht laut §5 E-Commerce Gesetz, §14 Unternehmensgesetzbuch, §63 Gewerbeordnung und Offenlegungspflicht laut §25 Mediengesetz.
+            </p>
+            <h2 id="verantwortlicher" className="mt-4 text-base font-semibold text-gray-900">
+              Verantwortlicher für die Datenerfassung
+            </h2>
+            <div className="mt-2 text-gray-700 leading-relaxed">
+              <p>
+                Unternehmen: Zimmermanngasse 8, 1090 Wien
+                <br />Telefon: +43 676 6559798
+                <br />E-Mail: <span className="text-blue-700 underline">ms@mesh-web.com</span>
+                <br />UID: ATU77147856
+                <br />FN: 555871h
+              </p>
+            </div>
+          </div>
+          <aside className="rounded-2xl border border-gray-200 bg-white shadow-sm p-6">
+            <h3 className="text-sm font-semibold text-gray-900">Inhaltsverzeichnis</h3>
+            <nav className="mt-3 text-sm space-y-2">
+              <a className="block text-blue-700 hover:text-blue-900" href="#verantwortlicher">Verantwortlicher</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#dpo">Datenschutzbeauftragter</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#protokolle">Server- und Protokolldaten</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#rechte">Ihre Rechte</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#kontakt">Kontaktformular & E-Mail</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#ssl">SSL-Verschlüsselung</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#werbe-mails">Widerspruch Werbe-E-Mails</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#dritte">Übermittlung an Dritte</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#anbieter">Informationen zu Drittanbietern</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#sicherheit">Datensicherheit</a>
+              <a className="block text-blue-700 hover:text-blue-900" href="#aenderungen">Änderungen</a>
+            </nav>
+          </aside>
+        </div>
+
+        <div className="mt-8 rounded-2xl border border-gray-200 bg-white shadow-sm p-6 md:p-8">
+          <section className="mb-8" id="dpo">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Datenschutzbeauftragter</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Unser Datenschutzbeauftragter ist erreichbar unter:
+            </p>
+            <p className="text-gray-700 leading-relaxed mt-2">
+              Meriton Shurdhani
+              <br />Zimmermanngasse 8, 1090 Wien
+              <br />+43 676 655 9798
+            </p>
+            <p className="text-gray-700 leading-relaxed mt-4" id="protokolle">
+              Um den Rahmen unserer Datenerfassung transparent zu machen, erklären wir hiermit, dass beim Zugriff auf unsere Webseite bestimmte Nutzerinformationen automatisch erfasst werden (Art. 6 Abs. 1 f) DSGVO). Dazu zählen u. a.:
+            </p>
+            <ul className="list-disc ml-6 mt-2 space-y-1 text-gray-700">
+              <li>IP-Adresse des Nutzers</li>
+              <li>Art, Version und Spracheinstellungen des Browsers</li>
+              <li>Verwendetes Betriebssystem</li>
+              <li>Zugriffsstatus (HTTP-Statuscode)</li>
+              <li>Datum, Uhrzeit der Anfrage inkl. Zeitzone</li>
+              <li>Inhalt der Anforderung und Referer-URL</li>
+              <li>Übertragenes Datenvolumen</li>
+            </ul>
+            <p className="text-gray-700 leading-relaxed mt-3">
+              Diese Informationen werden nur solange gespeichert, wie es zur Erfüllung der genannten Zwecke erforderlich ist. Sie haben das Recht, bei einer Datenschutzbehörde Beschwerde einzulegen. Weitere Informationen finden Sie auf der Website der zuständigen Datenschutzbehörde.
+            </p>
+          </section>
+
+          <section className="mb-8" id="rechte">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Ihre Rechte als Betroffener</h2>
+            <p className="text-gray-700">Sie haben das Recht auf:</p>
+            <ul className="list-disc ml-6 mt-2 space-y-1 text-gray-700">
+              <li>Berichtigung und Löschung Ihrer Daten</li>
+              <li>Datenübertragbarkeit</li>
+              <li>Einschränkung der Verarbeitung</li>
+              <li>Auskunft über Ihre personenbezogenen Daten</li>
+              <li>Widerspruch gegen die Verarbeitung Ihrer Daten</li>
+            </ul>
+            <p className="text-gray-700 leading-relaxed mt-3">
+              Die genauen Bedingungen für die Ausübung dieser Rechte ﬁnden sich in der DSGVO und im BDSG-neu.
+            </p>
+          </section>
+
+          <section className="mb-8" id="kontakt">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Kontaktformular und E-Mail-Kontakt</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Wenn Sie uns über das Kontaktformular Anfragen zukommen lassen, werden die von Ihnen mitgeteilten Daten gespeichert, um Ihre Fragen zu beantworten. Die Daten aus dem Kontaktformular werden verschlüsselt übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 b) oder f) DSGVO, je nach Inhalt Ihrer Anfrage.
+            </p>
+          </section>
+
+          <section className="mb-8" id="ssl">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">SSL-Verschlüsselung</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Zum Schutz Ihrer Daten nutzen wir eine SSL-Verschlüsselung. Sie erkennen eine verschlüsselte Verbindung daran, dass die Adresszeile des Browsers von „http://“ zu „https://“ wechselt.
+            </p>
+          </section>
+
+          <section className="mb-8" id="werbe-mails">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Widerspruch gegen Werbe-E-Mails</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Wir widersprechen der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien.
+            </p>
+          </section>
+
+          <section className="mb-8" id="dritte">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Übermittlung Ihrer Daten an Dritte</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Ihre personenbezogenen Daten werden nur unter bestimmten Umständen und unter strikter Einhaltung aller Datenschutzbestimmungen an Dritte weitergegeben. Durch den Besuch unserer Website werden Daten an folgende Dienste und Plattformen übermittelt:
+            </p>
+            <ul className="list-disc ml-6 mt-2 space-y-1 text-gray-700">
+              <li>Google Analytics</li>
+              <li>Google Search Console</li>
+              <li>Google Ads</li>
+              <li>Facebook</li>
+              <li>Instagram</li>
+              <li>LinkedIn</li>
+              <li>Twitter</li>
+            </ul>
+            <p className="text-gray-700 leading-relaxed mt-4">
+              Bei der aktiven Übermittlung Ihrer Daten (z. B. über Formulare) kann zudem eine Weitergabe an folgende Dienste erfolgen: Zoho CRM, Google Docs, Google Drive, Microsoft, Apple.
+            </p>
+          </section>
+
+          <section className="mb-8" id="anbieter">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Informationen von Drittanbietern</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed">
+              <p className="font-medium">Google Analytics</p>
+              <p>Verarbeitete Daten: Besuchszeitpunkte, Seitenaufrufe, Verweildauer, Absprungraten, Quellen des Verkehrs, demografische Daten (Alter, Interessen).</p>
+              <p>Datenschutzerklärung: Informationen finden Sie in der Google Datenschutzerklärung.</p>
+
+              <p className="font-medium pt-2">Google Search Console</p>
+              <p>Verarbeitete Daten: Sichtbarkeit/Performance in der Google-Suche, Suchanfragen, CTR.</p>
+              <p>Datenschutzerklärung: Es gilt die allgemeine Google Datenschutzerklärung.</p>
+
+              <p className="font-medium pt-2">Google Ads</p>
+              <p>Verarbeitete Daten: Interaktion mit Anzeigen (Klicks, Anzeigenleistung, Zugriffsquellen).</p>
+              <p>Datenschutzerklärung: Details in der Google Datenschutzerklärung.</p>
+
+              <p className="font-medium pt-2">Facebook, Instagram, LinkedIn</p>
+              <p>Verarbeitete Daten: Interaktionen, demografische Daten, Interessen und Verhalten.</p>
+              <p>Datenschutzerklärungen auf den jeweiligen Websites der Anbieter.</p>
+
+              <p className="font-medium pt-2">Twitter</p>
+              <p>Verarbeitete Daten: Interaktionen, angezeigte Inhalte, ggf. Standortdaten.</p>
+              <p>Datenschutzerklärung: Siehe Twitter Datenschutzerklärung.</p>
+
+              <p className="font-medium pt-2">Zoho CRM</p>
+              <p>Verarbeitete Daten: Kontaktinformationen, Historien, Kampagneninteraktionen.</p>
+              <p>Datenschutzerklärung: Siehe Zoho.</p>
+
+              <p className="font-medium pt-2">Google Docs & Google Drive</p>
+              <p>Verarbeitete Daten: Dokumentinhalte, Bearbeitungshistorie, Kommentare, Freigaben.</p>
+              <p>Datenschutzerklärung: Abgedeckt durch Google.</p>
+
+              <p className="font-medium pt-2">Microsoft</p>
+              <p>Verarbeitete Daten: Nutzeridentitäten, Dokumente, Nutzungs- und Kommunikationsdaten.</p>
+              <p>Datenschutzerklärung: Siehe Microsoft.</p>
+
+              <p className="font-medium pt-2">Apple</p>
+              <p>Verarbeitete Daten: Nutzeridentitäten, Gerätekonfigurationen, Nutzungsdaten (z. B. iCloud).</p>
+              <p>Datenschutzerklärung: Siehe Apple.</p>
+            </div>
+          </section>
+
+          <section className="mb-8" id="sicherheit">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Datensicherheit</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Wir haben umfangreiche technische und organisatorische Maßnahmen ergriffen, um Ihre Daten vor Verlust, Zerstörung, Manipulation und unberechtigtem Zugriff zu schützen.
+            </p>
+          </section>
+
+          <section id="aenderungen">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">Änderungen unserer Datenschutzerklärung</h2>
+            <p className="text-gray-700 leading-relaxed">
+              Wir behalten uns vor, diese Datenschutzerklärung anzupassen, um sie stets aktuellen rechtlichen Anforderungen anzupassen oder um Änderungen unserer Dienste umzusetzen.
+            </p>
+          </section>
+        </div>
       </div>
     </>
   );

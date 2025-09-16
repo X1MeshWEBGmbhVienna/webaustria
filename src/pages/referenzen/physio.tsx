@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 import HeroImg from "../../../public/assets/images/p-ger11.png";
 import Section1Img from "../../../public/assets/images/p-ger1.png";
@@ -95,6 +96,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Physio in Motion | Referenzen"
+        description="Case Study: Physio in Motion – UI/UX, WordPress (ACF), SEO und performante Umsetzung mit Fokus auf Terminflow."
+        canonical="https://www.web-austria.at/referenzen/physio/"
+        ogImage="https://www.web-austria.at/assets/images/physio-home1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Physio in Motion | Referenzen</title>

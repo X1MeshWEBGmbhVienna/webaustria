@@ -33,6 +33,8 @@ import webImage2 from "../../public/assets/images/sheribane-besar.webp";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "@/components/CalendlyPopup";
 import { useRouter } from "next/router";
@@ -263,15 +265,14 @@ Unsere Ergebnisse sprechen für sich. Schau dir an, wie wir geholfen haben. Wir 
 
   return (
     <>
+      <Seo
+        title="SEO-Agentur Wien | Web Austria"
+        description="Steigere die Sichtbarkeit deiner Marke mit unserer SEO-Agentur in Wien. Individuelle Lösungen für mehr Leads."
+        canonical="https://www.web-austria.at/seo-wien/"
+        ogImage="https://www.web-austria.at/assets/images/besar-seo.webp"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link rel="canonical" href="https://www.web-austria.at/seo-wien/" />
-        <title>SEO-Agentur Wien | Web Austria</title>
-        <meta
-          name="description"
-          content="Steigere die Sichtbarkeit deiner Marke mit unserer SEO-Agentur in Wien. Individuelle Lösungen für mehr Leads."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -306,39 +307,6 @@ Unsere Ergebnisse sprechen für sich. Schau dir an, wie wir geholfen haben. Wir 
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/seo-wien/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
       <div>
@@ -1560,6 +1528,7 @@ Unsere Ergebnisse sprechen für sich. Schau dir an, wie wir geholfen haben. Wir 
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

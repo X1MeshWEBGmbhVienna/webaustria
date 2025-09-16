@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 import { Instagram, Twitter as XIcon, Youtube, List, Tag as TagIcon, Mail, Share2, Clock } from "lucide-react";
 import Section from "../../components/Section";
@@ -101,26 +102,13 @@ export default function BlogDetail({ blog }) {
 
   return (
     <>
-      <Head>
-        <title>{blog.title} | Web Austria</title>
-        <meta name="description" content={metaDescription} />
-        <link
-          rel="canonical"
-          href={`https://www.web-austria.at/blog/${blog.slug}/`}
-        />
-        <meta property="og:title" content={blog.title} />
-        <meta property="og:description" content={metaDescription} />
-        <meta
-          property="og:image"
-          content={
-            blog.images?.[0]
-              ? `${BASE_URL}${blog.images[0]}`
-              : "https://yourwebsite.com/assets/images/og-image.jpg"
-          }
-        />
-        <meta property="og:type" content="article" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      </Head>
+      <Seo
+        title={`${blog.title} | Web Austria`}
+        description={metaDescription}
+        canonical={`https://www.web-austria.at/blog/${blog.slug}/`}
+        ogImage={blog.images?.[0] ? `${BASE_URL}${blog.images[0]}` : "https://www.web-austria.at/assets/images/Home-image.png"}
+        type="article"
+      />
 
       {/* Hero im Referenz‑Stil */}
       <Section id="blog-hero" bg="bg-white" padding="py-8 md:py-10" innerClassName="">

@@ -1,8 +1,10 @@
 import Head from "next/head";
+import Seo from "../components/Seo";
 import Link from "next/link";
 import Image from "next/image";
 import Section from "../components/Section";
 import CalendlyBooking2 from "../components/CalendlyBooking2";
+import StickyBottomCTA from "../components/StickyBottomCTA";
 
 // Assets (Referenzen / Testimonials)
 import Mark from "../../public/assets/images/marku1.png";
@@ -16,21 +18,21 @@ import Project10 from "../../public/assets/images/ventum-home.png";
 
 const WebdesignUndEntwicklungsdienste = () => {
   const projects = [
-    { id: 1, image: Project1, category: "UI/UX Design, Webentwicklung, Branding", title: "MARKU Steuerberatung", url: "/projects/marku" },
-    { id: 2, image: Project10, category: "UI/UX Design, Webentwicklung", title: "Ventum Consulting", url: "/projects/ventum" },
-    { id: 3, image: Project2, category: "UI/UX Design", title: "Osteopathie Wien", url: "/projects/osteopathie" },
-    { id: 4, image: Project3, category: "UI/UX Design", title: "Physio in Motion", url: "/projects/physio" },
-    { id: 5, image: Project4, category: "UI/UX Design, Webentwicklung", title: "Alushaj Sanierungen & Installationen", url: "/projects/alushaj" },
-    { id: 6, image: Project5, category: "UI/UX Design", title: "Notruf Niederösterreich", url: "/projects/notrufe" },
+    { id: 1, image: Project1, category: "UI/UX Design, Webentwicklung, Branding", title: "MARKU Steuerberatung", url: "/referenzen/marku/" },
+    { id: 2, image: Project10, category: "UI/UX Design, Webentwicklung", title: "Ventum Consulting", url: "/referenzen/ventum/" },
+    { id: 3, image: Project2, category: "UI/UX Design", title: "Osteopathie Wien", url: "/referenzen/osteopathie/" },
+    { id: 4, image: Project3, category: "UI/UX Design", title: "Physio in Motion", url: "/referenzen/physio/" },
+    { id: 5, image: Project4, category: "UI/UX Design, Webentwicklung", title: "Alushaj Sanierungen & Installationen", url: "/referenzen/alushaj/" },
+    { id: 6, image: Project5, category: "UI/UX Design", title: "Notruf Niederösterreich", url: "/referenzen/notrufe/" },
   ];
 
   return (
     <>
-      <Head>
-        <title>Webdesign & Entwicklungsdienste – Web Austria</title>
-        <meta name="description" content="Webdesign, Webentwicklung, E‑Commerce, Branding, SEO und Marketing – Full‑Service aus Wien. Jetzt kostenlos beraten lassen." />
-        <link rel="canonical" href="https://www.web-austria.at/webdesign-und-entwicklungsdienste/" />
-      </Head>
+      <Seo
+        title="Webdesign & Entwicklungsdienste – Web Austria"
+        description="Webdesign, Webentwicklung, E‑Commerce, Branding, SEO und Marketing – Full‑Service aus Wien. Jetzt kostenlos beraten lassen."
+        canonical="https://www.web-austria.at/webdesign-und-entwicklungsdienste/"
+      />
 
       {/* Hero – Sandbox‑Style */}
       <Section id="hero" bg="bg-gradient-to-b from-white to-blue-50" padding="py-10 md:py-16" innerClassName="relative z-10">
@@ -207,7 +209,12 @@ const WebdesignUndEntwicklungsdienste = () => {
           {projects.map((project) => (
             <Link href={project.url} key={project.id} className="group">
               <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm transition-transform group-hover:translate-y-[-2px]">
-                <Image src={project.image} alt={project.title} className="w-full h-80 object-cover" />
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-80 object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
                 <div className="p-5">
                   <p className="text-sm text-gray-600 mb-1">{project.category}</p>
                   <h3 className="text-xl font-semibold">{project.title}</h3>
@@ -247,10 +254,10 @@ const WebdesignUndEntwicklungsdienste = () => {
       </Section>
 
       {/* Calendly Booking – Sandbox Widget */}
-      <CalendlyBooking2 id="calendly" />
+  <CalendlyBooking2 id="calendly" />
 
       {/* Abschluss‑CTA */}
-      <Section id="cta" bg="bg-white" padding="py-16">
+  <Section id="cta" bg="bg-white" padding="py-16">
         <div className="rounded-2xl bg-gray-50 border border-gray-200 p-6 md:p-8">
           <div className="md:flex items-center justify-between gap-6">
             <p className="text-lg md:text-2xl text-gray-900">Bereit, gemeinsam zu wachsen? Sichern Sie sich Ihr unverbindliches Erstgespräch.</p>
@@ -260,7 +267,10 @@ const WebdesignUndEntwicklungsdienste = () => {
             </div>
           </div>
         </div>
-      </Section>
+  </Section>
+
+      {/* Sticky CTA (mobile) */}
+      <StickyBottomCTA href="#calendly" label="Kostenloses Erstgespräch" />
     </>
   );
 };

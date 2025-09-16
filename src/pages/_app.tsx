@@ -13,7 +13,7 @@ const Footer = dynamic(() => import("./footer"), { ssr: true });
 const CookieBanner = dynamic(() => import("./CokieBanner"), { ssr: false });
 
 // Optimized font import
-const poppins = Poppins({ subsets: ["latin"], weight: "400" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 function MyApp({ Component, pageProps }: AppProps) {
   const [showCookieBanner, setShowCookieBanner] = useState(false);
@@ -49,40 +49,31 @@ function MyApp({ Component, pageProps }: AppProps) {
   }) => {
     localStorage.setItem("cookieConsent", JSON.stringify(consent));
 
-    if (consent.preferences) {
-      loadPreferences();
-    }
     if (consent.statistics) {
       loadHotjar();
-    }
-    if (consent.marketing) {
-      loadFacebookPixel();
+      loadGtm();
     }
 
     setShowCookieBanner(false);
   };
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const script = document.createElement("script");
-      script.innerHTML = `
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-5MDD6ZWC');
-      `;
-      document.head.appendChild(script);
-    }
-  }, []);
-
-  const loadPreferences = () => {
-    const fontLink = document.createElement("link");
-    fontLink.rel = "stylesheet";
-    fontLink.href =
-      "https://fonts.googleapis.com/css2?family=Poppins&display=swap";
-    document.head.appendChild(fontLink);
+  const loadGtm = () => {
+    if (typeof window === "undefined") return;
+    if ((window as any).gtmLoaded) return;
+    const script = document.createElement("script");
+    script.innerHTML = `
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-5MDD6ZWC');
+    `;
+    document.head.appendChild(script);
+    (window as any).gtmLoaded = true;
   };
+
+  // preferences placeholder (e.g., theme, UI choices) – no network by default
+  const loadPreferences = () => {};
 
   const loadHotjar = () => {
     if (!hotjarLoaded) {
@@ -95,34 +86,11 @@ function MyApp({ Component, pageProps }: AppProps) {
     }
   };
 
-  const loadFacebookPixel = () => {
-    const fbPixelScript = document.createElement("script");
-    fbPixelScript.src = "https://connect.facebook.net/en_US/fbevents.js";
-    fbPixelScript.async = true;
-    document.head.appendChild(fbPixelScript);
-  };
+  // GA & FB Pixel are deployed via GTM after consent
 
   return (
     <div className={poppins.className}>
-      {/* Google Analytics */}
-      <Script
-        src="https://www.google-analytics.com/analytics.js"
-        strategy="lazyOnload"
-      />
-
-      {/* Hotjar */}
-      <Script id="hotjar-init" strategy="lazyOnload">
-        {`
-          (function(h,o,t,j,a,r){
-              h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-              h._hjSettings={hjid:5086772,hjsv:6}; 
-              a=o.getElementsByTagName('head')[0];
-              r=o.createElement('script');r.async=1;
-              r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-              a.appendChild(r);
-          })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-        `}
-      </Script>
+      {/* Tracking-Skripte werden über Consent nachgeladen */}
       {/* <script
         type="text/javascript"
         dangerouslySetInnerHTML={{
@@ -135,21 +103,7 @@ function MyApp({ Component, pageProps }: AppProps) {
             `,
         }}
       /> */}
-      {/* Facebook Pixel */}
-      <Script id="facebook-pixel" strategy="lazyOnload">
-        {`
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'YOUR_PIXEL_ID'); // Replace YOUR_PIXEL_ID with your actual Pixel ID
-    fbq('track', 'PageView');
-  `}
-      </Script>
+      {/* Tracking managed via GTM after consent */}
 
       <Header />
       <BlogProvider>

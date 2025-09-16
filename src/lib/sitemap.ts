@@ -61,31 +61,28 @@ const getRemoteBlogRoutes = async (): Promise<string[]> => {
 // Pages: core marketing pages and projects
 export const generatePagesSitemap = async () => {
   const sitemapStream = new SitemapStream({ hostname: baseUrl });
+  const now = new Date().toISOString();
 
   const corePages = [
-    { url: "/", changefreq: "daily", priority: 1.0 },
-    { url: "/uber-uns/", changefreq: "yearly", priority: 0.6 },
-    {
-      url: "/webdesign-und-entwicklungsdienste/",
-      changefreq: "monthly",
-      priority: 0.8,
-    },
-    { url: "/kontakt/", changefreq: "yearly", priority: 0.6 },
+    { url: "/", changefreq: "daily", priority: 1.0, lastmod: now },
+    { url: "/uber-uns/", changefreq: "yearly", priority: 0.6, lastmod: now },
+    { url: "/webdesign-und-entwicklungsdienste/", changefreq: "monthly", priority: 0.8, lastmod: now },
+    { url: "/kontakt/", changefreq: "yearly", priority: 0.6, lastmod: now },
   ];
 
   const servicePages = [
-    { url: "/website-kosten/", changefreq: "monthly", priority: 0.9 },
-    { url: "/webdesign-oesterreich/", changefreq: "monthly", priority: 0.9 },
-    { url: "/website-erstellen-lassen-wien/", changefreq: "monthly", priority: 0.9 },
-    { url: "/app-entwicklung-wien/", changefreq: "monthly", priority: 0.9 },
-    { url: "/onlineshop-agentur-in-wien/", changefreq: "monthly", priority: 0.9 },
-    { url: "/homepage-erstellen-lassen/", changefreq: "monthly", priority: 0.9 },
-    { url: "/webdesign-graz/", changefreq: "monthly", priority: 0.9 },
-    { url: "/grafik-design/", changefreq: "monthly", priority: 0.8 },
-    { url: "/ux-agentur-wien/", changefreq: "monthly", priority: 0.8 },
-    { url: "/social-media-agentur-wien/", changefreq: "monthly", priority: 0.7 },
-    { url: "/seo-wien/", changefreq: "monthly", priority: 0.9 },
-    { url: "/wordpress-agentur-wien/", changefreq: "monthly", priority: 0.8 },
+    { url: "/website-kosten/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/webdesign-oesterreich/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/website-erstellen-lassen-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/app-entwicklung-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/onlineshop-agentur-in-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/homepage-erstellen-lassen/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/webdesign-graz/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/grafik-design/", changefreq: "monthly", priority: 0.8, lastmod: now },
+    { url: "/ux-agentur-wien/", changefreq: "monthly", priority: 0.8, lastmod: now },
+    { url: "/social-media-agentur-wien/", changefreq: "monthly", priority: 0.7, lastmod: now },
+    { url: "/seo-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/wordpress-agentur-wien/", changefreq: "monthly", priority: 0.8, lastmod: now },
   ];
 
   [...corePages, ...servicePages].forEach((entry) =>
@@ -100,14 +97,15 @@ export const generatePagesSitemap = async () => {
 // Referenzen: Listing + alle Projektseiten
 export const generateReferenzenSitemap = async () => {
   const sitemapStream = new SitemapStream({ hostname: baseUrl });
+  const now = new Date().toISOString();
 
   // Listing-Seite der Referenzen
-  sitemapStream.write({ url: "/referenzen/", changefreq: "monthly", priority: 0.7 });
+  sitemapStream.write({ url: "/referenzen/", changefreq: "monthly", priority: 0.7, lastmod: now });
 
   // Detailseiten aus dem Dateisystem
   const projectRoutes = getProjectRoutes();
   projectRoutes.forEach((url) =>
-    sitemapStream.write({ url, changefreq: "yearly", priority: 0.5 })
+    sitemapStream.write({ url, changefreq: "yearly", priority: 0.5, lastmod: now })
   );
 
   sitemapStream.end();
@@ -118,14 +116,15 @@ export const generateReferenzenSitemap = async () => {
 // Blog: listing page and all posts (static + backend)
 export const generateBlogSitemap = async () => {
   const sitemapStream = new SitemapStream({ hostname: baseUrl });
+  const now = new Date().toISOString();
 
-  sitemapStream.write({ url: "/blog/", changefreq: "daily", priority: 0.9 });
+  sitemapStream.write({ url: "/blog/", changefreq: "daily", priority: 0.9, lastmod: now });
 
   const staticPosts = getStaticBlogRoutes();
   const remotePosts = await getRemoteBlogRoutes();
 
   Array.from(new Set<string>([...staticPosts, ...remotePosts])).forEach((url) =>
-    sitemapStream.write({ url, changefreq: "monthly", priority: 0.7 })
+    sitemapStream.write({ url, changefreq: "monthly", priority: 0.7, lastmod: now })
   );
 
   sitemapStream.end();
@@ -136,10 +135,11 @@ export const generateBlogSitemap = async () => {
 // Legal: imprint and privacy
 export const generateLegalSitemap = async () => {
   const sitemapStream = new SitemapStream({ hostname: baseUrl });
+  const now = new Date().toISOString();
 
   const legalPages = [
-    { url: "/impressum/", changefreq: "yearly", priority: 0.5 },
-    { url: "/datenschutzerklarung/", changefreq: "yearly", priority: 0.5 },
+    { url: "/impressum/", changefreq: "yearly", priority: 0.5, lastmod: now },
+    { url: "/datenschutzerklarung/", changefreq: "yearly", priority: 0.5, lastmod: now },
   ];
 
   legalPages.forEach((e) => sitemapStream.write(e));

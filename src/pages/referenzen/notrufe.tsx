@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 // Images
@@ -113,6 +114,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Notruf Niederösterreich – UI/UX, WordPress (Divi) & SEO | Referenzen"
+        description="Case Study: Notruf Niederösterreich – UI/UX‑Konzept, WordPress‑Entwicklung mit Divi und SEO‑Grundlagen für einen einsatzkritischen, barrierearmen Webauftritt."
+        canonical="https://www.web-austria.at/referenzen/notrufe/"
+        ogImage="https://www.web-austria.at/assets/images/no-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Notruf Niederösterreich – UI/UX, WordPress (Divi) & SEO | Referenzen</title>

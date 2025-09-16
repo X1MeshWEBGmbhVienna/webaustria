@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -137,13 +138,12 @@ export default function ReferenzenPage() {
 
   return (
     <>
-      <Head>
-        <title>Referenzen | Web Austria</title>
-        <meta
-          name="description"
-          content="Entdecken Sie unsere Referenzen: Ausgewählte Webdesign- und Entwicklungsprojekte aus unterschiedlichen Branchen."
-        />
-      </Head>
+      <Seo
+        title="Referenzen | Web Austria"
+        description="Entdecken Sie unsere Referenzen: Ausgewählte Webdesign- und Entwicklungsprojekte aus unterschiedlichen Branchen."
+        canonical="https://www.web-austria.at/referenzen/"
+        type="website"
+      />
 
       <main className="bg-[#F6F7FB]">
         {/* Intro */}

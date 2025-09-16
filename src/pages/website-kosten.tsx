@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Seo from "../components/Seo";
 import Link from "next/link";
 import { useState } from "react";
 import CostCalculator from "../components/CostCalculator";
@@ -71,13 +72,12 @@ const WebsiteKostenPage = () => {
 
   return (
     <>
+      <Seo
+        title="Website Kosten 2025: Preise & Rechner – Web Austria"
+        description="Was kostet eine Website? Kostenrechner, Preisbeispiele, Freelancer vs. Agentur und FAQs. Jetzt Website-Kosten berechnen."
+        canonical="https://www.web-austria.at/website-kosten/"
+      />
       <Head>
-        <title>Website Kosten 2025: Preise & Rechner – Web Austria</title>
-        <meta
-          name="description"
-          content="Was kostet eine Website? Kostenrechner, Preisbeispiele, Freelancer vs. Agentur und FAQs. Jetzt Website-Kosten berechnen."
-        />
-        <link rel="canonical" href="https://www.web-austria.at/website-kosten" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -324,4 +324,3 @@ const WebsiteKostenPage = () => {
 };
 
 export default WebsiteKostenPage;
-

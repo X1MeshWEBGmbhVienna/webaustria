@@ -28,6 +28,8 @@ import webImage from "../../public/assets/images/home13.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import Ekena from "../../public/assets/images/ekena-fis.jpg";
 import Ekena1 from "../../public/assets/images/Ekena-Logo.png";
 import { GetServerSideProps } from "next";
@@ -236,18 +238,13 @@ Wir nutzen die neuesten Technologien und Tools, um innovative und robuste UI/UX-
 
   return (
     <>
+      <Seo
+        title="UX-Agentur Wien - User Experience Experten"
+        description="Entdecke professionelles UI/UX Design in Wien und verbessere die Benutzererfahrung deiner digitalen Produkte für mehr Kundenzufriedenheit und Erfolg."
+        canonical="https://www.web-austria.at/ux-agentur-wien/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/ux-agentur-wien/"
-        />
-        <title>UX-Agentur Wien - User Experience Experten</title>
-        <meta
-          name="description"
-          content="Entdecke professionelles UI/UX Design in Wien und verbessere die Benutzererfahrung deiner digitalen Produkte für mehr Kundenzufriedenheit und Erfolg."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -282,39 +279,6 @@ Wir nutzen die neuesten Technologien und Tools, um innovative und robuste UI/UX-
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/ux-agentur-wien/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
       <div>
@@ -1496,6 +1460,7 @@ Wir nutzen die neuesten Technologien und Tools, um innovative und robuste UI/UX-
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Footer from "./footer";
 
 interface CookieBannerProps {
   onConsentChange: (consent: {
@@ -13,9 +12,14 @@ interface CookieBannerProps {
 type Section = "necessary" | "preferences" | "statistics" | "marketing";
 
 const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
-  const [consentGiven, setConsentGiven] = useState(false);
   const [expanded, setExpanded] = useState({
     necessary: false,
+    preferences: false,
+    statistics: false,
+    marketing: false,
+  });
+  const [choices, setChoices] = useState({
+    necessary: true,
     preferences: false,
     statistics: false,
     marketing: false,
@@ -33,7 +37,6 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
       marketing: true,
     };
     onConsentChange(consent);
-    setConsentGiven(true);
   };
 
   const handleRejectAll = () => {
@@ -44,7 +47,6 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
       marketing: false,
     };
     onConsentChange(consent);
-    setConsentGiven(true);
   };
 
   const handleNecessaryOnly = () => {
@@ -55,19 +57,16 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
       marketing: false,
     };
     onConsentChange(consent);
-    setConsentGiven(true);
   };
 
-  const reopenCookieBanner = () => {
-    setConsentGiven(false);
+  const saveIndividual = () => {
+    onConsentChange(choices);
   };
-
-  if (consentGiven) return <Footer reopenCookieBanner={reopenCookieBanner} />;
 
   return (
     <>
       <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-        <div className="bg-white shadow-lg p-6 rounded-md max-w-md w-full mx-4 text-center">
+        <div className="bg-white shadow-lg p-6 rounded-md max-w-md w-full mx-4 text-left">
           <div className="text-left">
             <h2 className="text-lg font-semibold flex items-center">
               <span className="mr-2">🍪</span> Wir respektieren Ihre
@@ -103,10 +102,19 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
                 <span>{expanded.preferences ? "▲" : "▼"}</span>
               </button>
               {expanded.preferences && (
-                <p className="text-sm text-gray-600 mb-2">
-                  Diese Cookies speichern Ihre bevorzugten Einstellungen auf der
-                  Website.
-                </p>
+                <div className="mb-2">
+                  <p className="text-sm text-gray-600">
+                    Diese Cookies speichern Ihre bevorzugten Einstellungen auf der Website.
+                  </p>
+                  <label className="mt-2 inline-flex items-center gap-2 text-sm text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={choices.preferences}
+                      onChange={(e) => setChoices((c) => ({ ...c, preferences: e.target.checked }))}
+                    />
+                    Aktivieren
+                  </label>
+                </div>
               )}
 
               <button
@@ -117,10 +125,19 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
                 <span>{expanded.statistics ? "▲" : "▼"}</span>
               </button>
               {expanded.statistics && (
-                <p className="text-sm text-gray-600 mb-2">
-                  Diese Cookies helfen uns, die Nutzung der Website zu
-                  analysieren.
-                </p>
+                <div className="mb-2">
+                  <p className="text-sm text-gray-600">
+                    Diese Cookies helfen uns, die Nutzung der Website zu analysieren.
+                  </p>
+                  <label className="mt-2 inline-flex items-center gap-2 text-sm text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={choices.statistics}
+                      onChange={(e) => setChoices((c) => ({ ...c, statistics: e.target.checked }))}
+                    />
+                    Aktivieren
+                  </label>
+                </div>
               )}
 
               <button
@@ -131,14 +148,23 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
                 <span>{expanded.marketing ? "▲" : "▼"}</span>
               </button>
               {expanded.marketing && (
-                <p className="text-sm text-gray-600 mb-2">
-                  Diese Cookies werden verwendet, um Ihnen personalisierte
-                  Werbung anzuzeigen.
-                </p>
+                <div className="mb-2">
+                  <p className="text-sm text-gray-600">
+                    Diese Cookies werden verwendet, um Ihnen personalisierte Werbung anzuzeigen.
+                  </p>
+                  <label className="mt-2 inline-flex items-center gap-2 text-sm text-gray-800">
+                    <input
+                      type="checkbox"
+                      checked={choices.marketing}
+                      onChange={(e) => setChoices((c) => ({ ...c, marketing: e.target.checked }))}
+                    />
+                    Aktivieren
+                  </label>
+                </div>
               )}
             </div>
 
-            <div className="md:flex grid grid-cols-1 gap-4 md:gap-4 justify-center whitespace-nowrap">
+            <div className="md:flex grid grid-cols-1 gap-4 md:gap-4 justify-center whitespace-nowrap mt-3">
               <button
                 onClick={handleRejectAll}
                 className="px-3 py-2 text-sm border border-black text-black rounded hover:bg-gray-300"
@@ -156,6 +182,12 @@ const CookieBanner: React.FC<CookieBannerProps> = ({ onConsentChange }) => {
                 className="px-3 py-2 text-sm bg-black text-white rounded hover:bg-gray-800"
               >
                 Alle zulassen
+              </button>
+              <button
+                onClick={saveIndividual}
+                className="px-3 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700"
+              >
+                Einstellungen speichern
               </button>
             </div>
 

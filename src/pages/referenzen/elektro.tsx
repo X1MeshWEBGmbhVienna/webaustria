@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 import HeroImg from "../../../public/assets/images/ele-1.png";
 import Section1Img from "../../../public/assets/images/e-1.png";
@@ -99,6 +100,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Elektro Kohlbacher – Webdesign, WordPress & SEO | Referenzen"
+        description="Case Study: Elektro Kohlbacher – klare UX, modularer WordPress‑Aufbau mit ACF und lokale SEO für einen Elektrotechnikbetrieb."
+        canonical="https://www.web-austria.at/referenzen/elektro/"
+        ogImage="https://www.web-austria.at/assets/images/ele-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Elektro Kohlbacher – Webdesign, WordPress & SEO | Referenzen</title>

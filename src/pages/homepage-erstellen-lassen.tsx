@@ -32,6 +32,8 @@ import webImage from "../../public/assets/images/service2.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "../components/CalendlyPopup";
 import click from "../../public/assets/images/check-circle.png";
@@ -335,18 +337,13 @@ Unser Ziel: Ihre Marke sichtbar zu machen, Kunden zu begeistern und Ihre Online-
 
   return (
     <>
+      <Seo
+        title="Homepage erstellen lassen | Web Austria"
+        description="Homepage erstellen lassen von Web Austria: Professionelles Webdesign, SEO-Optimierung und responsive Lösungen. Ihr Partner in Wien für digitale Erfolge!"
+        canonical="https://www.web-austria.at/homepage-erstellen-lassen/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <title>Homepage erstellen lassen | Web Austria</title>
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/homepage-erstellen-lassen/"
-        />
-        <meta
-          name="description"
-          content="Homepage erstellen lassen von Web Austria: Professionelles Webdesign, SEO-Optimierung und responsive Lösungen. Ihr Partner in Wien für digitale Erfolge!"
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -381,39 +378,6 @@ Unser Ziel: Ihre Marke sichtbar zu machen, Kunden zu begeistern und Ihre Online-
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/website-erstellen-lassen-wien/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
@@ -1631,6 +1595,7 @@ Unser Ziel: Ihre Marke sichtbar zu machen, Kunden zu begeistern und Ihre Online-
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 import HeroImg from "../../../public/assets/images/al-1.png";
 import Section1Img from "../../../public/assets/images/alush-1.png";
@@ -99,6 +100,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Alushaj Sanierungen & Installationen – Webdesign, WordPress & SEO | Referenzen"
+        description="Case Study: Alushaj – UI/UX, WordPress mit ACF, SEO‑Setup und KMU Digital Beratung. Strukturierte Leistungen, klare CTAs und lokale Sichtbarkeit in Wien."
+        canonical="https://www.web-austria.at/referenzen/alushaj/"
+        ogImage="https://www.web-austria.at/assets/images/al-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Alushaj Sanierungen & Installationen – Webdesign, WordPress & SEO | Referenzen</title>

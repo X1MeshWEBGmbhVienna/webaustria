@@ -30,9 +30,11 @@ import webImage from "../../public/assets/images/homeservice.png";
 import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "@/components/CalendlyPopup";
 import { useRouter } from "next/router";
+import StickyBottomCTA from "../components/StickyBottomCTA";
 
 const OnlineShop = ({ latestPosts }: { latestPosts: any[] }) => {
   const industries = [
@@ -255,18 +257,13 @@ const OnlineShop = ({ latestPosts }: { latestPosts: any[] }) => {
 
   return (
     <>
+      <Seo
+        title="Onlineshop Agentur in Wien - E-Commerce Lösungen"
+        description="Erstelle deinen Onlineshop in Österreich mit uns – professionell und verkaufsstark, von der ersten Idee bis zum erfolgreichen Start."
+        canonical="https://www.web-austria.at/onlineshop-agentur-in-wien/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/onlineshop-agentur-in-wien/"
-        />
-        <title>Onlineshop Agentur in Wien - E-Commerce Lösungen</title>
-        <meta
-          name="description"
-          content="Erstelle deinen Onlineshop in Österreich mit uns – professionell und verkaufsstark, von der ersten Idee bis zum erfolgreichen Start."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -301,39 +298,6 @@ const OnlineShop = ({ latestPosts }: { latestPosts: any[] }) => {
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/onlineshop-agentur-in-wien/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
       <div>
@@ -1524,6 +1488,7 @@ const OnlineShop = ({ latestPosts }: { latestPosts: any[] }) => {
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

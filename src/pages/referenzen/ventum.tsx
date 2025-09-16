@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 import HeroImg from "../../../public/assets/images/ven-1.png";
 import Section1Img from "../../../public/assets/images/ve-ger.png";
@@ -99,6 +100,12 @@ export default function ProjectPage() {
 
   return (
     <>
+      <Seo
+        title="Ventum Consulting – UI/UX, WordPress (Divi) & SEO | Referenzen"
+        description="Case Study: Ventum Consulting – UI/UX‑Design, WordPress‑Entwicklung mit Divi und SEO‑Grundlagen für eine moderne, vertrauensbildende Cybersecurity‑Präsenz."
+        canonical="https://www.web-austria.at/referenzen/ventum/"
+        ogImage="https://www.web-austria.at/assets/images/ven-1.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Ventum Consulting – UI/UX, WordPress (Divi) & SEO | Referenzen</title>

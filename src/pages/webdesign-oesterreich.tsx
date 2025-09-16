@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import Head from "next/head";
+import StickyBottomCTA from "../components/StickyBottomCTA";
+import Seo from "../components/Seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Twitter, Youtube, List, Tag as TagIcon, Mail, Share2 } from "lucide-react";
@@ -62,14 +64,11 @@ export default function WebdesignOesterreich() {
 
   return (
     <>
-      <Head>
-        <title>{page.metaTitle}</title>
-        <meta name="description" content={page.metaDescription} />
-        <link
-          rel="canonical"
-          href={`https://www.web-austria.at/webdesign-oesterreich/`}
-        />
-      </Head>
+      <Seo
+        title={page.metaTitle}
+        description={page.metaDescription}
+        canonical="https://www.web-austria.at/webdesign-oesterreich/"
+      />
 
       {/* Hero */}
       <Section id="service-hero" bg="bg-white" padding="py-8 md:py-10" innerClassName="">
@@ -338,7 +337,7 @@ export default function WebdesignOesterreich() {
           </article>
         </div>
       </section>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 }
-

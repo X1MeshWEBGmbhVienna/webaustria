@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Link from "next/link";
 
 // Assets (Ekena)
@@ -108,6 +109,12 @@ export default function EkenaCase() {
 
   return (
     <>
+      <Seo
+        title="Ekena – Branding, WooCommerce, SEO & Ads | Referenzen"
+        description="Case Study: Ekena – Logo, CI, UX/UI, WordPress mit ACF, WooCommerce, SEO (30 Top‑3 Keywords), Social‑Video‑Produktion und Meta Ads."
+        canonical="https://www.web-austria.at/referenzen/ekena/"
+        ogImage="https://www.web-austria.at/assets/images/ekena-home.png"
+      />
       <Head>
         <link rel="icon" href="../../assets/images/svgweb.svg" />
         <title>Ekena – Branding, WooCommerce, SEO & Ads | Referenzen</title>
@@ -499,4 +506,3 @@ export default function EkenaCase() {
     </>
   );
 }
-

@@ -8,6 +8,7 @@ import KundenstimmenSlider from "../components/KundenstimmenSlider";
 import CalendlyBooking from "../components/CalendlyBooking";
 import BlogSlider from "../components/BlogSlider";
 import { getYouTubeId } from "../../utils/youtube";
+import YouTubePreview from "../components/YouTubePreview";
 // Removed Image and Chart imports as a section was deleted
 import { useState, type ReactNode } from "react";
 
@@ -230,7 +231,7 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
       {/* Video Tutorial Section (#video1) */}
       <section id="video1" className="bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-14 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left copy */}
             <div className="lg:col-span-6 order-2 lg:order-1">
               <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full">
@@ -286,22 +287,14 @@ const Index2 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
             {/* Right video */}
             <div className="lg:col-span-6 order-1 lg:order-2">
               {(() => {
-                const videoId = getYouTubeId("https://youtu.be/8cmEpzDO2QY");
                 return (
                   <div className="relative">
                     {/* New badge */}
                     <span className="absolute -top-3 left-3 z-10 inline-flex items-center rounded-full bg-blue-600 text-white text-xs font-semibold px-2 py-1 shadow">
                       Neu
                     </span>
-                    <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-200" style={{ paddingTop: "56.25%" }}>
-                      <iframe
-                        className="absolute top-0 left-0 w-full h-full"
-                        src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
-                        title="Wie entstehen erfolgreiche Websites?"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
+                    <div className="relative w-full overflow-hidden rounded-xl shadow-xl border border-gray-200">
+                      <YouTubePreview url="https://youtu.be/8cmEpzDO2QY" title="Wie entstehen erfolgreiche Websites?" />
                     </div>
                   </div>
                 );

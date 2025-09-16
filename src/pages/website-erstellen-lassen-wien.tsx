@@ -33,15 +33,18 @@ import Ekena1 from "../../public/assets/images/Ekena-Logo.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import websiteErstellen from "../../public/assets/images/website21.png";
 import Head from "next/head";
+import Seo from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "../components/CalendlyPopup";
 import click from "../../public/assets/images/check-circle.png";
 import { FaArrowRight } from "react-icons/fa";
 import { useRouter } from "next/router";
 import { getYouTubeId, getYouTubeThumb } from "../../utils/youtube";
+import YouTubePreview from "../components/YouTubePreview";
+import StickyBottomCTA from "../components/StickyBottomCTA";
 
 const videoUrl = "https://youtu.be/8cmEpzDO2QY";
-const videoId = getYouTubeId(videoUrl);
+  const videoId = getYouTubeId(videoUrl);
 const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
   const industries = [
     { title: "WordPress", image: "/assets/images/wordpress.png" },
@@ -333,18 +336,13 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
 
   return (
     <>
+      <Seo
+        title="Website erstellen lassen in Wien | Web Austria"
+        description="Lassen Sie Ihre Website in Wien erstellen. Professionelle Webdesign-Dienstleistungen für beeindruckende und funktionale Websites."
+        canonical="https://www.web-austria.at/website-erstellen-lassen-wien/"
+      />
       <Head>
         <link rel="icon" href="../assets/images/svgweb.svg" />
-        <title>Website erstellen lassen in Wien | Web Austria</title>
-        <link
-          rel="canonical"
-          href="https://www.web-austria.at/website-erstellen-lassen-wien/"
-        />
-        <meta
-          name="description"
-          content="Lassen Sie Ihre Website in Wien erstellen. Professionelle Webdesign-Dienstleistungen für beeindruckende und funktionale Websites."
-        />
-        {/* Microformats */}
         <link rel="profile" href="https://microformats.org/profile/h-card" />
         {/* Schema.org Markup */}
         <script type="application/ld+json">
@@ -379,39 +377,6 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
             },
           })}
         </script>
-        {/* Open Graph Meta Tags */}
-        <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta
-          property="og:url"
-          content="https://www.web-austria.at/website-erstellen-lassen-wien/"
-        />
-        <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />{" "}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
@@ -485,21 +450,13 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
           </div>
         </div>
 
-        {/*Youtube video*/}
+        {/*Youtube video (lazy preview)*/}
         <div className="container lg:pt-28 pt-0 lg:px-0">
-          <div
+          <YouTubePreview
+            url={videoUrl}
+            title="5 Fragen, die Sie jeder Webdesign-Agentur in Wien stellen sollten"
             className="relative w-full overflow-hidden rounded-sm"
-            style={{ paddingTop: "56.25%" }}
-          >
-            <iframe
-              className="absolute top-0 left-0 w-full h-full"
-              src={`https://www.youtube.com/embed/${videoId}?rel=0&showinfo=1&modestbranding=1`}
-              title="5 Fragen, die Sie jeder Webdesign-Agentur in Wien stellen sollten"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
-          </div>
+          />
         </div>
 
         <div className="container mx-auto  ">
@@ -1602,6 +1559,7 @@ const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
           </section>
         </div>
       </div>
+      <StickyBottomCTA href="https://calendly.com/meshweb/telefonat-webaustria" label="Kostenloses Erstgespräch" />
     </>
   );
 };

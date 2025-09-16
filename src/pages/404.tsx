@@ -1,86 +1,115 @@
 // pages/404.tsx
+import { useEffect, useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
+import Link from "next/link";
 import image404 from "../../public/assets/images/404error.png";
 
 const Custom404 = () => {
+  const DEFAULT_QUIP = "Diese Seite ist wohl auf Kaffee‑Pause.";
+  const quips = [
+    DEFAULT_QUIP,
+    "Hier gibt’s nichts – außer gute Laune.",
+    "Verlaufen? Keine Sorge, wir bringen dich zurück.",
+    "Du hast den geheimen 404‑Pfad gefunden. Leider ohne Schatz.",
+  ];
+  const [quip, setQuip] = useState(DEFAULT_QUIP);
+
+  // Pick a random quip only on the client to avoid hydration mismatch
+  useEffect(() => {
+    setQuip(quips[Math.floor(Math.random() * quips.length)]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <>
       <Head>
-        <link rel="icon" href="../assets/images/svgweb.svg" />
-        <link rel="canonical" href="https://www.web-austria.at/404/" />
-        <title>404 - Webdesign Wien</title>
-        <meta name="description" content="404: This page could not be found" />
-        {/* Microformats */}
-        <link rel="profile" href="https://microformats.org/profile/h-card" />
-        {/* Schema.org Markup */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Web Agentur in Österreich",
-            url: "https://www.web-austria.at/",
-            logo: "https://www.web-austria.at/_next/image/?url=%2F_next%2Fstatic%2Fmedia%2FWeb-austria-logo.4f66a90c.webp&w=256&q=75", // Next.js image URL
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+43 676 655 9798",
-              contactType: "Customer Service",
-              areaServed: "AT",
-              availableLanguage: "German",
-              email: "info@web-austria.at", // Optional but recommended
-            },
-            sameAs: [
-              "https://www.facebook.com/x1meshweb",
-              "https://www.twitter.com/yourpage",
-              "https://www.instagram.com/x1meshweb/?igsh=bW43NGppMzlnYWFy",
-            ],
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Wien", // Add your city
-              addressCountry: "AT", // Ensure country is included
-            },
-          })}
-        </script>
-        {/* Open Graph Meta Tags */}
+        <title>404 – Seite nicht gefunden | Web Austria</title>
         <meta
-          property="og:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
+          name="description"
+          content="Ups! Diese Seite konnte nicht gefunden werden. Vielleicht hilft unsere Startseite, Referenzen oder der direkte Kontakt."
         />
+        <meta name="robots" content="noindex, follow" />
+        <meta property="og:title" content="404 – Seite nicht gefunden" />
         <meta
           property="og:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
+          content="Verlaufen? Keine Sorge – hier sind ein paar gute Abkürzungen."
         />
         <meta
           property="og:image"
-          content="https://yourwebsite.com/assets/images/og-image.jpg"
-        />{" "}
-        {/* Replace with your image URL */}
-        <meta property="og:url" content="https://www.web-austria.at/" />
+          content="https://www.web-austria.at/assets/images/404error.png"
+        />
         <meta property="og:type" content="website" />
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Web Agentur in Österreich - Webdesign Wien"
-        />
-        <meta
-          name="twitter:description"
-          content="Ihre professionelle Web Agentur in Österreich. Wir bieten maßgeschneiderte Webdesign- und Entwicklungsdienstleistungen für beeindruckende, funktionale Websites."
-        />
-        <meta
-          name="twitter:image"
-          content="https://yourwebsite.com/assets/images/twitter-card-image.jpg"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta property="og:url" content="https://www.web-austria.at/404/" />
       </Head>
 
-      <div className="flex items-center justify-center min-h-screen bg-white">
-        <Image
-          src={image404}
-          alt="404 - Page Not Found"
-          className="w-full max-w-[90%] sm:max-w-[700px] md:max-w-[900px] lg:max-w-[1100px] mx-auto"
-        />
-      </div>
+      <main className="relative bg-white">
+        <section className="mx-auto max-w-7xl px-6 md:px-8 py-16 md:py-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+            <div>
+              <p className="text-sm font-medium text-blue-600 mb-3">Fehler 404</p>
+              <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-gray-900">
+                Ups! Seite nicht gefunden.
+              </h1>
+              <p className="mt-4 text-gray-600" suppressHydrationWarning>
+                {quip}
+              </p>
+              <p className="mt-2 text-gray-600">
+                Vielleicht war der Link alt, vertippt – oder die Seite wurde umgezogen.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gray-900 text-white hover:bg-gray-800 transition"
+                >
+                  Zur Startseite
+                </Link>
+                <Link
+                  href="/referenzen"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-gray-300 text-gray-900 hover:bg-gray-50"
+                >
+                  Referenzen ansehen
+                </Link>
+                <Link
+                  href="/kontakt"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-gray-300 text-gray-900 hover:bg-gray-50"
+                >
+                  Kontakt aufnehmen
+                </Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <Link
+                  href="/webdesign-und-entwicklungsdienste"
+                  className="block rounded-xl border border-gray-200 p-4 hover:bg-gray-50"
+                >
+                  <span className="block font-medium text-gray-900">🔧 Leistungen</span>
+                  <span className="block text-gray-600">Webdesign & Entwicklung im Überblick</span>
+                </Link>
+                <Link
+                  href="/website-kosten"
+                  className="block rounded-xl border border-gray-200 p-4 hover:bg-gray-50"
+                >
+                  <span className="block font-medium text-gray-900">💶 Website‑Kosten</span>
+                  <span className="block text-gray-600">Transparente Pakete & Beispiele</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+                <Image
+                  src={image404}
+                  alt="404 – Seite nicht gefunden"
+                  className="h-full w-full object-contain"
+                  priority
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </>
   );
 };

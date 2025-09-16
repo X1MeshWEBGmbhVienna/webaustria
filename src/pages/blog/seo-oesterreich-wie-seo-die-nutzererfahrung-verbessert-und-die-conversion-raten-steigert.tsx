@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Head from "next/head";
+import Seo from "../../components/Seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Twitter, Youtube, List, Tag as TagIcon, Mail, Share2, Clock } from "lucide-react";
@@ -132,14 +133,13 @@ export default function SEOUXAustria() {
 
   return (
     <>
-      <Head>
-        <title>{blog.metaTitle}</title>
-        <meta name="description" content={blog.metaDescription} />
-        <link
-          rel="canonical"
-          href={`https://www.web-austria.at/blog/seo-oesterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/`}
-        />
-      </Head>
+      <Seo
+        title={blog.metaTitle}
+        description={blog.metaDescription}
+        canonical="https://www.web-austria.at/blog/seo-oesterreich-wie-seo-die-nutzererfahrung-verbessert-und-die-conversion-raten-steigert/"
+        type="article"
+        ogImage="https://www.web-austria.at/assets/images/seo-news.jpg"
+      />
 
       {/* Hero */}
       <Section id="blog-hero" bg="bg-white" padding="py-8 md:py-10" innerClassName="">
@@ -176,7 +176,7 @@ export default function SEOUXAustria() {
 
         {blog.images[0] && (
           <div className="max-w-5xl mx-auto mt-6 md:mt-8 relative overflow-hidden rounded-2xl border border-gray-200 shadow-[0_12px_30px_rgba(0,0,0,0.08)]">
-            <Image src={blog.images[0]} alt={blog.title} width={1464} height={830} className="w-full h-auto object-cover" />
+            <Image src={blog.images[0]} alt={blog.title} width={1464} height={830} className="w-full h-auto object-cover" priority sizes="(max-width: 768px) 100vw, 1000px" />
           </div>
         )}
       </Section>

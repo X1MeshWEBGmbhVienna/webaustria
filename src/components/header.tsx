@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../public/assets/images/Web-austria-logo.webp";
@@ -12,9 +12,11 @@ const Header = () => {
     null
   );
   const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const burgerBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
+    setIsOpen((v) => !v);
   };
 
   const handleDropdownToggle = (isEntering: any) => {
@@ -55,46 +57,74 @@ const Header = () => {
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
-
-    // Hotjar Script
-    const hotjarScript = document.createElement("script");
-    hotjarScript.async = true;
-    hotjarScript.src = "https://static.hotjar.com/c/hotjar-5086772.js?sv=6";
-    document.head.appendChild(hotjarScript);
-
-    const hotjarInit = document.createElement("script");
-    hotjarInit.innerHTML = `
-        (function(h,o,t,j,a,r){
-        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-        h._hjSettings={hjid:5086772,hjsv:6};
-        a=o.getElementsByTagName('head')[0];
-        r=o.createElement('script');r.async=1;
-        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-        a.appendChild(r);
-    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-      `;
-    document.head.appendChild(hotjarInit);
-
-    // Google Tag (gtag.js)
-    // const gtagScript = document.createElement("script");
-    // gtagScript.async = true;
-    // gtagScript.src = "https://www.googletagmanager.com/gtag/js?id=AW-807863887";
-    // document.head.appendChild(gtagScript);
-
-    // const gtagInit = document.createElement("script");
-    // gtagInit.innerHTML = `
-    //   window.dataLayer = window.dataLayer || [];
-    //   function gtag(){dataLayer.push(arguments);}
-    //   gtag('js', new Date());
-    //   gtag('config', 'AW-807863887');
-    // `;
-    // document.head.appendChild(gtagInit);
     return () => {
       if (typeof window !== "undefined") {
         window.removeEventListener("scroll", onScroll as any);
       }
     };
   }, []);
+
+  // Accessibility: focus trap + ESC close + body scroll lock for mobile menu
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    const body = document.body as HTMLBodyElement | null;
+    const nav = navRef.current;
+
+    // Helper to collect focusable elements
+    const getFocusable = () =>
+      nav
+        ? (Array.from(
+            nav.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((el) => !el.hasAttribute("aria-hidden")) as HTMLElement[])
+        : [];
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isOpen) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setIsOpen(false);
+        burgerBtnRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    if (isOpen) {
+      // lock scroll
+      if (body) body.style.overflow = "hidden";
+      // focus trap
+      document.addEventListener("keydown", handleKeyDown);
+      // move focus to first item
+      const items = getFocusable();
+      (items[0] ?? burgerBtnRef.current)?.focus();
+    } else {
+      if (body) body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      if (body) body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   return (
     <header
@@ -127,6 +157,7 @@ const Header = () => {
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls="primary-navigation"
+            ref={burgerBtnRef}
           >
             {isOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
           </button>
@@ -142,6 +173,8 @@ const Header = () => {
               : "hidden"
           }`}
           role="navigation"
+          aria-modal={isOpen ? true : undefined}
+          ref={navRef as any}
         >
           {/* Close icon inside drawer removed to avoid duplicate with header toggle */}
           {/* No logo in mobile menu */}

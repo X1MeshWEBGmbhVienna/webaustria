@@ -1,10 +1,12 @@
 import Head from "next/head";
+import Seo from "../components/Seo";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import Section from "../components/Section";
 import CalendlyBooking2 from "../components/CalendlyBooking2";
 import ProjectsSlider from "../components/ProjectsSlider";
+import StickyBottomCTA from "../components/StickyBottomCTA";
 
 // Avatars for compact testimonials
 import Mark from "../../public/assets/images/marku1.png";
@@ -44,13 +46,12 @@ const AppEntwicklungWien = () => {
 
   return (
     <>
+      <Seo
+        title="App Entwicklung Wien – Native, Hybrid & Webapps | Web Austria"
+        description="App Entwicklung aus Wien: iOS, Android, React Native, Flutter und Webapps. End‑to‑end – von Discovery über UX/UI bis Launch, ASO und Wartung."
+        canonical="https://www.web-austria.at/app-entwicklung-wien/"
+      />
       <Head>
-        <title>App Entwicklung Wien – Native, Hybrid & Webapps | Web Austria</title>
-        <meta name="description" content="App Entwicklung aus Wien: iOS, Android, React Native, Flutter und Webapps. End‑to‑end – von Discovery über UX/UI bis Launch, ASO und Wartung." />
-        <link rel="canonical" href="https://www.web-austria.at/app-entwicklung-wien/" />
-        <meta property="og:title" content="App Entwicklung Wien – Native, Hybrid & Webapps" />
-        <meta property="og:description" content="Strategie, Design, Entwicklung und Wachstum aus einer Hand. Jetzt kostenlos beraten lassen." />
-        <meta property="og:url" content="https://www.web-austria.at/app-entwicklung-wien/" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -415,6 +416,7 @@ const AppEntwicklungWien = () => {
         </div>
       </section>
       {/* Page‑level sticky email CTA */}
+      <StickyBottomCTA href="#calendly" label="Kostenloses Erstgespräch" />
       <StickyEmailButton email="hallo@web-austria.at" />
     </>
   );
