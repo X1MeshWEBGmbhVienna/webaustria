@@ -252,6 +252,17 @@ const Header = () => {
                         </li>
                         <li className="mb-2">
                           <Link
+                            href="/crm-system/"
+                            onClick={handleLinkClick}
+                            prefetch={true}
+                          >
+                            <span className="block py-2 px-2 rounded-lg hover:bg-blue-50 hover:text-blue-700 transition-colors font-medium text-gray-800">
+                              CRM System
+                            </span>
+                          </Link>
+                        </li>
+                        <li className="mb-2">
+                          <Link
                             href="/onlineshop-agentur-in-wien/"
                             onClick={handleLinkClick}
                             prefetch={true}
@@ -377,6 +388,19 @@ const Header = () => {
                         }}
                       >
                         App Entwicklung
+                      </span>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/crm-system/" prefetch={true}>
+                      <span
+                        className="block py-2 hover:bg-blue-50 hover:text-blue-700 rounded-lg transition-colors"
+                        onClick={() => {
+                          handleDropdownToggle(false); // Close the dropdown
+                          setIsOpen(false); // Close the burger menu
+                        }}
+                      >
+                        CRM System
                       </span>
                     </Link>
                   </li>

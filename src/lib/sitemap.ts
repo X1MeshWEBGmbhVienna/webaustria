@@ -75,6 +75,7 @@ export const generatePagesSitemap = async () => {
     { url: "/webdesign-oesterreich/", changefreq: "monthly", priority: 0.9, lastmod: now },
     { url: "/website-erstellen-lassen-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
     { url: "/app-entwicklung-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
+    { url: "/crm-system/", changefreq: "monthly", priority: 0.9, lastmod: now },
     { url: "/onlineshop-agentur-in-wien/", changefreq: "monthly", priority: 0.9, lastmod: now },
     { url: "/homepage-erstellen-lassen/", changefreq: "monthly", priority: 0.9, lastmod: now },
     { url: "/webdesign-graz/", changefreq: "monthly", priority: 0.9, lastmod: now },

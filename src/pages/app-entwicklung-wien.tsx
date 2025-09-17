@@ -5,44 +5,268 @@ import Link from "next/link";
 import Image from "next/image";
 import Section from "../components/Section";
 import CalendlyBooking2 from "../components/CalendlyBooking2";
-import ProjectsSlider from "../components/ProjectsSlider";
 import StickyBottomCTA from "../components/StickyBottomCTA";
+import { useEffect, useRef, useState } from "react";
 
-// Avatars for compact testimonials
+// Assets for testimonials slider (from Sandbox)
+import Stars from "../../public/assets/images/stars.svg";
 import Mark from "../../public/assets/images/marku1.png";
 import Ekena from "../../public/assets/images/ekena-fis.jpg";
+import Jay from "../../public/assets/images/jay.png";
+import Claudia from "../../public/assets/images/claudia.png";
+import Micheal from "../../public/assets/images/micheal.png";
+import Wolf from "../../public/assets/images/wolf.png";
+
+// Minimal slider hook (inspired by Sandbox)
+type Progress = { pct: number; sizePct: number; canLeft: boolean; canRight: boolean };
+const useSlider = (ref: React.RefObject<HTMLDivElement>) => {
+  const [progress, setProgress] = useState<Progress>({ pct: 0, sizePct: 0, canLeft: false, canRight: true });
+  const draggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startScrollRef = useRef(0);
+  const scrollBy = (delta: number) => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({ left: delta, behavior: "smooth" });
+  };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = el;
+      const max = Math.max(1, scrollWidth - clientWidth);
+      const pct = Math.min(1, Math.max(0, scrollLeft / max));
+      const sizePct = Math.min(1, clientWidth / Math.max(clientWidth, scrollWidth));
+      setProgress({ pct, sizePct, canLeft: scrollLeft > 0, canRight: scrollLeft < max - 1 });
+    };
+    update();
+    el.addEventListener("scroll", update as any, { passive: true } as any);
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update as any);
+      window.removeEventListener("resize", update);
+    };
+  }, [ref]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onDown = (e: PointerEvent) => {
+      draggingRef.current = true;
+      startXRef.current = e.clientX;
+      startScrollRef.current = el.scrollLeft;
+      (el as any).setPointerCapture?.(e.pointerId);
+      el.classList.add("grabbing");
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!draggingRef.current) return;
+      const dx = e.clientX - startXRef.current;
+      el.scrollLeft = startScrollRef.current - dx;
+    };
+    const onUp = (e: PointerEvent) => {
+      draggingRef.current = false;
+      el.classList.remove("grabbing");
+      (el as any).releasePointerCapture?.(e.pointerId);
+    };
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointerleave", onUp);
+    return () => {
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointerleave", onUp);
+    };
+  }, [ref]);
+  return { progress, scrollBy } as const;
+};
 
 const AppEntwicklungWien = () => {
   const StickyEmailButton = dynamic(() => import("../components/StickyEmailButton"), { ssr: false });
+
+  // Zahlen & Fakten (Sandbox Grid)
   const kpis = [
-    { k: "30+", l1: "Mobile Apps", l2: "konzipiert & gebaut" },
-    { k: "98%", l1: "Zufriedenheit", l2: "laut Kundenfeedback" },
-    { k: "<2s", l1: "Startzeit", l2: "Core Web Vitals" },
-    { k: "Wien", l1: "nah & schnell", l2: "Support aus AT" },
+    { k: "40+", l1: "erfolgreiche Apps", l2: "entwickelt" },
+    { k: "95%", l1: "Kundenzufriedenheit", l2: "laut Feedback" },
+    { k: "<3", l1: "Monate", l2: "von Idee bis MVP" },
+    { k: "Wien", l1: "Made in Vienna", l2: "Support vor Ort" },
   ];
 
-  const services = [
-    { title: "iOS & Android (Native)", bullets: ["Swift/SwiftUI","Kotlin","Hardware & Sensors","App Store/Play Console"], tint: "bg-indigo-50", color: "text-indigo-600" },
-    { title: "Cross‑Platform", bullets: ["React Native","Flutter","One Codebase","Fast Iteration"], tint: "bg-sky-50", color: "text-sky-600" },
-    { title: "Web‑ & PWAs", bullets: ["Next.js","Offline‑Fähigkeit","Installierbar","SEO‑Vorteile"], tint: "bg-emerald-50", color: "text-emerald-600" },
-    { title: "Backend & APIs", bullets: ["Node.js/Nest","Firebase/AWS","Auth & Payments","Scalable DB"], tint: "bg-rose-50", color: "text-rose-600" },
-    { title: "UX/UI für Apps", bullets: ["User Flows","Design System","Prototypen","Tests"], tint: "bg-amber-50", color: "text-amber-600" },
-    { title: "Launch & ASO", bullets: ["Store‑Listing","Screenshots","Tracking/Consent","Review‑Flow"], tint: "bg-fuchsia-50", color: "text-fuchsia-600" },
-    { title: "QA & Testing", bullets: ["E2E & Unit","Crashlytics","Beta via TestFlight","Device‑Matrix"], tint: "bg-blue-50", color: "text-blue-600" },
-    { title: "Wartung & Updates", bullets: ["Security/OS Updates","Monitoring","SLA","Roadmap"], tint: "bg-teal-50", color: "text-teal-700" },
-    { title: "Analytics & Growth", bullets: ["Events/Funnels","Push‑Kampagnen","A/B‑Tests","CRO"], tint: "bg-gray-50", color: "text-gray-700" },
+  // Warum mit uns entwickeln? – Inhalte für #content4 Layout (SEO‑optimiert)
+  const whyUsContent4 = [
+    {
+      n: 1,
+      title: "Lokale App Entwicklung in Wien",
+      desc:
+        "Direkter Austausch mit einem Wiener Team: Workshops vor Ort, kurze Abstimmungswege und ein Partner, der den Markt versteht.",
+      note: "Schnelle Abstimmung & klare Verantwortlichkeiten",
+    },
+    {
+      n: 2,
+      title: "Native, Hybrid & PWA Expertise",
+      desc:
+        "iOS, Android, React Native, Flutter oder PWA – wir wählen die passende Technologie für Ziel, Budget und Time‑to‑Market.",
+      note: "Technologieberatung inklusive",
+    },
+    {
+      n: 3,
+      title: "Schnelle Time‑to‑Market (MVP)",
+      desc:
+        "Agile Sprints, prototypische Validierung und klare Roadmaps – so erreichen Sie schneller reale Nutzer und validieren Ihr Geschäftsmodell.",
+      note: "MVP in 8–12 Wochen",
+    },
+    {
+      n: 4,
+      title: "Skalierbare Architektur & Sicherheit",
+      desc:
+        "Saubere Code‑Basis, modulare Architektur und DSGVO‑konforme Setups mit sicherer Authentifizierung, Rollen & Logging.",
+      note: "EU‑Hosting (z. B. Hetzner/AWS)",
+    },
+    {
+      n: 5,
+      title: "ASO, Analytics & Wachstum",
+      desc:
+        "App Store Optimization (ASO), Tracking & A/B‑Tests – datengetriebene Entscheidungen für bessere Rankings und mehr Conversions.",
+      note: "Messbare KPIs & Dashboards",
+    },
+    {
+      n: 6,
+      title: "Transparente Kosten & Support",
+      desc:
+        "Feste Milestones, klare Angebote und langfristige Betreuung – von Wartung über Weiterentwicklung bis Feature‑Rollouts.",
+      note: "Planbare Budgets, planbarer Erfolg",
+    },
   ];
 
+  // Prozess (4 Schritte)
   const process = [
-    { t: "Discovery", d: "Ziele, Use‑Cases, Markt & Risiken klar definieren.", ico: "🔍" },
-    { t: "Prototyp", d: "Klickbarer Prototyp, frühes Nutzer‑Feedback.", ico: "🧪" },
-    { t: "Build", d: "Agile Sprints, saubere Architektur & QA.", ico: "🧱" },
-    { t: "Launch+", d: "Rollout, ASO, Monitoring & iteratives Wachstum.", ico: "🚀" },
+    { t: "Discovery & Planung", d: "Bedarf verstehen, Ziele und Use Cases definieren", ico: "🔍" },
+    { t: "Prototyping & UX-Design", d: "Klickbarer Prototyp für frühes Nutzerfeedback", ico: "🧪" },
+    { t: "Entwicklung & Testing", d: "Saubere Architektur, Qualität & Performance sichern", ico: "🧱" },
+    { t: "Launch & Optimierung", d: "Go-Live, ASO, Monitoring und kontinuierliches Wachstum", ico: "🚀" },
+  ];
+  // Farben wie Sandbox #unserprozess1
+  const processColors = ["bg-blue-700", "bg-sky-500", "bg-green-500", "bg-purple-500"] as const;
+
+  // Use-Cases (6 Cards) – SEO-fokussiert + Nutzen
+  const useCases = [
+    {
+      icon: "🚀",
+      title: "Startup‑MVP App",
+      desc:
+        "In wenigen Wochen von der Idee zur marktfähigen App in Wien: Hypothesen testen, echtes Nutzerfeedback sammeln und Investoren überzeugen.",
+      bullets: [
+        "Time‑to‑Market: 8–12 Wochen",
+        "Analytics & KPI‑Tracking",
+        "Skalierbare Architektur",
+      ],
+    },
+    {
+      icon: "🏢",
+      title: "Unternehmens‑App Entwicklung",
+      desc:
+        "Interne Prozesse digitalisieren und vereinfachen – mit Rollen, SSO und Offline‑Funktionen. Effizienz rauf, Fehlerquote runter.",
+      bullets: [
+        "Rollen & SSO (Azure/Google)",
+        "Offline‑Modus & Sync",
+        "Audit & DSGVO‑Konzept",
+      ],
+    },
+    {
+      icon: "🛒",
+      title: "E‑Commerce App Wien",
+      desc:
+        "Mehr Umsatz und Bindung durch mobile Commerce: personalisierte Feeds, Push‑Kampagnen und reibungsloser Checkout.",
+      bullets: [
+        "Produktkatalog & Suche",
+        "Checkout & Payments",
+        "Kampagnen & Push",
+      ],
+    },
+    {
+      icon: "🏥",
+      title: "Gesundheits‑Apps (DSGVO)",
+      desc:
+        "Sichere, konforme Patienten‑ und Praxis‑Workflows: Terminbuchung, Dokumentation und geschützte Datenübertragung.",
+      bullets: [
+        "Termin & Erinnerungen",
+        "Rollen & Freigaben",
+        "Sichere Authentifizierung",
+      ],
+    },
+    {
+      icon: "🏠",
+      title: "Immobilien Apps",
+      desc:
+        "Leads steigern und Vermarktung beschleunigen: Exposés, Besichtigungen und smarte Objektverwaltung – mobil und intuitiv.",
+      bullets: [
+        "Exposé‑Viewer & Merkliste",
+        "Besichtigungstermine",
+        "Lead‑Formulare",
+      ],
+    },
+    {
+      icon: "🎓",
+      title: "Bildung & Kurse Apps",
+      desc:
+        "Mobile Learning in Wien: Inhalte, Tests, Zertifikate und Gamification für messbaren Lernfortschritt.",
+      bullets: [
+        "Kursverwaltung & Module",
+        "Quiz & Gamification",
+        "Fortschritt & Zertifikate",
+      ],
+    },
+  ] as const;
+
+  // Testimonials (wie Sandbox)
+  const testimonials = [
+    {
+      quote:
+        "Das Logo, Branding und Webdesign spiegeln genau das wider, was wir mit unserer Kanzlei vermitteln möchten – Klarheit, Vertrauen und Persönlichkeit. Ein großes Danke an das Team von Web Austria für die kreative und unermüdliche Begleitung auf diesem Weg. Wir freuen uns auf alles, was noch kommt – gemeinsam wachsen!",
+      name: "Mark Marku",
+      role: "Geschäftsführung",
+      avatar: Mark,
+    },
+    {
+      quote:
+        "Wir sind super zufrieden mit dem Ergebnis. Web Austria hat für uns einen modernen Onlineshop erstellt, der perfekt zu unserer Marke passt. Die Zusammenarbeit war unkompliziert und professionell – alles lief reibungslos. Besonders stark war die SEO-Strategie: Unsere Sichtbarkeit bei Google ist seit dem Relaunch deutlich gestiegen. Danke für die tolle Arbeit!",
+      name: "Fisnik Gjikokaj",
+      role: "Geschäftsführung",
+      avatar: Ekena,
+    },
+    {
+      quote:
+        "Unsere Investition in eine Website durch Web-Austria hat sich mehr als ausgezahlt. Zwar liegen die Kosten etwas über dem Durchschnitt, aber der WOW-Effekt unserer neuen Online-Präsenz ist unübertroffen. Unsere Website sticht nun deutlich aus der Masse heraus, ein echter Gewinn für unser Unternehmen.",
+      name: "Jay Gushin",
+      role: "CEO, StraightUp Consulting",
+      avatar: Jay,
+    },
+    {
+      quote:
+        "Bis zu unserer Zusammenarbeit mit Web-Austria spiegelte unsere Website nicht wider, was unser Unternehmen einzigartig macht. Erst durch ihre Expertise erkannten wir, wie wichtig eine repräsentative Online-Präsenz ist. Jetzt ist unsere Website sowohl optisch als auch inhaltlich auf einem Top-Niveau und repräsentiert perfekt unsere Werte und unser Angebot.",
+      name: "Claudia Dallinger",
+      role: "CEO, CardSeven GmbH",
+      avatar: Claudia,
+    },
+    {
+      quote:
+        "Als neugegründetes Unternehmen waren wir uns unsicher, welche Schritte für eine erfolgreiche Markenpräsenz notwendig sind. Die Beratung und Umsetzung durch Meriton von Web-Austria war erstklassig. Von unserem Logo bis zur Website wurde alles perfekt realisiert, sodass wir uns optimal am Markt positionieren können.",
+      name: "Michael Tinhof",
+      role: "CEO, Energie Konzept GmbH",
+      avatar: Micheal,
+    },
+    {
+      quote:
+        "Trotz meiner langjährigen Erfahrung in der Branche fehlte es mir an einem erkennbaren Namen, einem Logo und einer Online-Präsenz. Dank Web-Austria habe ich jetzt nicht nur ein einprägsames Branding, sondern auch eine beeindruckende Website. Ich bin zufriedener denn je und fühle mich perfekt aufgestellt für die Zukunft.",
+      name: "Wolfgang Geist",
+      role: "Inhaber, Vienna Local Guide",
+      avatar: Wolf,
+    },
   ];
 
-  const stack = [
-    "React Native","Flutter","Swift","Kotlin","Next.js","Node.js","Firebase","AWS"
-  ];
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const { progress, scrollBy } = useSlider(scrollerRef);
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
   return (
     <>
@@ -52,80 +276,95 @@ const AppEntwicklungWien = () => {
         canonical="https://www.web-austria.at/app-entwicklung-wien/"
       />
       <Head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Was kostet App Entwicklung in Wien?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Die Kosten hängen von Funktionsumfang, Plattformen (iOS/Android/Web), Integrationen und Zeitplan ab. MVPs starten häufig ab ca. 18.000 €; komplexere Apps liegen darüber. Wir erstellen nach einem kurzen Gespräch eine klare, verbindliche Schätzung."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Native App oder Cross‑Platform?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Für maximale Performance und Hardware‑Nutzung empfehlen wir native Entwicklung (Swift/Kotlin). Für schnellere Time‑to‑Market und einheitlichen Code empfehlen wir React Native oder Flutter. Wir beraten abhängig von Use‑Case, Budget und Roadmap."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Wie lange dauert die Entwicklung?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Discovery und Prototyp dauern oft 2–4 Wochen, die Umsetzung eines MVPs 6–12 Wochen. Abhängig vom Umfang und Verfügbarkeit der Inhalte kann die Time‑to‑Market variieren."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Übernehmt ihr Wartung und Updates?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Ja. Wir bieten SLAs, Monitoring, Crashlytics, OS‑ & Security‑Updates sowie Weiterentwicklung auf Basis von Analytics und Nutzerfeedback."
-                }
-              }
-            ]
-          })
-        }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "Was kostet eine App bei euch?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text:
+                      "MVPs starten ab ca. 18.000 €. Nach einem kurzen Call erhalten Sie eine konkrete Schätzung inkl. Roadmap.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Welche Technologien setzt ihr ein?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text:
+                      "React Native, Flutter für Cross-Platform; Swift/Kotlin für Native; Next.js/Node.js für PWAs & Backends.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Wie schnell können wir starten?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Innerhalb von 2 Wochen nach Kickoff – MVP-Sprints ab 8 Wochen.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Ist die Lösung DSGVO-konform?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text:
+                      "Ja, wir setzen auf sichere Authentifizierung, Hosting in der EU und regelmäßige Updates.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Können wir klein anfangen und später erweitern?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text:
+                      "Ja, wir entwickeln modular. Starten Sie klein (MVP) und erweitern Sie nach Bedarf.",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </Head>
 
-      {/* Hero – Sandbox‑Style */}
-      <Section id="hero" bg="bg-gradient-to-b from-white to-blue-50" padding="py-10 md:py-16" innerClassName="relative z-10">
-        {/* Hidden anchor for StickyEmailButton viewport logic */}
+      {/* Hero – Sandbox Hero */}
+      <Section id="hero" bg="bg-gradient-to-b from-white to-blue-50" padding="py-12 md:py-18" innerClassName="relative z-10">
         <div id="hero1" className="sr-only" aria-hidden="true" />
         <div className="text-center max-w-4xl mx-auto">
-          <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-full mb-4">Apps, die genutzt werden – und wirken.</span>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.2] md:leading-[1.35]">
-            App Entwicklung in Wien
-            <span className="block bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">für iOS, Android und Web</span>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.15]">
+            <span className="bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              App Entwicklung in Wien
+            </span>
+            <span className="block text-gray-900 text-2xl md:text-3xl">
+              – Von der Idee bis zum erfolgreichen Launch
+            </span>
           </h1>
-          <p className="mt-4 text-gray-600 md:text-lg">Von der Idee zum produktiven Release: Discovery, Prototyping, Entwicklung, ASO und kontinuierliche Weiterentwicklung – klar, schnell, messbar.</p>
+          <p className="mt-4 text-gray-600 md:text-lg">
+            Individuelle iOS-, Android- und Web-Apps für Unternehmen, die Prozesse digitalisieren, Kunden binden und neue Märkte erschließen.
+          </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
-            <a href="#calendly" className="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition">Kostenloses Erstgespräch</a>
-            <Link href="tel:+436766559798" className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm">
-              Jetzt anrufen
+            <a
+              href="#calendly"
+              className="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition"
+            >
+              Kostenloses Erstgespräch sichern
+            </a>
+            <Link
+              href="/website-kosten#kostenrechner"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/90 backdrop-blur border border-gray-200 text-gray-900 hover:bg-white transition shadow-sm"
+            >
+              Kosten berechnen
             </Link>
-          </div>
-          <p className="mt-3 text-xs text-gray-500">Dauer: ca. 30 Minuten · Online oder persönlich in Wien</p>
-          {/* Quick Links */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            {[
-              { href: "/website-erstellen-lassen-wien/", label: "Website" },
-              { href: "/onlineshop-agentur-in-wien/", label: "Shop" },
-              { href: "/seo-wien/", label: "SEO" },
-              { href: "/ux-agentur-wien/", label: "UI/UX" },
-            ].map((c, i) => (
-              <Link key={i} href={c.href} className="inline-flex items-center px-3 py-1.5 rounded-full text-sm bg-white border border-gray-200 text-gray-800 hover:border-blue-300 hover:text-blue-700 transition">{c.label}</Link>
-            ))}
           </div>
         </div>
 
-        {/* KPIs */}
+        {/* Zahlen & Fakten */}
         <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
           {kpis.map((s, i) => (
             <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
@@ -137,284 +376,242 @@ const AppEntwicklungWien = () => {
         </div>
       </Section>
 
-      {/* Sticky In‑Page Navigation */}
-      <Section id="nav" bg="bg-white" padding="py-0">
-        <div className="sticky top-14 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2">
-              {[
-                { href: "#leistungen", label: "Leistungen" },
-                { href: "#vergleich", label: "Vergleich" },
-                { href: "#prozess", label: "Prozess" },
-                { href: "#mvp", label: "MVP‑Sprint" },
-                { href: "#usecases", label: "Use‑Cases" },
-                { href: "#faq1", label: "FAQ" },
-                { href: "#calendly", label: "Beratung" },
-              ].map((c, i) => (
-                <a key={i} href={c.href} className="inline-flex items-center px-3 py-1.5 rounded-full text-sm bg-white border border-gray-200 text-gray-800 hover:border-blue-300 hover:text-blue-700 transition whitespace-nowrap">
-                  {c.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Trust strip – Branchen in Wien */}
-      <Section id="trust" bg="bg-white" padding="py-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
-            {["Steuerberatung","Bau & Handwerk","Gesundheit","Beratung","Tourismus","E‑Commerce"].map((t, i) => (
-              <span key={i} className="inline-flex items-center px-3 py-1.5 rounded-full text-[13px] bg-white border border-gray-200 text-gray-700">Vertrauen aus {t}</span>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* Vorteile – Sandbox‑Style */}
-      <Section id="vorteile" bg="bg-white" padding="py-14 md:py-20">
+      {/* Warum mit uns entwickeln? – Sandbox #content4 Layout */}
+      <Section id="content4" bg="bg-white" padding="py-14 md:py-20">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Warum mit uns entwickeln?</h2>
-          <p className="mt-3 text-gray-600 md:text-lg">App‑Projekte mit Fokus auf Nutzer, Performance und klare Business‑Ziele.</p>
+          <p className="mt-3 text-gray-600">
+            App Entwicklung Wien mit einem Partner, der Strategie, Design, Technologie und Wachstum vereint – pragmatisch, transparent und skalierbar.
+          </p>
         </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: "User‑zentriert", desc: "UX, Microcopy und Journeys, die Hürden senken und Conversions heben.", tint: "bg-sky-50", icon: "👤" },
-            { title: "Schnell & solide", desc: "Sauberer Code, CI/CD, QA und Monitoring sichern Tempo und Qualität.", tint: "bg-emerald-50", icon: "⚡" },
-            { title: "Planbar", desc: "Transparente Roadmap, feste Meilensteine und realistische Timings.", tint: "bg-indigo-50", icon: "📅" },
-            { title: "Data‑driven", desc: "Events, Funnels und A/B‑Tests für messbares Wachstum.", tint: "bg-amber-50", icon: "📈" },
-            { title: "Sicherheit", desc: "Auth, Rollen, DSGVO, OWASP‑Basics und regelmäßige Updates.", tint: "bg-rose-50", icon: "🔐" },
-            { title: "End‑to‑end", desc: "Discovery bis Betrieb – ein Team, ein Prozess.", tint: "bg-purple-50", icon: "🧩" },
-          ].map((b, i) => (
-            <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
-              <div className={`h-10 w-10 ${b.tint} rounded-lg flex items-center justify-center`}>
-                <span className="text-lg">{b.icon}</span>
+
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          {whyUsContent4.map((s, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div className="h-10 w-10 shrink-0 rounded-full flex items-center justify-center font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                {s.n}
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-gray-900">{b.title}</h3>
-              <p className="mt-2 text-sm text-gray-600">{b.desc}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Leistungen – Sandbox‑Style Cards */}
-      <Section id="leistungen" bg="bg-white" padding="py-14 md:py-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Leistungen</h2>
-          <p className="mt-3 text-gray-600 md:text-lg">Alles, was es für einen erfolgreichen App‑Launch braucht.</p>
-        </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {services.map((s, i) => (
-            <div key={i} className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
-              <div className={`h-10 w-10 ${s.tint} rounded-lg flex items-center justify-center`}>
-                <span className={`text-lg ${s.color}`}>📱</span>
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">{s.title}</h3>
+                <p className="mt-2 text-gray-600 text-sm leading-relaxed">{s.desc}</p>
+                <p className="mt-2 text-sm text-blue-700">{s.note}</p>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-gray-900">{s.title}</h3>
-              <ul className="mt-3 space-y-1 text-gray-700 text-sm">
-                {s.bullets.map((b: string, bi: number) => (
-                  <li key={bi} className="flex items-start gap-2"><span className="text-blue-600">•</span><span>{b}</span></li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
-      </Section>
 
-      {/* Prozess – Sandbox‑Style */}
-      <Section id="prozess" bg="bg-white" padding="py-14 md:py-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">So läuft’s ab</h2>
-          <p className="mt-3 text-gray-600 md:text-lg">Strukturiert, transparent und zügig – mit klaren Meilensteinen.</p>
-        </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {process.map((c, i) => (
-            <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
-              <div className="h-10 w-10 rounded-lg bg-gray-50 flex items-center justify-center text-lg">{c.ico}</div>
-              <h3 className="mt-4 text-lg font-semibold text-gray-900">{c.t}</h3>
-              <p className="mt-2 text-sm text-gray-600">{c.d}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Vergleich – Native vs Cross‑Platform vs PWA */}
-      <Section id="vergleich" bg="bg-white" padding="py-14 md:py-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Welche Technologie passt zu Ihrem Ziel?</h2>
-          <p className="mt-3 text-gray-600 md:text-lg">Kurzvergleich für eine fundierte Entscheidung – Performance, Time‑to‑Market und Wartung.</p>
-        </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {[{
-            title: 'Native (iOS/Android)', color: 'text-indigo-600', tint: 'bg-indigo-50', bullets: ['Max. Performance','Beste Hardware‑Integration','Höchste UX‑Qualität','Getrennte Codebases']
-          },{
-            title: 'Cross‑Platform', color: 'text-sky-600', tint: 'bg-sky-50', bullets: ['Ein Code für iOS/Android','Schnellere Entwicklung','Nahezu native UX','Plugins für Hardware']
-          },{
-            title: 'PWA (Web‑App)', color: 'text-emerald-600', tint: 'bg-emerald-50', bullets: ['Installierbar + Offline','SEO‑Vorteile','Geringere Store‑Hürden','Ideal für Portale']
-          }].map((c, i) => (
-            <div key={i} className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
-              <div className={`h-10 w-10 ${c.tint} rounded-lg flex items-center justify-center`}>
-                <span className={`text-lg ${c.color}`}>⚙️</span>
-              </div>
-              <h3 className="mt-4 text-lg font-semibold text-gray-900">{c.title}</h3>
-              <ul className="mt-3 space-y-1 text-gray-700 text-sm">
-                {c.bullets.map((b, bi) => (
-                  <li key={bi} className="flex items-start gap-2"><span className="text-blue-600">•</span><span>{b}</span></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Tech‑Stack badges */}
-      <Section id="stack" bg="bg-white" padding="pb-0 pt-0 md:pt-0">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
-            {stack.map((t, i) => (
-              <span key={i} className="inline-flex items-center px-3 py-1.5 rounded-full text-sm bg-gray-50 border border-gray-200 text-gray-800">{t}</span>
-            ))}
+        <div className="mt-10 bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center">
+          <h3 className="text-xl font-semibold text-gray-900">Bereit für App Entwicklung in Wien?</h3>
+          <p className="mt-2 text-gray-600">Lassen Sie uns in einem kostenlosen Beratungsgespräch über Ihr Projekt sprechen.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <a href="#calendly" className="px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700">Kostenlose Beratung buchen</a>
+            <a href="/kontakt" className="px-5 py-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-50">Angebot anfordern</a>
           </div>
         </div>
       </Section>
 
-      {/* Projekte – Referenzen */}
-      <ProjectsSlider />
+      {/* Unser Prozess – Layout aus Sandbox #unserprozess1 (nur hier angewandt) */}
+      <Section id="prozess" bg="bg-[#F5F7FB]" padding="py-12 md:py-16">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">Unser Prozess</h2>
+          <p className="mt-3 text-gray-600">Von der Idee zum Launch – transparent in 4 Schritten.</p>
+        </div>
 
-      {/* MVP Sprint – Risikoarm starten */}
-      <Section id="mvp" bg="bg-white" padding="py-14 md:py-20">
-        <div className="rounded-2xl bg-[#0B1220] text-white overflow-hidden">
-          <div className="relative p-6 md:p-10">
-            <div className="absolute -top-20 -left-16 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
-            <div className="absolute -bottom-20 -right-16 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
-            <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs text-indigo-100/90">Pilot</span>
-                <h2 className="mt-3 text-3xl md:text-4xl font-semibold leading-tight">MVP‑Sprint in 4 Wochen</h2>
-                <p className="mt-3 text-indigo-100/90">Discovery, klickbarer Prototyp, priorisierte Roadmap und belastbare Kostenschätzung. Danach entscheiden Sie: weiterbauen oder stoppen.</p>
-                <ul className="mt-4 space-y-2 text-indigo-100/90 text-sm">
-                  {['Zielbild & Use‑Cases','Interaktive High‑Fidelity‑Screens','Technischer Lösungsentwurf','Budget + Timeline mit Meilensteinen'].map((b,i)=>(
-                    <li key={i} className="flex gap-2 items-start"><span className="text-blue-300 mt-1">•</span><span>{b}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                  <p className="text-sm text-indigo-100/80">Ideal für Startups & Mittelstand in Wien</p>
-                  <p className="mt-2 text-3xl font-bold">Fixpreis‑Pilot</p>
-                  <p className="mt-1 text-indigo-100/80 text-sm">Unverbindliches Angebot im Erstgespräch</p>
-                  <div className="mt-5 flex gap-3">
-                    <a href="#calendly" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700">Kostenloses Erstgespräch</a>
-                    <Link href="/kontakt" className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-white/20">Infos anfordern</Link>
+        {/* Steps nach Sandbox-Stil (horizontale Steps mit Nummern) */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+          {process.map((step, idx) => (
+            <div key={idx} className="text-center">
+              {/* Verbinderlinie auf großen Screens */}
+              <div className="hidden lg:block h-0.5 bg-gray-200 relative mx-6 mb-8">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                  <div className={`h-12 w-12 rounded-full ${processColors[idx]} text-white flex items-center justify-center text-lg font-semibold shadow`}>
+                    {idx + 1}
                   </div>
                 </div>
               </div>
+              {/* Nummer auf kleinen/mittleren Screens */}
+              <div className="lg:hidden flex justify-center mb-4">
+                <div className={`h-10 w-10 rounded-full ${processColors[idx]} text-white flex items-center justify-center text-base font-semibold shadow`}>
+                  {idx + 1}
+                </div>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900">{step.t}</h3>
+              <p className="mt-2 text-gray-600 text-sm leading-relaxed">{step.d}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Branchen & Use Cases – Hingucker Block */}
+      <Section id="usecases" bg="bg-white" padding="py-14 md:py-20">
+        <div className="rounded-3xl bg-[#0B1220] text-white overflow-hidden relative">
+          <div className="absolute -top-24 -left-16 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
+          <div className="absolute -bottom-24 -right-16 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
+          <div className="relative z-10 px-4 md:px-8 lg:px-10 py-12 md:py-16">
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="inline-flex items-center gap-2 text-[12px] tracking-wide bg-white/10 text-indigo-100 border border-white/10 px-3 py-1 rounded-full">Branchen & Use‑Cases</span>
+              <h2 className="mt-3 text-3xl md:text-5xl font-extrabold leading-tight">Typische Use‑Cases in Wien</h2>
+              <p className="mt-3 text-indigo-100/90 md:text-lg">App Entwicklung in Wien mit klarem Business‑Nutzen: Wahre Beispiele, messbare Effekte und kurze Time‑to‑Market.</p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
+              {useCases.map((c, i) => (
+                <article key={i} className="rounded-2xl bg-white text-gray-900 border border-white/10 shadow-[0_10px_28px_rgba(8,12,32,0.25)] p-6 hover:shadow-[0_16px_40px_rgba(8,12,32,0.35)] transition flex flex-col h-full">
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-lg bg-indigo-50 flex items-center justify-center text-lg">{c.icon}</div>
+                    <h3 className="text-lg font-semibold">{c.title}</h3>
+                  </div>
+                  <p className="mt-3 text-sm text-gray-700 leading-relaxed h-[72px] md:h-[64px] overflow-hidden">{c.desc}</p>
+                  {Array.isArray((c as any).bullets) && (
+                    <ul className="mt-4 list-disc pl-5 space-y-1.5 text-sm text-gray-700 marker:text-blue-600">
+                      {(c as any).bullets.map((b: string, bi: number) => (
+                        <li key={bi}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="mt-auto pt-5 flex flex-wrap gap-2">
+                    <a href="#calendly" className="inline-flex items-center px-3 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-sm">Jetzt planen</a>
+                    <Link href="/website-kosten#kostenrechner" className="inline-flex items-center px-3 py-2 rounded-lg bg-white border border-gray-300 text-gray-900 hover:bg-gray-50 text-sm">Kosten berechnen</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8 text-center">
+              <p className="text-indigo-100/90">Nicht sicher, welcher Use‑Case passt? Wir beraten Sie unverbindlich – online oder direkt in Wien.</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
+                <a href="#calendly" className="px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700">Kostenloses Erstgespräch</a>
+                <Link href="/kontakt" className="px-5 py-3 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-white/20">Beispielprojekt anfragen</Link>
+              </div>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* Testimonials – kompakt */}
-      <Section id="testimonials" bg="bg-white" padding="py-14 md:py-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <p className="uppercase text-sm text-gray-500">Testimonials</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Was unsere Kund:innen sagen</h2>
+      {/* Kundenstimmen – Slider (wie Sandbox) */}
+      <Section id="testimonials" bg="bg-[#F5F7FB]" padding="py-12 md:py-16">
+        <div className="text-center mb-6 md:mb-8 max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">Was unsere Kunden sagen</h2>
+          <p className="mt-3 text-gray-600">Nehmen Sie uns nicht beim Wort – hier sprechen unsere Kund:innen.</p>
         </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[{
-            quote: 'Klare Roadmap, starke Umsetzung und eine App, die wirklich genutzt wird – genau das, was wir gebraucht haben.',
-            name: 'Mark Marku', role: 'Geschäftsführung', avatar: Mark
-          },{
-            quote: 'Prozess von A–Z durchdacht. Qualität, Tempo und Kommunikation top – sehr empfehlenswert.',
-            name: 'Fisnik Gjikokaj', role: 'Geschäftsführung', avatar: Ekena
-          }].map((t, i) => (
-            <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
-              <p className="text-gray-800">“{t.quote}”</p>
-              <div className="flex items-center gap-3 mt-4">
-                <Image src={t.avatar} alt={t.name} width={48} height={48} className="rounded-sm" />
-                <div>
-                  <p className="font-medium">{t.name}</p>
-                  <p className="text-sm text-gray-600">{t.role}</p>
+        <div className="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <button
+            aria-label="Vorherige Bewertungen"
+            onClick={() => scrollBy(-420)}
+            className={`hidden md:flex items-center justify-center absolute -left-1 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-white shadow hover:bg-gray-50 ${
+              progress.canLeft ? "opacity-100" : "opacity-40 pointer-events-none"
+            }`}
+          >
+            <span className="sr-only">Zurück</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-gray-800"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button
+            aria-label="Nächste Bewertungen"
+            onClick={() => scrollBy(420)}
+            className={`hidden md:flex items-center justify-center absolute -right-1 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-white shadow hover:bg-gray-50 ${
+              progress.canRight ? "opacity-100" : "opacity-40 pointer-events-none"
+            }`}
+          >
+            <span className="sr-only">Weiter</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-gray-800"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <div
+            ref={scrollerRef}
+            className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 snap-x snap-mandatory overscroll-x-contain no-scrollbar drag-scroll"
+            style={{ touchAction: "pan-x" }}
+          >
+            {testimonials.map((t, i) => (
+              <article
+                key={i}
+                className="snap-start shrink-0 w-[88vw] sm:w-[82vw] md:w-[420px] lg:w-[460px] bg-white rounded-xl shadow-sm border border-gray-100 p-5 md:p-6"
+              >
+                <Image src={Stars} alt="Bewertung: 5 Sterne" width={100} height={20} />
+                <p className="mt-4 text-gray-700 text-sm md:text-base leading-relaxed">“{t.quote}”</p>
+                <div className="flex items-center gap-3 mt-6">
+                  <Image src={t.avatar} alt={t.name} width={44} height={44} className="rounded-full object-cover" />
+                  <div>
+                    <p className="font-medium text-gray-900">{t.name}</p>
+                    <p className="text-gray-500 text-sm">{t.role}</p>
+                  </div>
                 </div>
-              </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-3 mx-auto max-w-4xl">
+            <div className="relative h-1.5 bg-gray-200 rounded-full overflow-hidden">
+              <div
+                className="absolute top-0 bottom-0 bg-blue-600 rounded-full transition-all"
+                style={{
+                  width: `${Math.max(8, progress.sizePct * 100)}%`,
+                  left: `${progress.pct * (100 - Math.max(8, progress.sizePct * 100))}%`,
+                }}
+              />
             </div>
-          ))}
+          </div>
+
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#F5F7FB] to-transparent hidden md:block" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#F5F7FB] to-transparent hidden md:block" />
+        </div>
+      </Section>
+
+      {/* Finaler Call to Action – Sandbox CTA Box */}
+      <Section id="cta" bg="bg-white" padding="py-14 md:py-20">
+        <div className="rounded-2xl bg-gray-50 border border-gray-200 p-6 md:p-8 text-center">
+          <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">Bereit, Ihre App-Idee umzusetzen?</h2>
+          <p className="mt-2 text-gray-600">Sichern Sie sich ein kostenloses Erstgespräch – online oder direkt in Wien.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <a href="#calendly" className="px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700">Jetzt Termin buchen</a>
+            <Link href="/website-kosten#kostenrechner" className="px-5 py-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-50">Kosten berechnen</Link>
+          </div>
         </div>
       </Section>
 
       {/* Calendly Booking – Sandbox Widget */}
       <CalendlyBooking2 id="calendly" />
 
-      {/* Abschluss‑CTA */}
-      <Section id="cta" bg="bg-white" padding="py-16">
-        <div className="rounded-2xl bg-gray-50 border border-gray-200 p-6 md:p-8">
-          <div className="md:flex items-center justify-between gap-6">
-            <p className="text-lg md:text-2xl text-gray-900">Lassen Sie uns Ihre App gemeinsam auf den Markt bringen – effizient und messbar.</p>
-            <div className="mt-4 md:mt-0 flex gap-3">
-              <a href="#calendly" className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition">Kostenlose Beratung</a>
-              <Link href="/kontakt" className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white border border-gray-200 text-gray-900 hover:bg-gray-50 transition">Kontakt</Link>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Use Cases – lokalisiert Wien */}
-      <Section id="usecases" bg="bg-white" padding="py-14 md:py-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Typische Use‑Cases in Wien</h2>
-          <p className="mt-3 text-gray-600 md:text-lg">Vom Startup‑MVP bis zur Unternehmensapp – wir bringen Ideen schnell in die Hände Ihrer Nutzer.</p>
-        </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { t: "Startup MVP", d: "Schnelle Marktreife mit kleinem, messbarem Funktionsumfang.", icon: "🚀" },
-            { t: "Unternehmens‑App", d: "Interne Prozesse digitalisieren: Offline, Rollen, SSO.", icon: "🏢" },
-            { t: "E‑Commerce App", d: "Produktkatalog, Warenkorb, Payment & Push‑Kampagnen.", icon: "🛒" },
-            { t: "Gesundheitswesen", d: "Terminbuchung, Dokumentation, DSGVO & Sicherheitskonzept.", icon: "🏥" },
-            { t: "Immobilien", d: "Objektsuche, Exposés, Besichtigungen & Lead‑Flows.", icon: "🏠" },
-            { t: "Bildung & Kurse", d: "Lernen mobil: Inhalte, Tests, Zertifikate, Gamification.", icon: "🎓" },
-          ].map((c, i) => (
-            <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
-              <div className="h-10 w-10 rounded-lg bg-gray-50 flex items-center justify-center text-lg">{c.icon}</div>
-              <h3 className="mt-4 text-lg font-semibold text-gray-900">{c.t}</h3>
-              <p className="mt-2 text-sm text-gray-600">{c.d}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* FAQ – Light Variant inspiriert aus Sandbox */}
+      {/* FAQ – Sandbox Accordion */}
       <section id="faq1" className="bg-[#F6F7FB]">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-14 md:py-20">
-          <div className="text-center max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
+          <div className="text-center mb-8 md:mb-10">
             <span className="inline-block text-[11px] tracking-wide bg-black text-white/90 px-3 py-1 rounded-full mb-3">FAQ</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Häufige Fragen zur App Entwicklung in Wien</h2>
-            <p className="mt-3 text-gray-600 md:text-lg">Kurz & klar – damit Sie schnell entscheiden können.</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900">Kurz & klar</h2>
           </div>
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul className="space-y-4">
             {[
-              { q: "Was kostet eine App?", a: "MVPs starten oft ab ~18.000 €. Nach einem kurzen Call erhalten Sie eine präzise Schätzung inkl. Roadmap." },
-              { q: "Welche Technologien nutzt ihr?", a: "React Native/Flutter für Cross‑Platform, Swift/Kotlin für Native; Next.js/Node für PWAs & Backends." },
-              { q: "Wie kommt die App in die Stores?", a: "Wir übernehmen Store‑Listing, Screenshots, Text, Versionierung und optimieren via ASO für bessere Sichtbarkeit." },
-              { q: "Wie trackt ihr Erfolg?", a: "Events, Funnels, Crashlytics und optional A/B‑Tests – Entscheidungen auf Basis von Daten statt Bauchgefühl." },
-              { q: "Bietet ihr Wartung?", a: "Ja. SLA, Monitoring, Security‑Updates und iterative Weiterentwicklung – langfristig betreut aus Wien." },
-              { q: "Kann ich klein starten?", a: "Ja. Gemeinsam definieren wir den kleinst sinnvollen Umfang (MVP) – schnell am Markt, rasch Feedback." },
-            ].map((f, i) => (
-              <div key={i} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-gray-900">{f.q}</h3>
-                <p className="mt-2 text-sm text-gray-600">{f.a}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center">
-            <p className="text-gray-600">Lassen Sie uns in einem kostenlosen Beratungsgespräch über Ihr Projekt sprechen.</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <a href="#calendly" className="px-5 py-3 rounded-xl text-white bg-blue-600 hover:bg-blue-700">Kostenlose Beratung buchen</a>
-              <Link href="/kontakt" className="px-5 py-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-50">Angebot anfordern</Link>
-            </div>
-          </div>
+              { q: "Was kostet eine App bei euch?", a: "MVPs starten ab ca. 18.000 €. Nach einem kurzen Call erhalten Sie eine konkrete Schätzung inkl. Roadmap." },
+              { q: "Welche Technologien setzt ihr ein?", a: "React Native, Flutter für Cross-Platform; Swift/Kotlin für Native; Next.js/Node.js für PWAs & Backends." },
+              { q: "Wie schnell können wir starten?", a: "Innerhalb von 2 Wochen nach Kickoff – MVP-Sprints ab 8 Wochen." },
+              { q: "Ist die Lösung DSGVO-konform?", a: "Ja, wir setzen auf sichere Authentifizierung, Hosting in der EU und regelmäßige Updates." },
+              { q: "Können wir klein anfangen und später erweitern?", a: "Ja, wir entwickeln modular. Starten Sie klein (MVP) und erweitern Sie nach Bedarf." },
+            ].map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <li key={idx}>
+                  <div className={`rounded-2xl overflow-hidden border transition ${isOpen ? "border-transparent shadow-[0_6px_20px_rgba(0,0,0,0.08)]" : "border-gray-200"}`}>
+                    <button
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      className={`w-full text-left px-5 py-4 flex items-center justify-between gap-3 transition-colors ${
+                        isOpen ? "bg-gradient-to-r from-blue-600 to-indigo-500 text-white" : "bg-white"
+                      }`}
+                    >
+                      <span className="text-base md:text-lg font-semibold">{item.q}</span>
+                      <span className={`h-8 w-8 inline-flex items-center justify-center rounded-full border ${isOpen ? "border-white/20" : "border-gray-300"}`}>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" className={isOpen ? "rotate-45 transition" : "transition"}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 5v14M5 12h14"/></svg>
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="bg-white px-5 pt-3 pb-5 text-gray-700 text-sm md:text-base leading-relaxed">{item.a}</div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
+
       {/* Page‑level sticky email CTA */}
       <StickyBottomCTA href="#calendly" label="Kostenloses Erstgespräch" />
       <StickyEmailButton email="hallo@web-austria.at" />

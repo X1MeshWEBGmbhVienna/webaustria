@@ -75,6 +75,7 @@ const Footer: React.FC<FooterProps> = ({ reopenCookieBanner }) => {
             <ul className="space-y-2 text-indigo-100/90">
               <li><Link className="hover:text-white transition text-base" href="/website-erstellen-lassen-wien/">Webseite erstellen</Link></li>
               <li><Link className="hover:text-white transition text-base" href="/app-entwicklung-wien/">App Entwicklung</Link></li>
+              <li><Link className="hover:text-white transition text-base" href="/crm-system/">CRM System</Link></li>
               <li><Link className="hover:text-white transition text-base" href="/onlineshop-agentur-in-wien/">Online Shop</Link></li>
               <li><Link className="hover:text-white transition text-base" href="/ux-agentur-wien/">UI/UX</Link></li>
               <li><Link className="hover:text-white transition text-base" href="/seo-wien/">SEO</Link></li>
