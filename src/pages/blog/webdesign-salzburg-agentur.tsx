@@ -170,7 +170,6 @@ line-height: 180%;">
     "Webdesign in Salzburg – Grundlagen, Trends und regionale Besonderheiten",
   metaDescription:
     "Was macht gutes Webdesign in Salzburg aus? Ein Blick auf lokale SEO-Faktoren, Mehrsprachigkeit und praxisnahe Tipps für Unternehmen, die online sichtbar werden wollen.",
-  content: "",
 };
 
 export default function WebdesignOesterreich() {

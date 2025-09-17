@@ -34,7 +34,7 @@ import designImage from "../../public/assets/images/design.png";
 import marketingImage from "../../public/assets/images/marketing.png";
 import Head from "next/head";
 import StickyBottomCTA from "../components/StickyBottomCTA";
-import Seo from "../components/Seo";
+import SeoMeta from "../components/Seo";
 import { GetServerSideProps } from "next";
 import CalendlyPopup from "@/components/CalendlyPopup";
 import { useRouter } from "next/router";
@@ -265,7 +265,7 @@ Unsere Ergebnisse sprechen für sich. Schau dir an, wie wir geholfen haben. Wir 
 
   return (
     <>
-      <Seo
+      <SeoMeta
         title="SEO-Agentur Wien | Web Austria"
         description="Steigere die Sichtbarkeit deiner Marke mit unserer SEO-Agentur in Wien. Individuelle Lösungen für mehr Leads."
         canonical="https://www.web-austria.at/seo-wien/"
