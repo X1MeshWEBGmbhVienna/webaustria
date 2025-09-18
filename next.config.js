@@ -13,9 +13,6 @@ const backendHost = isDev
 module.exports = {
   reactStrictMode: true,
   trailingSlash: true,
-  // Silence workspace root inference warning by explicitly setting tracing root
-  outputFileTracingRoot: __dirname,
-
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "www.web-austria.at" },
