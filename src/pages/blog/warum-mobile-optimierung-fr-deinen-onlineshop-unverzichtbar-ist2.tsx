@@ -57,7 +57,7 @@ const blog: BlogData = {
     <br>
     <h3 id="sec-zahlen"><strong>Mobile Commerce in Zahlen</strong></h3>
     <p>
-      Studien zeigen: Ein um 0,1 s schnellerer Shop steigert Conversion‑Rates messbar. Gleichzeitig steigen die Absprungraten bei Ladezeiten über 3 Sekunden stark an. Investitionen in Mobile‑Optimierung zahlen sich daher unmittelbar aus. Sieh dir unsere <a href="/referenzen" class="underline">Projekte</a> an oder starte direkt mit einem <a href="/create-blog" class="underline">Content‑Briefing</a> für deinen Shop.
+      Studien zeigen: Ein um 0,1 s schnellerer Shop steigert Conversion‑Rates messbar. Gleichzeitig steigen die Absprungraten bei Ladezeiten über 3 Sekunden stark an. Investitionen in Mobile‑Optimierung zahlen sich daher unmittelbar aus. Sieh dir unsere <a href="/referenzen" class="underline">Projekte</a> an oder starte direkt mit einem <a href="/kontakt" class="underline">Content‑Briefing</a> für deinen Shop.
     </p>
     <br>
     <hr />

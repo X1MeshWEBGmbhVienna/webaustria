@@ -18,6 +18,7 @@ import CostCalculator from "../components/CostCalculator";
 import ProjectsSlider from "../components/ProjectsSlider";
 import { getYouTubeId } from "../../utils/youtube";
 import YouTubePreview from "../components/YouTubePreview";
+import { getLatestBlogPosts, resolveBlogImage } from "../data/blogPosts";
 interface BlogPost {
   id: number;
   title: string;
@@ -1123,13 +1124,9 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
             {latestBlogPosts && latestBlogPosts.length > 0 ? (
               <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
                 {latestBlogPosts.map((post) => {
-                  const imageSrc = post.image || (post.images && post.images[0]) || "";
-                  const src =
-                    imageSrc.startsWith("http") || imageSrc.startsWith("/")
-                      ? imageSrc
-                      : imageSrc
-                      ? `https://backend.web-austria.at${imageSrc}`
-                      : "/assets/images/blog11.png";
+                  const imageSrc = resolveBlogImage(
+                    post.image || (post.images && post.images[0])
+                  );
 
                   const href = post.slug
                     ? `/blog/${post.slug}`
@@ -1138,9 +1135,15 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
                   return (
                     <Link key={`${post.id}-${post.slug || post.title}`} href={href} passHref>
                       <article className="group bg-white rounded-xl border border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.06)] overflow-hidden hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition">
-                        {src && (
+                        {imageSrc && (
                           <div className="relative h-[200px] md:h-[220px]">
-                            <Image src={src} alt={post.title} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+                            <Image
+                              src={imageSrc}
+                              alt={post.title}
+                              fill
+                              className="object-cover"
+                              sizes="(min-width: 768px) 33vw, 100vw"
+                            />
                           </div>
                         )}
                         <div className="p-5">
@@ -1602,21 +1605,16 @@ const Sandbox: NextPage<SandboxProps> = ({ latestBlogPosts }) => {
 export default Sandbox;
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  try {
-    const res = await fetch("https://backend.web-austria.at/api/blogs");
-    if (!res.ok) throw new Error(`Failed to fetch blogs: ${res.status}`);
-    const data: BlogPost[] = await res.json();
-    const latestBlogPosts = (Array.isArray(data) ? data : [])
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 3);
+  const latestBlogPosts = getLatestBlogPosts(3).map((post) => ({
+    id: post.id,
+    title: post.title,
+    date: post.date,
+    slug: post.slug,
+    image: post.image,
+    category: post.category,
+  }));
 
-    return {
-      props: { latestBlogPosts },
-    };
-  } catch (e) {
-    console.error("Error fetching blogs for sandbox:", e);
-    return {
-      props: { latestBlogPosts: [] },
-    };
-  }
+  return {
+    props: { latestBlogPosts },
+  };
 };

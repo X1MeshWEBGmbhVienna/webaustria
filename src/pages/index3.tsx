@@ -9,6 +9,7 @@ import CalendlyBooking from "../components/CalendlyBooking";
 import BlogSlider from "../components/BlogSlider";
 import { getYouTubeId } from "../../utils/youtube";
 import { useState, type ReactNode } from "react";
+import { getLatestBlogPosts } from "../data/blogPosts";
 
 const StickyEmailButton = dynamic(() => import("../components/StickyEmailButton"), { ssr: false });
 
@@ -741,47 +742,16 @@ const Index3 = ({ latestPosts = [] as LatestPost[] }: { latestPosts: LatestPost[
 };
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const fallbackPosts: LatestPost[] = [
-    {
-      id: "static-1",
-      title: "Webdesign Salzburg",
-      slug: "webdesign-salzburg-agentur",
-      date: "2025-08-18T00:00:00.000Z",
-      category: "Allgemein",
-      images: ["/assets/images/blog-22.png"],
-    },
-    {
-      id: "static-2",
-      title: "Was ist Webdesign?",
-      slug: "was-ist-webdesign",
-      date: "2025-07-25",
-      category: "Allgemein",
-      image: "/assets/images/blogwas.png",
-    },
-    {
-      id: "static-3",
-      title: "Webdesign Österreich",
-      slug: "webdesign-oesterreich",
-      date: "2025-07-10",
-      category: "Allgemein",
-      image: "/assets/images/blog11.png",
-    },
-  ];
+  const latestPosts = getLatestBlogPosts(6).map((post) => ({
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    date: post.date,
+    category: post.category,
+    image: post.image,
+  }));
 
-  try {
-    const res = await fetch("https://backend.web-austria.at/api/blogs");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data: LatestPost[] = await res.json();
-    const normalized = (Array.isArray(data) ? data : [])
-      .filter((p) => p && p.title && p.date)
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 6);
-    return { props: { latestPosts: normalized.length ? normalized : fallbackPosts } };
-  } catch (e) {
-    console.error("Error fetching blogs:", e);
-    return { props: { latestPosts: fallbackPosts } };
-  }
+  return { props: { latestPosts } };
 };
 
 export default Index3;
-

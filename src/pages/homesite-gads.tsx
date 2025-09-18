@@ -35,6 +35,7 @@ import Cert3 from "../../public/assets/images/new-kmu.svg";
 import Cert4 from "../../public/assets/images/cert44.svg";
 import Mark from "../../public/assets/images/marku1.png";
 import Mark1 from "../../public/assets/images/mark-logo.svg";
+import { getLatestBlogPosts } from "../data/blogPosts";
 
 const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
   type ServiceKey =
@@ -1380,38 +1381,14 @@ const generateSlug = (title: any) => {
     .replace(/[^\w-]+/g, "");
 };
 
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  content: string;
-}
-
 export const getServerSideProps: GetServerSideProps = async () => {
-  try {
-    const response = await fetch(`https://backend.web-austria.at/api/blogs`);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch blogs: ${response.status}`);
-    }
-    const latestPostsData: BlogPost[] = await response.json();
+  const latestPosts = getLatestBlogPosts(2);
 
-    const latestPosts = latestPostsData
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 2);
-
-    return {
-      props: {
-        latestPosts,
-      },
-    };
-  } catch (error) {
-    console.error("Error fetching blogs:", error);
-    return {
-      props: {
-        latestPosts: [], // Fallback: No blogs available
-      },
-    };
-  }
+  return {
+    props: {
+      latestPosts,
+    },
+  };
 };
 
 export default Home;

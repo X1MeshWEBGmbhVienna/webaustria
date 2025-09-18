@@ -9,8 +9,6 @@ export default function Document() {
         {/** Removed tracker preconnects (GTM/Hotjar/Facebook) to avoid preloading before consent */}
         <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="" />
         <link rel="dns-prefetch" href="//assets.calendly.com" />
-        <link rel="preconnect" href="https://backend.web-austria.at" crossOrigin="" />
-        <link rel="dns-prefetch" href="//backend.web-austria.at" />
         
       </Head>
       <body>

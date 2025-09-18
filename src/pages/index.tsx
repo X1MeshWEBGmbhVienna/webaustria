@@ -43,6 +43,7 @@ import Cert3 from "../../public/assets/images/new-kmu.svg";
 import Cert4 from "../../public/assets/images/cert44.svg";
 import Mark from "../../public/assets/images/marku1.png";
 import Mark1 from "../../public/assets/images/mark-logo.svg";
+import { getLatestBlogPosts } from "../data/blogPosts";
 
 const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
   type ServiceKey =
@@ -108,16 +109,6 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
     { title: "E-Commerce", image: "/assets/images/e-commerce.png" },
     { title: "Immobilien", image: "/assets/images/immobilien.png" },
   ];
-
-  const staticPost = {
-    id: 0,
-    title: "Webdesign Österreich",
-    slug: "webdesign-oesterreich",
-    date: "2025-07-14",
-    category: "Entwicklung",
-    image: "/assets/images/blog11.png", // Local asset path!
-    excerpt: "Warum gutes Design für Unternehmen unverzichtbar ist...",
-  };
 
   const serviceDetails = {
     Webentwicklung: {
@@ -1161,22 +1152,13 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8">
                 {latestPosts.map((post: any) => {
-                  // normalize one image field for rendering
                   const imageSrc: string =
                     post.image || (post.images && post.images[0]) || "";
-
-                  // robust href: prefer explicit slug; fallback to generated slug
-                  const href = post.slug
-                    ? `/blog/${post.slug}`
-                    : post.id === 0
-                    ? "/blog/webdesign-salzburg-agentur"
-                    : `/blog/${generateSlug(post.title)}`;
-
-                  // build final src (backend vs local)
+                  const href = post.slug ? `/blog/${post.slug}` : "/blog";
                   const src =
                     imageSrc.startsWith("http") || imageSrc.startsWith("/")
                       ? imageSrc
-                      : `https://backend.web-austria.at${imageSrc}`;
+                      : `/${imageSrc}`;
 
                   return (
                     <Link
@@ -1236,72 +1218,14 @@ const Home: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
   );
 };
 
-const generateSlug = (title: any) => {
-  return title
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/[^\w-]+/g, "");
-};
-
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  content: string;
-}
-
 export const getServerSideProps: GetServerSideProps = async () => {
-  const staticPost = {
-    id: 0,
-    title: "Webdesign Salzburg",
-    slug: "webdesign-salzburg-agentur",
-    date: "2025-08-18T00:00:00.000Z",
-    category: "Allgemein",
-    images: ["/assets/images/blog-22.png"],
-    excerpt:
-      "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
+  const latestPosts = getLatestBlogPosts(2);
+
+  return {
+    props: {
+      latestPosts,
+    },
   };
-  const staticPost2 = {
-    id: -1,
-    title: "Was ist Webdesign?",
-    slug: "was-ist-webdesign",
-    date: "2025-07-25",
-    category: "Allgemein",
-    image: "/assets/images/blogwas.png",
-    excerpt:
-      "Was genau bedeutet Webdesign und warum ist es für moderne Unternehmen so entscheidend? In diesem Beitrag klären wir die Grundlagen.",
-  };
-
-  try {
-    const response = await fetch(`https://backend.web-austria.at/api/blogs`);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch blogs: ${response.status}`);
-    }
-    const latestPostsData: BlogPost[] = await response.json();
-
-    // Sort backend posts and pick only the newest one
-    const latestBackendPost = latestPostsData.sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-    )[0];
-
-    const latestPosts = latestBackendPost
-      ? [staticPost, staticPost2]
-      : [staticPost];
-
-    return {
-      props: {
-        latestPosts,
-      },
-    };
-  } catch (error) {
-    console.error("Error fetching blogs:", error);
-    return {
-      props: {
-        latestPosts: [staticPost],
-      },
-    };
-  }
 };
 
 export default Home;

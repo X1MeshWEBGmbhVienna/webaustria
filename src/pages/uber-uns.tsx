@@ -9,6 +9,7 @@ import Head from "next/head";
 import Seo from "../components/Seo";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
+import { getLatestBlogPosts, resolveBlogImage } from "../data/blogPosts";
 const AboutUs: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
   return (
     <>
@@ -200,20 +201,18 @@ const AboutUs: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
             <p className="text-gray-500">Keine Beiträge verfügbar.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8">
-              {latestPosts.map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/blog/${generateSlug(post.title)}`}
-                  passHref
-                >
-                  <div className="bg-white  md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
-                    <Image
-                      src={`https://backend.web-austria.at${post.image}`}
-                      alt={post.title}
-                      className="mb-5"
-                      width={600}
-                      height={500}
-                    />
+              {latestPosts.map((post) => {
+                const slug = post.slug || generateSlug(post.title);
+                return (
+                  <Link key={post.id} href={`/blog/${slug}`} passHref>
+                    <div className="bg-white  md:py-0 py-4 transition-shadow duration-300 ease-in-out cursor-pointer">
+                      <Image
+                        src={resolveBlogImage(post.image)}
+                        alt={post.title}
+                        className="mb-5"
+                        width={600}
+                        height={500}
+                      />
                     <div className="text-sm text-gray-500 mb-2 space-y-2 md:space-y-0 space-x-2">
                       <button className="border border-gray-500 rounded-full px-5 py-3 md:px-4 md:py-2">
                         {new Date(post.date).toLocaleDateString("en-US", {
@@ -229,9 +228,10 @@ const AboutUs: NextPage<{ latestPosts: any[] }> = ({ latestPosts }) => {
                     <p className="md:text-2xl text-lg font-normal mb-3">
                       {post.title}
                     </p>
-                  </div>
-                </Link>
-              ))}
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           )}
           {/* 'See All' Button for Mobile */}
@@ -255,37 +255,13 @@ const generateSlug = (title: any) => {
     .replace(/[^\w-]+/g, "");
 };
 
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  content: string;
-}
-
 export const getServerSideProps: GetServerSideProps = async () => {
-  try {
-    const response = await fetch(`https://backend.web-austria.at/api/blogs`);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch blogs: ${response.status}`);
-    }
-    const latestPostsData: BlogPost[] = await response.json();
+  const latestPosts = getLatestBlogPosts(2);
 
-    const latestPosts = latestPostsData
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 2);
-
-    return {
-      props: {
-        latestPosts,
-      },
-    };
-  } catch (error) {
-    console.error("Error fetching blogs:", error);
-    return {
-      props: {
-        latestPosts: [], // Fallback: No blogs available
-      },
-    };
-  }
+  return {
+    props: {
+      latestPosts,
+    },
+  };
 };
 export default AboutUs;

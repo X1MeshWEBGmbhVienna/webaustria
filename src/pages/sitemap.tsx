@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import Link from "next/link";
 import { GetServerSideProps } from "next";
+import { sortedBlogPosts } from "../data/blogPosts";
 
 type Props = {
   pages: string[];
@@ -77,23 +78,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async () => {
     }
   };
 
-  const getStaticBlogRoutes = (): string[] => {
-    try {
-      const dir = path.join(process.cwd(), "src", "pages", "blog");
-      const files = fs
-        .readdirSync(dir)
-        .filter((f) => f.endsWith(".tsx"))
-        .filter((f) => !f.startsWith("["));
-      return ["/blog/", ...files.map((f) => withSlash(`/blog/${f.replace(/\.tsx$/, "")}`))];
-    } catch {
-      return ["/blog/"];
-    }
-  };
+  const curatedBlogRoutes = sortedBlogPosts.map((post) =>
+    withSlash(`/blog/${post.slug}`)
+  );
 
   const legal = ["/impressum/", "/datenschutzerklarung/"];
 
   const pages = [...corePages, ...servicePages, ...getProjectRoutes()];
-  const blogs = Array.from(new Set(getStaticBlogRoutes()));
+  const blogs = Array.from(new Set(["/blog/", ...curatedBlogRoutes]));
 
   return { props: { pages, blogs, legal } };
 };

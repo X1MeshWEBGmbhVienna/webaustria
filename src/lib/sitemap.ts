@@ -2,10 +2,7 @@
 import { SitemapStream, streamToPromise } from "sitemap";
 import fs from "fs";
 import path from "path";
-
-interface Blog {
-  slug: string;
-}
+import { sortedBlogPosts } from "../data/blogPosts";
 
 const baseUrl = "https://www.web-austria.at/";
 
@@ -42,18 +39,6 @@ const getStaticBlogRoutes = (): string[] => {
       .map((f) => f.replace(/\.tsx$/, ""))
       .map((name) => withSlash(`/blog/${name}`));
   } catch {
-    return [];
-  }
-};
-
-// Fetch dynamic blog posts from backend
-const getRemoteBlogRoutes = async (): Promise<string[]> => {
-  try {
-    const response = await fetch("https://backend.web-austria.at/api/blogs");
-    const blogs: Blog[] = await response.json();
-    return blogs.map((b) => withSlash(`/blog/${b.slug}`));
-  } catch (error) {
-    console.error("Error fetching blogs for sitemap:", error);
     return [];
   }
 };
@@ -122,9 +107,11 @@ export const generateBlogSitemap = async () => {
   sitemapStream.write({ url: "/blog/", changefreq: "daily", priority: 0.9, lastmod: now });
 
   const staticPosts = getStaticBlogRoutes();
-  const remotePosts = await getRemoteBlogRoutes();
+  const curatedPosts = sortedBlogPosts.map((post) =>
+    withSlash(`/blog/${post.slug}`)
+  );
 
-  Array.from(new Set<string>([...staticPosts, ...remotePosts])).forEach((url) =>
+  Array.from(new Set<string>([...staticPosts, ...curatedPosts])).forEach((url) =>
     sitemapStream.write({ url, changefreq: "monthly", priority: 0.7, lastmod: now })
   );
 

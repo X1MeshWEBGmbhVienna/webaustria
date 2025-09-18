@@ -1,14 +1,4 @@
 // next.config.js
-const path = require("path");
-const isDev = process.env.NODE_ENV === "development";
-const isStaging = process.env.NODE_ENV === "staging";
-
-// 🔧 Define backend host based on environment
-const backendHost = isDev
-  ? "http://localhost:5000"
-  : isStaging
-  ? "https://backend-staging.web-austria.at"
-  : "https://backend.web-austria.at";
 
 module.exports = {
   reactStrictMode: true,
@@ -18,8 +8,6 @@ module.exports = {
       { protocol: "https", hostname: "www.web-austria.at" },
       { protocol: "http", hostname: "localhost" },
       { protocol: "https", hostname: "staging.web-austria.at" },
-      { protocol: "https", hostname: "backend.web-austria.at" },
-      { protocol: "https", hostname: "backend-staging.web-austria.at" },
       { protocol: "https", hostname: "img.youtube.com" },
       { protocol: "https", hostname: "i.ytimg.com" },
     ],
@@ -76,36 +64,6 @@ module.exports = {
             value: "max-age=31536000; includeSubDomains; preload",
           },
         ],
-      },
-    ];
-  },
-
-  async rewrites() {
-    return [
-      {
-        source: "/sitemap.xml",
-        destination: "/api/sitemap",
-      },
-      {
-        source: "/sitemap-pages.xml",
-        destination: "/api/sitemap-pages",
-      },
-      {
-        source: "/sitemap-referenzen.xml",
-        destination: "/api/sitemap-referenzen",
-      },
-      {
-        source: "/sitemap-blog.xml",
-        destination: "/api/sitemap-blog",
-      },
-      {
-        source: "/sitemap-legal.xml",
-        destination: "/api/sitemap-legal",
-      },
-      {
-        // 🔁 Proxy all API calls to backend
-        source: "/api/:path*",
-        destination: `${backendHost}/api/:path*`,
       },
     ];
   },

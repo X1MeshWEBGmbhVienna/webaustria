@@ -20,11 +20,10 @@ const normalizeImageSrc = (post: LatestPost): string => {
   // Normalize protocol
   if (src.startsWith("//")) src = "https:" + src;
   if (src.startsWith("http://")) src = "https://" + src.slice(7);
-  // Absolute URL
+  // Absolute URL stays untouched
   if (src.startsWith("https://") || src.startsWith("http://")) return src;
-  // Relative path from backend; ensure leading slash
-  if (!src.startsWith("/")) src = "/" + src;
-  return `https://backend.web-austria.at${src}`;
+  // Ensure we return a root-relative path so Next/Image can resolve the asset
+  return src.startsWith("/") ? src : `/${src}`;
 };
 
 const slugFromTitle = (title: string) =>

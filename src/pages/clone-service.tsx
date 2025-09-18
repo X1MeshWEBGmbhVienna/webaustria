@@ -36,6 +36,7 @@ import CalendlyPopup from "../components/CalendlyPopup";
 import click from "../../public/assets/images/check-circle.png";
 import { FaArrowRight } from "react-icons/fa";
 import { useRouter } from "next/router";
+import { getLatestBlogPosts } from "../data/blogPosts";
 
 const WebsiteErstellen = ({ latestPosts }: { latestPosts: any[] }) => {
   const industries = [
@@ -1195,38 +1196,14 @@ const generateSlug = (title: any) => {
     .replace(/[^\w-]+/g, "");
 };
 
-interface BlogPost {
-  id: number;
-  title: string;
-  date: string;
-  content: string;
-}
-
 export const getServerSideProps: GetServerSideProps = async () => {
-  try {
-    const response = await fetch(`https://backend.web-austria.at/api/blogs`);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch blogs: ${response.status}`);
-    }
-    const latestPostsData: BlogPost[] = await response.json();
+  const latestPosts = getLatestBlogPosts(2);
 
-    const latestPosts = latestPostsData
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 2);
-
-    return {
-      props: {
-        latestPosts,
-      },
-    };
-  } catch (error) {
-    console.error("Error fetching blogs:", error);
-    return {
-      props: {
-        latestPosts: [], // Fallback: No blogs available
-      },
-    };
-  }
+  return {
+    props: {
+      latestPosts,
+    },
+  };
 };
 
 export default WebsiteErstellen;
